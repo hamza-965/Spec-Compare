@@ -3,1209 +3,1817 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpecCompare — Phone & Tablet Side-by-Side Comparison</title>
-  <meta name="description" content="Compare every iPhone from iPhone X to the latest models, plus Android phones, iPads, and Android tablets side by side with specs and labeled benchmark scores." />
+  <title>SpecCompare — iPhone, Samsung & Android Side-by-Side (2026)</title>
+  <meta name="description" content="Compare iPhone, Samsung Galaxy, Pixel, OnePlus, Xiaomi, and tablet specs & Geekbench 7 benchmarks side by side with clear winners and scenario verdicts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --surface-alt: #eef2f7;
-      --border: #d8e0eb;
-      --text: #121826;
-      --muted: #5a6578;
-      --accent-a: #2563eb;
-      --accent-b: #0d9488;
-      --accent-soft: #e6effe;
-      --win-text: #15803d;
-      --win-bg: rgba(22, 163, 74, 0.12);
-      --warn-bg: #fef3c7;
-      --warn-border: #f59e0b;
-      --warn-text: #78350f;
-      --track: #e2e8f0;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --radius: 12px;
+      --bg: #07090e;
+      --bg-soft: #0d111a;
+      --card: rgba(16, 21, 33, 0.78);
+      --card-solid: #101521;
+      --card-hover: rgba(24, 31, 48, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --text-dim: #9aa6be;
+      --text-muted: #68758f;
+      --accent-a: #38bdf8;
+      --accent-b: #a78bfa;
+      --win: #10b981;
+      --win-bg: rgba(16, 185, 129, 0.12);
+      --win-border: rgba(16, 185, 129, 0.42);
+      --win-text: #34d399;
+      --loss-text: #fb7185;
+      --warn-text: #fbbf24;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
     }
 
-    [data-theme="dark"] {
-      --bg: #0c1017;
-      --surface: #141a24;
-      --surface-alt: #1b2330;
-      --border: #283244;
-      --text: #e9eef7;
-      --muted: #96a3b8;
-      --accent-a: #60a5fa;
-      --accent-b: #2dd4bf;
-      --accent-soft: #1c2c47;
-      --win-text: #4ade80;
-      --win-bg: rgba(74, 222, 128, 0.12);
-      --warn-bg: #32260d;
-      --warn-border: #d97706;
-      --warn-text: #fde68a;
-      --track: #253042;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    html[data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-soft: #eaf0f8;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --card-hover: #f8fafd;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+      --accent-a: #0284c7;
+      --accent-b: #7c3aed;
+      --win: #059669;
+      --win-bg: rgba(16, 185, 129, 0.11);
+      --win-border: rgba(5, 150, 105, 0.42);
+      --win-text: #047857;
+      --loss-text: #be123c;
+      --warn-text: #b45309;
+      --pill-bg: rgba(15, 23, 42, 0.05);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    html, body {
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.48;
+      overflow-x: hidden;
     }
 
-    a { color: var(--accent-a); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(680px circle at 88% 12%, rgba(167, 139, 250, 0.12), transparent 62%),
+        radial-gradient(520px circle at 50% 90%, rgba(16, 185, 129, 0.07), transparent 60%);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
 
     /* Header */
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
-      max-width: 1120px;
+    .nav {
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 0.55rem 1rem;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 10px;
       font-weight: 800;
+      letter-spacing: -0.03em;
       font-size: 1.08rem;
       color: var(--text);
-      cursor: pointer;
+      text-decoration: none;
     }
 
-    .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
       background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
-      display: inline-block;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
     }
 
-    nav {
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .nav-btn, .theme-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: all 0.16s ease;
     }
 
-    .nav-btn:hover, .theme-btn:hover {
-      background: var(--surface-alt);
-      color: var(--text);
-    }
+    .icon-btn:hover { border-color: var(--border-strong); background: var(--card-hover); transform: translateY(-1px); }
 
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-a);
-    }
-
-    .theme-btn {
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    /* Main */
-    main {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0.85rem 1rem 2.5rem;
-      flex: 1;
-    }
-
-    .page-view { display: none; }
-    .page-view.active { display: block; }
-
-    /* Compact Hero so comparison shows immediately without scrolling */
+    /* Hero */
     .hero {
+      padding: 28px 0 18px;
       text-align: center;
-      margin-bottom: 0.55rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--win);
+      box-shadow: 0 0 10px var(--win);
     }
 
     .hero h1 {
-      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      font-size: clamp(1.75rem, 4vw, 2.7rem);
       font-weight: 800;
-      margin-bottom: 0.15rem;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .grad-text {
+      background: linear-gradient(110deg, var(--accent-a), var(--accent-b), var(--win-text));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      max-width: 720px;
-      margin: 0 auto;
+      color: var(--text-dim);
+      font-size: 0.94rem;
+      max-width: 640px;
+      margin: 0 auto 18px;
     }
 
-    /* Slim Notice Banner */
-    .notice {
-      background: var(--warn-bg);
-      border-left: 3px solid var(--warn-border);
-      color: var(--warn-text);
-      padding: 0.45rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      margin-bottom: 0.75rem;
+    /* Filter chips */
+    .presets {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .notice-close {
-      background: transparent;
-      border: none;
-      color: var(--warn-text);
-      font-size: 1.05rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 0 0.25rem;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.9rem 1rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 0.9rem;
-    }
-
-    .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
-    /* Picker Controls */
-    .controls-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.65rem;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+    .chip {
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill.active {
-      background: var(--accent-a);
-      border-color: var(--accent-a);
-      color: #ffffff;
-    }
-
-    .share-btn {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.68rem;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 8px;
+      background: var(--card);
+      color: var(--text-dim);
+      font: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .share-btn:hover { border-color: var(--accent-a); color: var(--accent-a); }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); background: var(--card-hover); }
+    .chip.active { color: #fff; background: linear-gradient(120deg, var(--accent-a), var(--accent-b)); border-color: transparent; }
 
-    .picker-grid {
+    /* Selector Arena */
+    .arena {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      gap: 0.6rem;
-      align-items: end;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 22px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.25rem;
-    }
-
-    .label-a { color: var(--accent-a); }
-    .label-b { color: var(--accent-b); }
-
-    select, input[type="search"] {
-      width: 100%;
-      padding: 0.52rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .swap-btn {
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .swap-btn:hover { background: var(--accent-soft); }
-
-    .quick-row {
-      margin-top: 0.6rem;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .quick-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 0.15rem;
-    }
-
-    .chip-btn {
-      font-size: 0.75rem;
-      padding: 0.24rem 0.55rem;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover { border-color: var(--accent-a); color: var(--accent-a); }
-
-    /* True Side-by-Side Comparison Grid */
-    .mismatch-note {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid var(--warn-border);
-      border-radius: 8px;
-      padding: 0.48rem 0.8rem;
-      font-size: 0.8rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .sbs-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    .picker-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      margin-bottom: 0.9rem;
-    }
-
-    .sbs-grid {
-      display: grid;
-      grid-template-columns: minmax(150px, 1fr) minmax(118px, 175px) minmax(150px, 1fr);
-      min-width: 460px;
-    }
-
-    .sbs-cell {
-      padding: 0.65rem 0.9rem;
-      border-bottom: 1px solid var(--border);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-    }
-
-    .sbs-grid > div:nth-last-child(-n+3) {
-      border-bottom: none;
-    }
-
-    .sbs-head {
-      background: var(--surface-alt);
-      padding-top: 0.8rem;
-      padding-bottom: 0.8rem;
-    }
-
-    .sbs-a {
-      text-align: right;
-      align-items: flex-end;
-    }
-
-    .sbs-b {
+      gap: 10px;
       text-align: left;
-      align-items: flex-start;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
-    .sbs-label {
-      text-align: center;
+    .picker-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .picker-card.side-a::after { background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), transparent 55%); }
+    .picker-card.side-b::after { background: linear-gradient(225deg, rgba(167, 139, 250, 0.11), transparent 55%); }
+    .picker-card.leading { border-color: var(--win-border); }
+
+    .picker-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .picker-top {
+      display: flex;
       align-items: center;
-      font-size: 0.72rem;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-tag {
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      background: var(--surface-alt);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--text-dim);
     }
 
-    .sbs-label small {
-      display: block;
-      text-transform: none;
-      font-weight: 500;
-      letter-spacing: 0;
-      font-size: 0.68rem;
-      margin-top: 0.12rem;
-      opacity: 0.9;
-    }
+    .side-a .side-tag { color: var(--accent-a); }
+    .side-b .side-tag { color: var(--accent-b); }
 
-    .dev-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .dev-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 0.18rem;
-    }
-
-    .dev-badge {
-      display: inline-block;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-      margin-bottom: 0.25rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .badge-a { background: rgba(59, 130, 246, 0.15); color: var(--accent-a); }
-    .badge-b { background: rgba(20, 184, 166, 0.16); color: var(--accent-b); }
-
-    .vs-pill {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .val-main {
-      font-size: 0.92rem;
+    .picker-change {
+      font-size: 0.74rem;
       font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .picker-name {
+      font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      position: relative;
+      z-index: 1;
+    }
+
+    .picker-meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      position: relative;
+      z-index: 1;
+    }
+
+    .picker-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-stat {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-dim);
       font-variant-numeric: tabular-nums;
     }
 
-    .val-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.12rem;
-    }
-
-    .sbs-win .val-main {
-      color: var(--win-text);
-      font-weight: 800;
-    }
-
-    .win-diff {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
+    .mini-stat.win-pill {
       background: var(--win-bg);
       color: var(--win-text);
-      padding: 0.08rem 0.4rem;
-      border-radius: 999px;
-      margin-top: 0.18rem;
+      border: 1px solid var(--win-border);
     }
 
-    /* Mirrored horizontal bars growing outward from center */
-    .bar-track {
-      width: 100%;
-      max-width: 280px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--track);
-      margin-top: 0.35rem;
-      overflow: hidden;
+    .swap-wrap {
       display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .sbs-a .bar-track { justify-content: flex-end; }
-    .bar-fill-a { height: 100%; background: var(--accent-a); border-radius: 999px; transition: width 0.25s ease; }
-    .bar-fill-b { height: 100%; background: var(--accent-b); border-radius: 999px; transition: width 0.25s ease; }
-
-    /* Summary Row */
-    .summary-list {
-      padding-left: 1.2rem;
+    .swap-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card-solid);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
       display: grid;
-      gap: 0.35rem;
-      font-size: 0.88rem;
-      color: var(--muted);
+      place-items: center;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
     }
-    .summary-list strong { color: var(--text); }
 
-    /* Tables (All Devices tab) */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
+    .swap-btn:hover { transform: rotate(180deg) scale(1.06); border-color: var(--accent-a); }
+
+    /* Cards & Sections */
+    .section {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
-    th, td {
-      padding: 0.58rem 0.65rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sec-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Scoreboard Tug-of-War */
+    .verdict-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .verdict-headline {
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .verdict-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--win-bg);
+      border: 1px solid var(--win-border);
+      color: var(--win-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tug-bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--pill-bg);
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .tug-a { background: linear-gradient(90deg, #0284c7, var(--accent-a)); transition: width 0.45s cubic-bezier(.22,1,.36,1); }
+    .tug-t { background: var(--text-muted); opacity: 0.35; transition: width 0.45s ease; }
+    .tug-b { background: linear-gradient(90deg, var(--accent-b), #9333ea); transition: width 0.45s cubic-bezier(.22,1,.36,1); }
+
+    .tug-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .tug-labels span:first-child { color: var(--accent-a); }
+    .tug-labels span:nth-child(2) { color: var(--text-muted); font-weight: 600; }
+    .tug-labels span:last-child { color: var(--accent-b); text-align: right; }
+
+    /* Pros & Cons Grid */
+    .pros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pc-box {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 15px;
+    }
+
+    .pc-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .pc-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .sym-p { color: var(--win-text); font-weight: 800; flex-shrink: 0; }
+    .sym-m { color: var(--loss-text); font-weight: 800; flex-shrink: 0; }
+    .pc-divider { border: 0; border-top: 1px solid var(--border); margin: 10px 0; }
+    .pc-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Scenario Grid */
+    .scenarios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .scen-card {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.16s ease;
+    }
+
+    .scen-card:hover { border-color: var(--border-strong); }
+
+    .scen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scen-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .scen-winner {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .scen-winner.w-a { color: var(--accent-a); }
+    .scen-winner.w-b { color: var(--accent-b); }
+    .scen-winner.w-tie { color: var(--text); }
+    .scen-winner.w-na { color: var(--text-muted); }
+
+    .scen-why {
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      line-height: 1.42;
+    }
+
+    /* Benchmark Visual Bars */
+    .bench-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bench-item {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 14px 16px;
+    }
+
+    .bench-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bench-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .delta-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--win-bg);
+      color: var(--win-text);
+      border: 1px solid var(--win-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-pill.tie {
+      background: var(--pill-bg);
+      color: var(--text-dim);
+      border-color: var(--border);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 195px) 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-name.is-win { color: var(--text); font-weight: 700; }
+
+    .bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(.22,1,.36,1);
+    }
+
+    .bar-fill.a { background: linear-gradient(90deg, #0284c7, var(--accent-a)); }
+    .bar-fill.b { background: linear-gradient(90deg, #7c3aed, var(--accent-b)); }
+    .bar-fill.win { background: linear-gradient(90deg, #059669, #34d399); }
+
+    .bar-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+      display: inline-flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .win-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--win);
+      color: #fff;
+      text-transform: uppercase;
       vertical-align: middle;
     }
-    thead th {
-      background: var(--surface-alt);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
 
-    .status-tag {
-      font-size: 0.7rem;
+    .tie-tag {
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 0.14rem 0.44rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      display: inline-block;
+      letter-spacing: 0.05em;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--pill-bg);
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
-    .tag-gb7 { background: var(--win-bg); color: var(--win-text); }
-    .tag-gb6 { background: var(--warn-bg); color: var(--warn-text); }
 
-    /* Text pages */
-    .prose h2 { margin-top: 1rem; margin-bottom: 0.35rem; font-size: 1.05rem; }
-    .prose h2:first-child { margin-top: 0; }
-    .prose p, .prose li { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.55rem; }
-    .prose ul { padding-left: 1.25rem; margin-bottom: 0.65rem; }
+    .sub-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn-text);
+      margin-left: 4px;
+    }
+
+    /* Comparison Table */
+    .table-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-dim);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      border-color: var(--win-border);
+      background: var(--win-bg);
+      color: var(--win-text);
+    }
+
+    .spec-table-wrap { overflow-x: auto; }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      font-size: 0.84rem;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 8px 12px;
+    }
+
+    .spec-table th:nth-child(2) { color: var(--accent-a); }
+    .spec-table th:nth-child(3) { color: var(--accent-b); }
+
+    .spec-table tr.group-row td {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 14px 12px 4px;
+      border: none;
+      background: transparent;
+    }
+
+    .spec-table tr.data-row td {
+      padding: 11px 12px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-table tr.data-row td:first-child {
+      border-left: 1px solid var(--border);
+      border-radius: 10px 0 0 10px;
+      color: var(--text-dim);
+      font-weight: 600;
+      width: 24%;
+    }
+
+    .spec-table tr.data-row td:last-child {
+      border-right: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .spec-table td.cell-val {
+      width: 38%;
+      font-weight: 600;
+      transition: background 0.16s ease;
+    }
+
+    .spec-table td.cell-win {
+      background: var(--win-bg) !important;
+      border-color: var(--win-border) !important;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .cell-delta {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--win-text);
+    }
+
+    .note-line {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 16px 0 8px;
     }
 
     .footer-links {
       display: flex;
-      gap: 0.9rem;
+      justify-content: center;
       flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
     }
 
     .footer-links button {
       background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
+      border: 0;
+      color: var(--text-dim);
+      font: inherit;
+      font-weight: 600;
       cursor: pointer;
-      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .footer-links button:hover { color: var(--accent-a); text-decoration: underline; }
+    .footer-links button:hover { color: var(--text); }
 
-    @media (max-width: 640px) {
-      .picker-grid { grid-template-columns: 1fr; }
-      .swap-btn { width: 100%; }
-      .sbs-cell { padding: 0.55rem 0.6rem; }
-      .dev-title { font-size: 0.95rem; }
+    /* Modal (Picker & Info) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      background: var(--card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-controls {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-a); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-list {
+      overflow-y: auto;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dev-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .dev-opt:hover { border-color: var(--accent-a); background: var(--card-hover); }
+    .dev-opt.selected { border-color: var(--win-border); background: var(--win-bg); }
+    .dev-opt-name { font-size: 0.88rem; font-weight: 700; }
+    .dev-opt-sub { font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
+    .dev-opt-score { text-align: right; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dev-opt-score span { display: block; font-size: 0.66rem; font-weight: 600; color: var(--text-muted); }
+
+    .info-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      color: var(--text-dim);
+      line-height: 1.62;
+    }
+
+    .info-body h3 { color: var(--text); margin: 14px 0 6px; font-size: 0.94rem; }
+    .info-body h3:first-child { margin-top: 0; }
+    .info-body ul { margin-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card-solid);
+      border: 1px solid var(--win-border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .arena { grid-template-columns: 1fr; gap: 10px; }
+      .swap-wrap { margin: -22px 0; z-index: 5; position: relative; }
+      .swap-btn { width: 38px; height: 38px; font-size: 1rem; }
+      .pros-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr auto; }
+      .bar-track { grid-column: 1 / -1; order: 3; }
+      .section { padding: 16px; }
+      .spec-table { font-size: 0.78rem; }
+      .spec-table tr.data-row td { padding: 9px 8px; }
+      .spec-table tr.data-row td:first-child { width: 28%; }
+      .spec-table td.cell-val { width: 36%; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="nav-wrap">
-      <div class="brand" id="brand-home" role="button" tabindex="0">
-        <span class="brand-dot"></span>
-        <span id="site-brand">SpecCompare</span>
+    <div class="nav">
+      <a class="brand" href="#" id="homeReset">
+        <span class="brand-mark">⇄</span>
+        <span>SpecCompare</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="shareBtn" type="button">🔗 Share</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️ Light</button>
       </div>
-      <nav aria-label="Primary navigation">
-        <button class="nav-btn active" data-page="compare">Compare</button>
-        <button class="nav-btn" data-page="devices">All Devices</button>
-        <button class="nav-btn" data-page="methodology">Methodology</button>
-        <button class="nav-btn" data-page="about">About</button>
-        <button class="theme-btn" id="theme-toggle" type="button">Light</button>
-      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- COMPARE PAGE -->
-    <section id="page-compare" class="page-view active">
-      <div class="hero">
-        <h1>Compare Phones &amp; Tablets Side by Side</h1>
-        <p>Every iPhone from iPhone X (2017) through late 2026, plus starter Android phones, iPads, and Android tablets.</p>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span id="dbCountBadge">Loading devices…</span> · Geekbench 7 Snapshot (Dec 2026)
       </div>
+      <h1>Compare Phones & Tablets with <span class="grad-text">Clear Winners</span></h1>
+      <p>Side-by-side specs, Geekbench 7 benchmarks, automatic winner highlights, and an honest breakdown of what’s better, what’s worse, and which device wins in every scenario.</p>
 
-      <div class="notice" id="ver-banner">
+      <div class="presets" id="presetBar"></div>
+    </section>
+
+    <section class="arena" aria-label="Selected devices">
+      <button class="picker-card side-a" id="pickA" type="button"></button>
+      <div class="swap-wrap">
+        <button class="swap-btn" id="swapBtn" type="button" title="Swap devices">⇄</button>
+      </div>
+      <button class="picker-card side-b" id="pickB" type="button"></button>
+    </section>
+
+    <!-- Verdict & Suggestion Overview -->
+    <section class="section" id="verdictSection"></section>
+
+    <!-- Visual Benchmarks -->
+    <section class="section" id="benchSection"></section>
+
+    <!-- Full Spec Table -->
+    <section class="section" id="tableSection">
+      <div class="sec-head">
         <div>
-          <strong>Test Note:</strong> iPhones use <strong>Geekbench 7</strong> averages (no chart avg for iPhone X). Android &amp; iPad starter entries still use older <strong>Geekbench 6</strong> estimates, so speed bars hide automatically when test versions differ.
+          <div class="sec-title">📋 Complete Side-by-Side Specs</div>
+          <div class="sec-sub">Green highlight marks the measured winner in each row. Missing scores stay blank — never guessed.</div>
         </div>
-        <button class="notice-close" id="dismiss-notice" aria-label="Dismiss notice">&times;</button>
-      </div>
-
-      <div class="card">
-        <div class="controls-top">
-          <div class="filter-row" role="group" aria-label="Category filter">
-            <button class="pill active" data-cat="all">All (50)</button>
-            <button class="pill" data-cat="phone">Phones (42)</button>
-            <button class="pill" data-cat="tablet">Tablets (8)</button>
-          </div>
-          <button type="button" class="share-btn" id="copy-link-btn">Copy shareable link</button>
-        </div>
-
-        <div class="picker-grid">
-          <div class="field">
-            <label for="device-a" class="label-a">Device A (Left)</label>
-            <select id="device-a"></select>
-          </div>
-          <button type="button" id="swap-btn" class="swap-btn" title="Swap left and right">&#8644;</button>
-          <div class="field">
-            <label for="device-b" class="label-b">Device B (Right)</label>
-            <select id="device-b"></select>
-          </div>
-        </div>
-
-        <div class="quick-row" id="quick-matchups">
-          <span class="quick-label">Quick picks:</span>
+        <div class="table-tools">
+          <button class="toggle-btn" id="diffOnlyBtn" type="button">Only Differences</button>
         </div>
       </div>
-
-      <div id="compare-output"></div>
-    </section>
-
-    <!-- ALL DEVICES PAGE -->
-    <section id="page-devices" class="page-view">
-      <div class="card">
-        <h2>
-          <span>All Devices (<span id="device-count">0</span>)</span>
-        </h2>
-        <div style="margin-bottom: 0.75rem;">
-          <input type="search" id="device-search" placeholder="Search name, chip, year, or GB7/GB6 (e.g. iPhone 13, A19, Pixel, iPad)..." />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Device</th>
-                <th>Type / OS</th>
-                <th>Chip</th>
-                <th>Display</th>
-                <th>Single / Multi</th>
-                <th>Test</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="devices-table-body"></tbody>
-          </table>
-        </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table" id="specTable"></table>
       </div>
     </section>
 
-    <!-- METHODOLOGY PAGE -->
-    <section id="page-methodology" class="page-view">
-      <div class="card prose">
-        <h2>How Scores Work on <span class="brand-inline">SpecCompare</span></h2>
-        <p>Speed scores only make sense when both devices ran the same version of the test. Here is what our labels mean:</p>
-        <h2>1. Single-Core vs. Multi-Core</h2>
-        <ul>
-          <li><strong>Single-Core:</strong> How snappy everyday actions feel (opening apps, scrolling, loading pages).</li>
-          <li><strong>Multi-Core:</strong> Heavy tasks that use all processor cores at once (editing video, multitasking, heavy apps).</li>
-        </ul>
-        <h2>2. Why Geekbench 6 and Geekbench 7 Cannot Mix</h2>
-        <p>Geekbench 7 introduced a new scoring scale (July 2026). All iPhones from iPhone XR through iPhone Duo use Geekbench 7 chart averages (iPhone X stops at iOS 16.7 and has no Geekbench 7 chart average). Older starter entries for Android phones and iPads are still tagged <strong>GB6</strong>, so this site automatically disables speed bars whenever you compare a GB7 device against a GB6 device.</p>
-        <h2>3. Battery Units (mAh vs. Wh)</h2>
-        <p>Phones and Android tablets list battery size in mAh, while iPads list battery energy in Wh. Because those measure different things, no battery winner bar is shown when comparing an iPad to a phone or Android tablet.</p>
+    <footer>
+      <div class="footer-links">
+        <button type="button" data-modal="about">About</button>
+        <button type="button" data-modal="method">Methodology & Sources</button>
+        <button type="button" data-modal="privacy">Privacy</button>
       </div>
-    </section>
-
-    <!-- ABOUT PAGE -->
-    <section id="page-about" class="page-view">
-      <div class="card prose">
-        <h2>About <span class="brand-inline">SpecCompare</span></h2>
-        <p><span class="brand-inline">SpecCompare</span> is an independent, clean comparison tool built to put everyday phone and tablet matchups—iPhone vs. iPhone, iPhone vs. Android, and iPad vs. Android tablets—directly side by side without clutter.</p>
-        <p>Database last updated: <strong id="about-updated"></strong>.</p>
-      </div>
-    </section>
-
-    <!-- PRIVACY PAGE -->
-    <section id="page-privacy" class="page-view">
-      <div class="card prose">
-        <h2>Privacy Policy</h2>
-        <p>Effective date: <span id="privacy-date"></span></p>
-        <p><span class="brand-inline">SpecCompare</span> works directly in your browser and does not ask for accounts, logins, or personal information.</p>
-        <h2>Saved Settings</h2>
-        <p>Your Dark/Light mode choice is saved locally inside your own browser storage and is never sent to us.</p>
-        <h2>Future Ads &amp; Cookies</h2>
-        <p>If third-party ads (such as Google AdSense) are added later, ad partners may use cookies to show relevant ads based on visits to this and other sites. You can control ad personalization anytime in your Google Ad Settings or browser settings.</p>
-      </div>
-    </section>
-
-    <!-- TERMS PAGE -->
-    <section id="page-terms" class="page-view">
-      <div class="card prose">
-        <h2>Terms of Use</h2>
-        <p>Specifications and benchmark numbers are provided for general reference only and may vary slightly by region (for example, eSIM vs. physical SIM battery sizes), software updates, or device condition.</p>
-        <p>All product names and trademarks (Apple, iPhone, iPad, Samsung, Galaxy, Google, Pixel, OnePlus) belong to their respective owners. <span class="brand-inline">SpecCompare</span> is not affiliated with any manufacturer.</p>
-      </div>
-    </section>
-
-    <!-- CONTACT PAGE -->
-    <section id="page-contact" class="page-view">
-      <div class="card prose">
-        <h2>Contact &amp; Updates</h2>
-        <p>Notice an outdated spec or want a phone/tablet added?</p>
-        <p>Email: <a id="contact-email-link" href="#">hamza.sir2008@gmail.com</a></p>
-      </div>
-    </section>
+      <p>Data compiled from Primate Labs Geekbench 7 charts (Dec 2026 snapshots) and official manufacturer spec sheets. Not affiliated with Apple, Samsung, Google, OnePlus, or Xiaomi.</p>
+    </footer>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>&copy; <span id="footer-year"></span> <span id="footer-brand">SpecCompare</span> — Independent device comparisons.</div>
-      <div class="footer-links">
-        <button type="button" data-page="methodology">Methodology</button>
-        <button type="button" data-page="about">About</button>
-        <button type="button" data-page="privacy">Privacy Policy</button>
-        <button type="button" data-page="terms">Terms</button>
-        <button type="button" data-page="contact">Contact</button>
+  <!-- Searchable Device Picker Modal -->
+  <div class="modal-backdrop" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="pickerTitle">Select Device</h2>
+        <button class="close-btn" id="closePicker" type="button" aria-label="Close">✕</button>
       </div>
+      <div class="modal-controls">
+        <input class="search-input" id="deviceSearch" type="search" placeholder="Search model, brand, chip, or year (e.g. S26, Fold8, Pixel, M5)…" autocomplete="off" />
+        <div class="filter-row" id="catFilters"></div>
+        <div class="filter-row" id="brandFilters"></div>
+      </div>
+      <div class="modal-list" id="deviceList"></div>
     </div>
-  </footer>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="infoTitle">Info</h2>
+        <button class="close-btn" id="closeInfo" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="info-body" id="infoBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Link copied!</div>
 
   <script>
-    const SITE_CONFIG = {
-      siteName: "SpecCompare",
-      contactEmail: "hamza.sir2008@gmail.com",
-      lastUpdated: "December 2026"
+    // =========================================================================
+    // VERIFIED DEVICE DATABASE (Dec 2026)
+    // Only verified Geekbench 7 scores are stored in gb7Sc / gb7Mc / vulkan.
+    // Unindexed values remain null so no scores are ever fabricated.
+    // =========================================================================
+    const DEVICES = [
+      // -------------------- APPLE iPHONES (37) --------------------
+      { id:'ip18pm', name:'iPhone 18 Pro Max', brand:'Apple', cat:'phone', year:2026, chip:'Apple A20 Pro (2nm)', gb7Sc:3995, gb7Mc:11262, ram:null, storage:'Up to 2 TB', screen:6.9, res:'2868×1320 OLED', hz:120, nits:3000, battery:null, batNote:'Up to 45 hr video', chargeW:null, chargeNote:'50% ~15m (60W+ AVS)', wirelessW:25, camMain:'48 MP Pro Fusion (Triple)', zoomX:8, zoomLabel:'8× optical-quality', weight:249, os:'iOS 27', updates:6, tags:'Pro Flagship' },
+      { id:'ip18p', name:'iPhone 18 Pro', brand:'Apple', cat:'phone', year:2026, chip:'Apple A20 Pro (2nm)', gb7Sc:3988, gb7Mc:11223, ram:null, storage:'Up to 2 TB', screen:6.3, res:'2622×1206 OLED', hz:120, nits:3000, battery:null, batNote:'Up to 36 hr video', chargeW:null, chargeNote:'50% ~15m (60W+ AVS)', wirelessW:25, camMain:'48 MP Pro Fusion (Triple)', zoomX:8, zoomLabel:'8× optical-quality', weight:211, os:'iOS 27', updates:6, tags:'Compact Pro' },
+      { id:'ipduo', name:'iPhone Duo', brand:'Apple', cat:'phone', year:2026, chip:'Apple A20 Pro (2nm)', gb7Sc:3918, gb7Mc:10791, ram:null, storage:'Up to 2 TB', screen:7.6, res:'7.6″ inner / 5.4″ outer OLED', hz:120, nits:3000, battery:null, batNote:'31 hr inner / 44 hr outer video', chargeW:null, chargeNote:'50% ~20m (60W+ AVS)', wirelessW:25, camMain:'48 MP Dual Fusion', zoomX:2, zoomLabel:'2× optical-quality', weight:254, os:'iOS 27', updates:6, tags:'Foldable' },
+      { id:'ip17pm', name:'iPhone 17 Pro Max', brand:'Apple', cat:'phone', year:2025, chip:'Apple A19 Pro', gb7Sc:3168, gb7Mc:8805, ram:null, storage:'256 GB – 2 TB', screen:6.9, res:'2868×1320 OLED', hz:120, nits:3000, battery:5088, batNote:'5088 mAh eSIM / 4823 SIM', chargeW:40, chargeNote:'50% ~20m (40W+)', wirelessW:25, camMain:'48 MP Triple Fusion', zoomX:8, zoomLabel:'4× / 8× telephoto', weight:233, os:'iOS 26 → 27', updates:6, tags:'Pro Flagship' },
+      { id:'ip17p', name:'iPhone 17 Pro', brand:'Apple', cat:'phone', year:2025, chip:'Apple A19 Pro', gb7Sc:3166, gb7Mc:8797, ram:null, storage:'256 GB – 1 TB', screen:6.3, res:'2622×1206 OLED', hz:120, nits:3000, battery:4252, batNote:'4252 mAh eSIM / 3988 SIM', chargeW:40, chargeNote:'50% ~20m (40W+)', wirelessW:25, camMain:'48 MP Triple Fusion', zoomX:8, zoomLabel:'4× / 8× telephoto', weight:206, os:'iOS 26 → 27', updates:6, tags:'Compact Pro' },
+      { id:'ipair', name:'iPhone Air', brand:'Apple', cat:'phone', year:2025, chip:'Apple A19 Pro', gb7Sc:3023, gb7Mc:8455, ram:null, storage:'256 GB+', screen:6.5, res:'OLED ProMotion', hz:120, nits:null, battery:null, batNote:'Slim body design', chargeW:null, wirelessW:null, camMain:'48 MP Fusion', zoomX:2, zoomLabel:'2× crop', weight:null, os:'iOS 26 → 27', updates:6, tags:'Ultra-Thin' },
+      { id:'ip17', name:'iPhone 17', brand:'Apple', cat:'phone', year:2025, chip:'Apple A19', gb7Sc:3022, gb7Mc:8335, ram:null, storage:'256 GB+', screen:6.3, res:'2622×1206 OLED', hz:120, nits:3000, battery:null, chargeW:null, wirelessW:25, camMain:'48 MP Dual + 48 MP UW', zoomX:2, zoomLabel:'2× optical-quality', weight:177, os:'iOS 26 → 27', updates:6, tags:'Flagship' },
+      { id:'ip17e', name:'iPhone 17e', brand:'Apple', cat:'phone', year:2026, chip:'Apple A19', gb7Sc:2906, gb7Mc:null, ram:null, storage:'128 GB+', screen:6.1, res:'OLED', hz:60, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'48 MP Single', zoomX:2, zoomLabel:'2× crop', weight:null, os:'iOS 26 → 27', updates:6, tags:'Value' },
+      { id:'ip16p', name:'iPhone 16 Pro', brand:'Apple', cat:'phone', year:2024, chip:'Apple A18 Pro', gb7Sc:2897, gb7Mc:7814, ram:8, storage:'128 GB – 1 TB', screen:6.3, res:'2622×1206 OLED', hz:120, nits:2000, battery:null, chargeW:null, wirelessW:25, camMain:'48 MP + 48 MP UW + 12 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:199, os:'iOS 18 → 27', updates:5, tags:'Pro' },
+      { id:'ip16pm', name:'iPhone 16 Pro Max', brand:'Apple', cat:'phone', year:2024, chip:'Apple A18 Pro', gb7Sc:2878, gb7Mc:null, ram:8, storage:'256 GB – 1 TB', screen:6.9, res:'2868×1320 OLED', hz:120, nits:2000, battery:null, batNote:'Up to 33 hr video', chargeW:20, wirelessW:25, camMain:'48 MP + 48 MP UW + 12 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:227, os:'iOS 18 → 27', updates:5, tags:'Pro' },
+      { id:'ip16pl', name:'iPhone 16 Plus', brand:'Apple', cat:'phone', year:2024, chip:'Apple A18', gb7Sc:2803, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.7, res:'OLED', hz:60, nits:2000, battery:null, chargeW:null, wirelessW:25, camMain:'48 MP + 12 MP UW', zoomX:2, zoomLabel:'2× crop', weight:199, os:'iOS 18 → 27', updates:5 },
+      { id:'ip16', name:'iPhone 16', brand:'Apple', cat:'phone', year:2024, chip:'Apple A18', gb7Sc:2802, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:2000, battery:null, chargeW:null, wirelessW:25, camMain:'48 MP + 12 MP UW', zoomX:2, zoomLabel:'2× crop', weight:170, os:'iOS 18 → 27', updates:5 },
+      { id:'ip16e', name:'iPhone 16e', brand:'Apple', cat:'phone', year:2025, chip:'Apple A18', gb7Sc:2719, gb7Mc:7290, ram:8, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:null, battery:null, chargeW:null, wirelessW:7.5, camMain:'48 MP Single', zoomX:2, zoomLabel:'2× crop', weight:null, os:'iOS 18 → 27', updates:5, tags:'Budget' },
+      { id:'ip15pm', name:'iPhone 15 Pro Max', brand:'Apple', cat:'phone', year:2023, chip:'Apple A17 Pro', gb7Sc:2505, gb7Mc:6838, ram:8, storage:'256 GB – 1 TB', screen:6.7, res:'2796×1290 OLED', hz:120, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW + 12 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:221, os:'iOS 17 → 27', updates:4, tags:'Titanium' },
+      { id:'ip15p', name:'iPhone 15 Pro', brand:'Apple', cat:'phone', year:2023, chip:'Apple A17 Pro', gb7Sc:2496, gb7Mc:6824, ram:8, storage:'128 GB – 1 TB', screen:6.1, res:'2556×1179 OLED', hz:120, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW + 12 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:187, os:'iOS 17 → 27', updates:4 },
+      { id:'ip14p', name:'iPhone 14 Pro', brand:'Apple', cat:'phone', year:2022, chip:'Apple A16 Bionic', gb7Sc:2364, gb7Mc:null, ram:6, storage:'128 GB – 1 TB', screen:6.1, res:'OLED', hz:120, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW + 12 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:206, os:'iOS 16 → 27', updates:3 },
+      { id:'ip14pm', name:'iPhone 14 Pro Max', brand:'Apple', cat:'phone', year:2022, chip:'Apple A16 Bionic', gb7Sc:2352, gb7Mc:null, ram:6, storage:'128 GB – 1 TB', screen:6.7, res:'OLED', hz:120, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW + 12 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:240, os:'iOS 16 → 27', updates:3 },
+      { id:'ip15pl', name:'iPhone 15 Plus', brand:'Apple', cat:'phone', year:2023, chip:'Apple A16 Bionic', gb7Sc:2271, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:6.7, res:'OLED', hz:60, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW', zoomX:2, zoomLabel:'2× crop', weight:201, os:'iOS 17 → 27', updates:4 },
+      { id:'ip15', name:'iPhone 15', brand:'Apple', cat:'phone', year:2023, chip:'Apple A16 Bionic', gb7Sc:2257, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:2000, battery:null, chargeW:20, wirelessW:15, camMain:'48 MP + 12 MP UW', zoomX:2, zoomLabel:'2× crop', weight:171, os:'iOS 17 → 27', updates:4 },
+      { id:'ip13pm', name:'iPhone 13 Pro Max', brand:'Apple', cat:'phone', year:2021, chip:'Apple A15 Bionic', gb7Sc:2115, gb7Mc:null, ram:6, storage:'128 GB – 1 TB', screen:6.7, res:'2778×1284 OLED', hz:120, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Triple', zoomX:3, zoomLabel:'3× optical', weight:240, os:'iOS 15 → 27', updates:2, tags:'Classic' },
+      { id:'ip13p', name:'iPhone 13 Pro', brand:'Apple', cat:'phone', year:2021, chip:'Apple A15 Bionic', gb7Sc:2114, gb7Mc:null, ram:6, storage:'128 GB – 1 TB', screen:6.1, res:'OLED', hz:120, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Triple', zoomX:3, zoomLabel:'3× optical', weight:204, os:'iOS 15 → 27', updates:2 },
+      { id:'ip14pl', name:'iPhone 14 Plus', brand:'Apple', cat:'phone', year:2022, chip:'Apple A15 Bionic', gb7Sc:2099, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:6.7, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:203, os:'iOS 16 → 27', updates:3 },
+      { id:'ip14', name:'iPhone 14', brand:'Apple', cat:'phone', year:2022, chip:'Apple A15 Bionic', gb7Sc:2081, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:172, os:'iOS 16 → 27', updates:3 },
+      { id:'ipse3', name:'iPhone SE (3rd gen)', brand:'Apple', cat:'phone', year:2022, chip:'Apple A15 Bionic', gb7Sc:2025, gb7Mc:null, ram:4, storage:'64 – 256 GB', screen:4.7, res:'LCD', hz:60, nits:625, battery:null, chargeW:20, wirelessW:7.5, camMain:'12 MP Single', zoomX:1, zoomLabel:'1× wide', weight:144, os:'iOS 15 → 27', updates:2 },
+      { id:'ip13m', name:'iPhone 13 mini', brand:'Apple', cat:'phone', year:2021, chip:'Apple A15 Bionic', gb7Sc:1977, gb7Mc:null, ram:4, storage:'128 – 512 GB', screen:5.4, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:141, os:'iOS 15 → 27', updates:2, tags:'Compact' },
+      { id:'ip13', name:'iPhone 13', brand:'Apple', cat:'phone', year:2021, chip:'Apple A15 Bionic', gb7Sc:1955, gb7Mc:null, ram:4, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:174, os:'iOS 15 → 27', updates:2 },
+      { id:'ip12pm', name:'iPhone 12 Pro Max', brand:'Apple', cat:'phone', year:2020, chip:'Apple A14 Bionic', gb7Sc:1944, gb7Mc:4722, ram:6, storage:'128 – 512 GB', screen:6.7, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Triple', zoomX:2.5, zoomLabel:'2.5× optical', weight:228, os:'iOS 14+', updates:1 },
+      { id:'ip12p', name:'iPhone 12 Pro', brand:'Apple', cat:'phone', year:2020, chip:'Apple A14 Bionic', gb7Sc:1892, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:6.1, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:189, os:'iOS 14+', updates:1 },
+      { id:'ip12m', name:'iPhone 12 mini', brand:'Apple', cat:'phone', year:2020, chip:'Apple A14 Bionic', gb7Sc:1833, gb7Mc:null, ram:4, storage:'64 – 256 GB', screen:5.4, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:135, os:'iOS 14+', updates:1, tags:'Ultra-Light' },
+      { id:'ip12', name:'iPhone 12', brand:'Apple', cat:'phone', year:2020, chip:'Apple A14 Bionic', gb7Sc:1819, gb7Mc:null, ram:4, storage:'64 – 256 GB', screen:6.1, res:'OLED', hz:60, nits:1200, battery:null, chargeW:20, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:164, os:'iOS 14+', updates:1 },
+      { id:'ip11', name:'iPhone 11', brand:'Apple', cat:'phone', year:2019, chip:'Apple A13 Bionic', gb7Sc:1518, gb7Mc:null, ram:4, storage:'64 – 256 GB', screen:6.1, res:'LCD', hz:60, nits:625, battery:null, chargeW:18, wirelessW:7.5, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:194, os:'iOS 13+', updates:0 },
+      { id:'ip11pm', name:'iPhone 11 Pro Max', brand:'Apple', cat:'phone', year:2019, chip:'Apple A13 Bionic', gb7Sc:1507, gb7Mc:null, ram:4, storage:'64 – 512 GB', screen:6.5, res:'OLED', hz:60, nits:1200, battery:null, chargeW:18, wirelessW:7.5, camMain:'12 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:226, os:'iOS 13+', updates:0 },
+      { id:'ip11p', name:'iPhone 11 Pro', brand:'Apple', cat:'phone', year:2019, chip:'Apple A13 Bionic', gb7Sc:1452, gb7Mc:3276, ram:4, storage:'64 – 512 GB', screen:5.8, res:'OLED', hz:60, nits:1200, battery:null, chargeW:18, wirelessW:7.5, camMain:'12 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:188, os:'iOS 13+', updates:0 },
+      { id:'ipse2', name:'iPhone SE (2nd gen)', brand:'Apple', cat:'phone', year:2020, chip:'Apple A13 Bionic', gb7Sc:1399, gb7Mc:2808, ram:3, storage:'64 – 256 GB', screen:4.7, res:'LCD', hz:60, nits:625, battery:null, chargeW:18, wirelessW:7.5, camMain:'12 MP Single', zoomX:1, zoomLabel:'1× wide', weight:148, os:'iOS 13+', updates:0 },
+      { id:'ipxs', name:'iPhone XS', brand:'Apple', cat:'phone', year:2018, chip:'Apple A12 Bionic', gb7Sc:1284, gb7Mc:2672, ram:4, storage:'64 – 512 GB', screen:5.8, res:'OLED', hz:60, nits:625, battery:null, chargeW:15, wirelessW:7.5, camMain:'12 MP Dual', zoomX:2, zoomLabel:'2× optical', weight:177, os:'Classic', updates:0 },
+      { id:'ipxsm', name:'iPhone XS Max', brand:'Apple', cat:'phone', year:2018, chip:'Apple A12 Bionic', gb7Sc:1271, gb7Mc:null, ram:4, storage:'64 – 512 GB', screen:6.5, res:'OLED', hz:60, nits:625, battery:null, chargeW:15, wirelessW:7.5, camMain:'12 MP Dual', zoomX:2, zoomLabel:'2× optical', weight:208, os:'Classic', updates:0 },
+      { id:'ipxr', name:'iPhone XR', brand:'Apple', cat:'phone', year:2018, chip:'Apple A12 Bionic', gb7Sc:1052, gb7Mc:2436, ram:3, storage:'64 – 256 GB', screen:6.1, res:'LCD', hz:60, nits:625, battery:null, chargeW:15, wirelessW:7.5, camMain:'12 MP Single', zoomX:1, zoomLabel:'1× wide', weight:194, os:'Classic', updates:0 },
+
+      // -------------------- SAMSUNG GALAXY S SERIES --------------------
+      { id:'s26u', name:'Galaxy S26 Ultra', brand:'Samsung', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2929, gb7Mc:10027, vulkan:null, ram:12, ramNote:'12 GB (16 GB on 1 TB)', storage:'256 GB – 1 TB', screen:6.9, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:2600, battery:5000, chargeW:60, chargeNote:'60W wired (75% in 30m)', wirelessW:25, camMain:'200 MP f/1.4 + 50 MP 5× + 50 MP UW + 10 MP 3×', zoomX:5, zoomLabel:'5× optical / 10× opt-qual', weight:214, os:'Android 16 → 17 (One UI 9)', updates:7, tags:'Flagship · Privacy Display · S Pen' },
+      { id:'s26p-sd', name:'Galaxy S26+ (Snapdragon)', brand:'Samsung', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2977, gb7Mc:10150, vulkan:24888, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:2600, battery:4900, chargeW:45, wirelessW:20, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:190, os:'Android 16 → 17 (One UI 9)', updates:7, tags:'Fastest Android SC' },
+      { id:'s26p-ex', name:'Galaxy S26+ (Exynos 2600)', brand:'Samsung', cat:'phone', year:2026, chip:'Samsung Exynos 2600 (2nm)', gb7Sc:2498, gb7Mc:10021, vulkan:16306, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:2600, battery:4900, chargeW:45, wirelessW:20, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:190, os:'Android 16 → 17 (One UI 9)', updates:7, tags:'2nm Global' },
+      { id:'s26-sd', name:'Galaxy S26 (Snapdragon)', brand:'Samsung', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2901, gb7Mc:9944, ram:12, storage:'256 – 512 GB', screen:6.3, res:'2340×1080 LTPO AMOLED 2X', hz:120, nits:2600, battery:4300, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:167, os:'Android 16 → 17 (One UI 9)', updates:7, tags:'Compact Flagship' },
+      { id:'s26-ex', name:'Galaxy S26 (Exynos 2600)', brand:'Samsung', cat:'phone', year:2026, chip:'Samsung Exynos 2600 (2nm)', gb7Sc:2514, gb7Mc:9842, ram:12, storage:'256 – 512 GB', screen:6.3, res:'2340×1080 LTPO AMOLED 2X', hz:120, nits:2600, battery:4300, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:167, os:'Android 16 → 17 (One UI 9)', updates:7, tags:'Compact · 2nm' },
+      { id:'s26fe', name:'Galaxy S26 FE', brand:'Samsung', cat:'phone', year:2026, chip:'Samsung Exynos 2500 (3nm)', gb7Sc:null, gb7Mc:null, gb6Sc:2192, gb6Mc:7693, ram:8, storage:'128 – 512 GB', screen:6.7, res:'2340×1080 AMOLED', hz:120, nits:1900, battery:4900, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 8 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:193, os:'Android 17 (One UI 9)', updates:7, tags:'Fan Edition' },
+      { id:'s25u', name:'Galaxy S25 Ultra', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2477, gb7Mc:8897, ram:12, storage:'256 GB – 1 TB', screen:6.9, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:2600, battery:5000, chargeW:45, wirelessW:15, camMain:'200 MP + 50 MP 5× + 50 MP UW + 10 MP 3×', zoomX:5, zoomLabel:'5× optical', weight:218, os:'Android 15 → 17', updates:7, tags:'Titanium · S Pen' },
+      { id:'s25e', name:'Galaxy S25 Edge', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2518, gb7Mc:8758, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:null, battery:3900, chargeW:25, wirelessW:15, camMain:'200 MP + 12 MP UW', zoomX:2, zoomLabel:'2× crop', weight:163, os:'Android 15 → 17', updates:7, tags:'5.8mm Ultra-Thin' },
+      { id:'s25p', name:'Galaxy S25+', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2495, gb7Mc:8729, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 LTPO AMOLED 2X', hz:120, nits:2600, battery:4900, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:190, os:'Android 15 → 17', updates:7 },
+      { id:'s25', name:'Galaxy S25', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2444, gb7Mc:8589, ram:12, storage:'128 – 512 GB', screen:6.2, res:'2340×1080 LTPO AMOLED 2X', hz:120, nits:2600, battery:4000, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:162, os:'Android 15 → 17', updates:7, tags:'Compact' },
+      { id:'s25fe', name:'Galaxy S25 FE', brand:'Samsung', cat:'phone', year:2025, chip:'Samsung Exynos 2400', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2340×1080 LTPO AMOLED', hz:120, nits:1900, battery:4900, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 8 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:190, os:'Android 16 → 17', updates:7, tags:'Fan Edition' },
+      { id:'s24u', name:'Galaxy S24 Ultra', brand:'Samsung', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1789, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:6.8, res:'3120×1440 AMOLED 2X', hz:120, nits:2600, battery:5000, chargeW:45, wirelessW:15, camMain:'200 MP + 50 MP 5× + 12 MP UW + 10 MP 3×', zoomX:5, zoomLabel:'5× optical', weight:232, os:'Android 14 → 17', updates:7, tags:'S Pen · Anti-Refl' },
+      { id:'s24p-sd', name:'Galaxy S24+ (Snapdragon)', brand:'Samsung', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1769, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 AMOLED 2X', hz:120, nits:2600, battery:4900, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:196, os:'Android 14 → 17', updates:7 },
+      { id:'s24p-ex', name:'Galaxy S24+ (Exynos 2400)', brand:'Samsung', cat:'phone', year:2024, chip:'Samsung Exynos 2400', gb7Sc:1722, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.7, res:'3120×1440 AMOLED 2X', hz:120, nits:2600, battery:4900, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:196, os:'Android 14 → 17', updates:7 },
+      { id:'s24-sd', name:'Galaxy S24 (Snapdragon)', brand:'Samsung', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1760, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.2, res:'2340×1080 AMOLED 2X', hz:120, nits:2600, battery:4000, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:167, os:'Android 14 → 17', updates:7 },
+      { id:'s24-ex', name:'Galaxy S24 (Exynos 2400)', brand:'Samsung', cat:'phone', year:2024, chip:'Samsung Exynos 2400', gb7Sc:1693, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.2, res:'2340×1080 AMOLED 2X', hz:120, nits:2600, battery:4000, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:167, os:'Android 14 → 17', updates:7 },
+      { id:'s24fe', name:'Galaxy S24 FE', brand:'Samsung', cat:'phone', year:2024, chip:'Samsung Exynos 2400e', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2340×1080 AMOLED 2X', hz:120, nits:1900, battery:4700, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 8 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:213, os:'Android 14+', updates:7, tags:'Fan Edition' },
+      { id:'s23u', name:'Galaxy S23 Ultra', brand:'Samsung', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1589, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:6.8, res:'3088×1440 AMOLED 2X', hz:120, nits:1750, battery:5000, chargeW:45, wirelessW:15, camMain:'200 MP + 10 MP 10× + 10 MP 3× + 12 MP UW', zoomX:10, zoomLabel:'10× optical periscope', weight:233, os:'Android 13 → 17', updates:4, tags:'10× Zoom · S Pen' },
+      { id:'s23p', name:'Galaxy S23+', brand:'Samsung', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1616, gb7Mc:null, ram:8, storage:'256 – 512 GB', screen:6.6, res:'2340×1080 AMOLED 2X', hz:120, nits:1750, battery:4700, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:196, os:'Android 13 → 17', updates:4 },
+      { id:'s23', name:'Galaxy S23', brand:'Samsung', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1571, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.1, res:'2340×1080 AMOLED 2X', hz:120, nits:1750, battery:3900, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:168, os:'Android 13 → 17', updates:4 },
+      { id:'s23fe', name:'Galaxy S23 FE', brand:'Samsung', cat:'phone', year:2023, chip:'Samsung Exynos 2200', gb7Sc:1324, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.4, res:'2340×1080 AMOLED 2X', hz:120, nits:null, battery:4500, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 8 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:209, os:'Android 13+', updates:4 },
+      { id:'s22u', name:'Galaxy S22 Ultra', brand:'Samsung', cat:'phone', year:2022, chip:'Exynos 2200 / SD 8 Gen 1', gb7Sc:1406, gb7Mc:3743, ram:12, storage:'128 GB – 1 TB', screen:6.8, res:'3088×1440 AMOLED 2X', hz:120, nits:1750, battery:5000, chargeW:45, wirelessW:15, camMain:'108 MP + 10 MP 10× + 10 MP 3×', zoomX:10, zoomLabel:'10× optical periscope', weight:228, os:'Android 12+', updates:4, tags:'1 sample upload · S Pen' },
+      { id:'s22p', name:'Galaxy S22+', brand:'Samsung', cat:'phone', year:2022, chip:'Snapdragon 8 Gen 1', gb7Sc:1206, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.6, res:'2340×1080 AMOLED 2X', hz:120, nits:1750, battery:4500, chargeW:45, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:195, os:'Android 12+', updates:4 },
+      { id:'s22', name:'Galaxy S22', brand:'Samsung', cat:'phone', year:2022, chip:'Snapdragon 8 Gen 1', gb7Sc:1158, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.1, res:'2340×1080 AMOLED 2X', hz:120, nits:1300, battery:3700, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:167, os:'Android 12+', updates:4 },
+      { id:'s21u', name:'Galaxy S21 Ultra 5G', brand:'Samsung', cat:'phone', year:2021, chip:'Samsung Exynos 2100', gb7Sc:980, gb7Mc:null, ram:12, storage:'128 – 512 GB', screen:6.8, res:'3200×1440 AMOLED 2X', hz:120, nits:1500, battery:5000, chargeW:25, wirelessW:15, camMain:'108 MP + 10 MP 10× + 10 MP 3×', zoomX:10, zoomLabel:'10× optical', weight:227, os:'Classic Flagship', updates:4 },
+      { id:'s21p', name:'Galaxy S21+ 5G', brand:'Samsung', cat:'phone', year:2021, chip:'Snapdragon 888', gb7Sc:1041, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2400×1080 AMOLED 2X', hz:120, nits:null, battery:4800, chargeW:25, wirelessW:15, camMain:'12 MP + 64 MP Tele + 12 MP UW', zoomX:1.1, zoomLabel:'3× hybrid', weight:200, os:'Classic Flagship', updates:4 },
+      { id:'s21fe', name:'Galaxy S21 FE', brand:'Samsung', cat:'phone', year:2022, chip:'Snapdragon 888', gb7Sc:1043, gb7Mc:null, ram:6, storage:'128 – 256 GB', screen:6.4, res:'2340×1080 AMOLED 2X', hz:120, nits:null, battery:4500, chargeW:25, wirelessW:15, camMain:'12 MP + 12 MP UW + 8 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:177, os:'Classic', updates:4 },
+      { id:'s21', name:'Galaxy S21 5G', brand:'Samsung', cat:'phone', year:2021, chip:'Snapdragon 888', gb7Sc:1014, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.2, res:'2400×1080 AMOLED 2X', hz:120, nits:null, battery:4000, chargeW:25, wirelessW:15, camMain:'12 MP + 64 MP Tele + 12 MP UW', zoomX:1.1, zoomLabel:'3× hybrid', weight:169, os:'Classic', updates:4 },
+      { id:'s20u', name:'Galaxy S20 Ultra 5G', brand:'Samsung', cat:'phone', year:2020, chip:'Snapdragon 865', gb7Sc:942, gb7Mc:null, ram:12, storage:'128 – 512 GB', screen:6.9, res:'3200×1440 AMOLED 2X', hz:120, nits:null, battery:5000, chargeW:45, wirelessW:15, camMain:'108 MP + 48 MP Periscope + 12 MP UW', zoomX:4, zoomLabel:'4× optical / 100× Space', weight:220, os:'Classic', updates:0 },
+      { id:'s20', name:'Galaxy S20 5G', brand:'Samsung', cat:'phone', year:2020, chip:'Snapdragon 865', gb7Sc:933, gb7Mc:null, ram:12, storage:'128 GB', screen:6.2, res:'3200×1440 AMOLED 2X', hz:120, nits:null, battery:4000, chargeW:25, wirelessW:15, camMain:'12 MP + 64 MP Tele + 12 MP UW', zoomX:1.1, zoomLabel:'3× hybrid', weight:163, os:'Classic', updates:0 },
+      { id:'s10p', name:'Galaxy S10+', brand:'Samsung', cat:'phone', year:2019, chip:'SD 855 / Exynos 9820', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 GB – 1 TB', screen:6.4, res:'3040×1440 AMOLED', hz:60, nits:null, battery:4100, chargeW:15, wirelessW:15, camMain:'12 MP + 12 MP 2× + 16 MP UW', zoomX:2, zoomLabel:'2× optical', weight:175, os:'Legacy (3.5mm jack)', updates:0, tags:'Classic' },
+
+      // -------------------- SAMSUNG FOLD / FLIP / NOTE --------------------
+      { id:'zfold8u', name:'Galaxy Z Fold8 Ultra', brand:'Samsung', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:null, gb7Mc:null, ram:16, storage:'Up to 1 TB', screen:8.0, res:'8.0″ inner / 6.5″ cover LTPO', hz:120, nits:3000, battery:5000, chargeW:45, wirelessW:null, camMain:'200 MP + 50 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:215, os:'Android 17 (One UI 9)', updates:7, tags:'Flagship Foldable · 4.1mm' },
+      { id:'zfold8', name:'Galaxy Z Fold8', brand:'Samsung', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2737, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:7.6, res:'7.6″ inner / 5.5″ cover AMOLED', hz:120, nits:null, battery:4660, batNote:'4,660 mAh rated', chargeW:null, wirelessW:null, camMain:'50 MP + 50 MP UW', zoomX:null, weight:210, os:'Android 17 (One UI 9)', updates:7, tags:'Foldable · 4.5mm open' },
+      { id:'zflip8', name:'Galaxy Z Flip8', brand:'Samsung', cat:'phone', year:2026, chip:'SD 8 Elite Gen 5 / Exynos 2600', gb7Sc:2696, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.9, res:'6.9″ inner / 4.1″ FlexWindow', hz:120, nits:null, battery:4300, chargeW:null, wirelessW:null, camMain:'50 MP FlexCam + 12 MP UW', zoomX:null, weight:180, os:'Android 17 (One UI 9)', updates:7, tags:'Clamshell · 6.1mm open' },
+      { id:'zfold7', name:'Galaxy Z Fold7', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2407, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:8.0, res:'2184×1968 AMOLED 2X', hz:120, nits:null, battery:4400, chargeW:25, wirelessW:15, camMain:'200 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:215, os:'Android 15 → 17', updates:7, tags:'Foldable · 4.2mm open' },
+      { id:'zflip7', name:'Galaxy Z Flip7', brand:'Samsung', cat:'phone', year:2025, chip:'Samsung Exynos 2500', gb7Sc:null, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.9, res:'2520×1080 inner / 4.1″ cover', hz:120, nits:null, battery:4300, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW', zoomX:null, weight:188, os:'Android 16 → 17', updates:7, tags:'Clamshell' },
+      { id:'zfold6', name:'Galaxy Z Fold6', brand:'Samsung', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1887, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:7.6, res:'AMOLED 2X Foldable', hz:120, nits:null, battery:4400, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:239, os:'Android 14 → 17', updates:7, tags:'Foldable' },
+      { id:'zflip6', name:'Galaxy Z Flip6', brand:'Samsung', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1699, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.7, res:'2640×1080 AMOLED 2X', hz:120, nits:null, battery:4000, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW', zoomX:null, weight:187, os:'Android 14 → 17', updates:7, tags:'Clamshell' },
+      { id:'zfold5', name:'Galaxy Z Fold5', brand:'Samsung', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1584, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:7.6, res:'AMOLED 2X Foldable', hz:120, nits:null, battery:4400, chargeW:25, wirelessW:15, camMain:'50 MP + 12 MP UW + 10 MP 3×', zoomX:3, zoomLabel:'3× optical', weight:253, os:'Android 13+', updates:4 },
+      { id:'zflip5', name:'Galaxy Z Flip5', brand:'Samsung', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1430, gb7Mc:null, ram:8, storage:'256 – 512 GB', screen:6.7, res:'2640×1080 AMOLED 2X', hz:120, nits:null, battery:3700, chargeW:25, wirelessW:15, camMain:'12 MP + 12 MP UW', zoomX:1, zoomLabel:'1× wide', weight:187, os:'Android 13+', updates:4 },
+      { id:'zfold4', name:'Galaxy Z Fold4', brand:'Samsung', cat:'phone', year:2022, chip:'Snapdragon 8+ Gen 1', gb7Sc:1452, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:7.6, res:'AMOLED 2X Foldable', hz:120, nits:null, battery:4400, chargeW:25, wirelessW:15, camMain:'50 MP Triple', zoomX:3, zoomLabel:'3× optical', weight:263, os:'Classic Foldable', updates:4 },
+      { id:'zflip4', name:'Galaxy Z Flip4', brand:'Samsung', cat:'phone', year:2022, chip:'Snapdragon 8+ Gen 1', gb7Sc:1405, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.7, res:'2640×1080 AMOLED 2X', hz:120, nits:null, battery:3700, chargeW:25, wirelessW:15, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:187, os:'Classic Clamshell', updates:4 },
+      { id:'zfold3', name:'Galaxy Z Fold3 5G', brand:'Samsung', cat:'phone', year:2021, chip:'Snapdragon 888', gb7Sc:1077, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:7.6, res:'AMOLED 2X Foldable', hz:120, nits:null, battery:4400, chargeW:25, wirelessW:11, camMain:'12 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:271, os:'Classic Foldable', updates:4 },
+      { id:'zflip3', name:'Galaxy Z Flip3', brand:'Samsung', cat:'phone', year:2021, chip:'Snapdragon 888', gb7Sc:1093, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'AMOLED 2X', hz:120, nits:null, battery:3300, chargeW:15, wirelessW:10, camMain:'12 MP Dual', zoomX:1, zoomLabel:'1× wide', weight:183, os:'Classic Clamshell', updates:4 },
+      { id:'zfold2', name:'Galaxy Z Fold2 5G', brand:'Samsung', cat:'phone', year:2020, chip:'Snapdragon 865+', gb7Sc:1000, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:7.6, res:'AMOLED 2X Foldable', hz:120, nits:null, battery:4500, chargeW:25, wirelessW:11, camMain:'12 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:282, os:'Classic Foldable', updates:0 },
+      { id:'note20u', name:'Galaxy Note20 Ultra 5G', brand:'Samsung', cat:'phone', year:2020, chip:'Snapdragon 865+', gb7Sc:989, gb7Mc:null, ram:12, storage:'128 – 512 GB', screen:6.9, res:'3088×1440 AMOLED 2X', hz:120, nits:null, battery:4500, chargeW:25, wirelessW:15, camMain:'108 MP + 12 MP 5× + 12 MP UW', zoomX:5, zoomLabel:'5× optical', weight:208, os:'Classic · S Pen · microSD', updates:0, tags:'Legend' },
+      { id:'note20', name:'Galaxy Note20 5G', brand:'Samsung', cat:'phone', year:2020, chip:'Snapdragon 865+', gb7Sc:966, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2400×1080 AMOLED', hz:60, nits:null, battery:4300, chargeW:25, wirelessW:15, camMain:'12 MP + 64 MP Tele + 12 MP UW', zoomX:1.1, zoomLabel:'3× hybrid', weight:192, os:'Classic · S Pen', updates:0 },
+
+      // -------------------- SAMSUNG GALAXY A SERIES --------------------
+      { id:'a57', name:'Galaxy A57', brand:'Samsung', cat:'phone', year:2026, chip:'Samsung Exynos 1680', gb7Sc:null, gb7Mc:null, gb6Sc:1375, gb6Mc:4406, ram:12, storage:'256 GB', screen:6.7, res:'2340×1080 Super AMOLED+', hz:120, nits:1900, battery:5000, chargeW:45, wirelessW:0, camMain:'50 MP + 12 MP UW + 5 MP Macro', zoomX:1, zoomLabel:'No telephoto', weight:179, os:'Android 16 (6 yr updates)', updates:6, tags:'Midrange Hit' },
+      { id:'a56', name:'Galaxy A56', brand:'Samsung', cat:'phone', year:2025, chip:'Samsung Exynos 1580', gb7Sc:1156, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2340×1080 Super AMOLED', hz:120, nits:1900, battery:5000, chargeW:45, wirelessW:0, camMain:'50 MP + 12 MP UW + 5 MP Macro', zoomX:1, zoomLabel:'No telephoto', weight:198, os:'Android 15 → 17 (6 yr)', updates:6, tags:'Best Value Samsung' },
+      { id:'a55', name:'Galaxy A55', brand:'Samsung', cat:'phone', year:2024, chip:'Samsung Exynos 1480', gb7Sc:950, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.6, res:'2340×1080 Super AMOLED', hz:120, nits:null, battery:5000, chargeW:25, wirelessW:0, camMain:'50 MP + 12 MP UW + 5 MP Macro', zoomX:1, zoomLabel:'No telephoto', weight:213, os:'Android 14+ (4 OS)', updates:4 },
+      { id:'a54', name:'Galaxy A54 5G', brand:'Samsung', cat:'phone', year:2023, chip:'Samsung Exynos 1380', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.4, res:'2340×1080 Super AMOLED', hz:120, nits:null, battery:5000, chargeW:25, wirelessW:0, camMain:'50 MP + 12 MP UW + 5 MP Macro', zoomX:1, zoomLabel:'No telephoto', weight:202, os:'Android 13+ (4 OS)', updates:4 },
+      { id:'a37', name:'Galaxy A37', brand:'Samsung', cat:'phone', year:2026, chip:'Samsung Exynos 1480', gb7Sc:952, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'Super AMOLED', hz:120, nits:null, battery:5000, chargeW:null, wirelessW:0, camMain:'50 MP Triple', zoomX:1, zoomLabel:'No telephoto', weight:null, os:'Android 16+', updates:6, tags:'Budget' },
+      { id:'a36', name:'Galaxy A36', brand:'Samsung', cat:'phone', year:2025, chip:'Snapdragon 6 Gen 3', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'2340×1080 Super AMOLED', hz:120, nits:null, battery:5000, chargeW:45, wirelessW:0, camMain:'50 MP + 8 MP UW + 5 MP Macro', zoomX:1, zoomLabel:'No telephoto', weight:null, os:'Android 15+ (6 yr)', updates:6, tags:'Budget' },
+
+      // -------------------- GOOGLE PIXEL --------------------
+      { id:'px11pxl', name:'Pixel 11 Pro XL', brand:'Google', cat:'phone', year:2026, chip:'Google Tensor G6 (2nm)', gb7Sc:null, gb7Mc:null, ram:12, ramNote:'12 GB (16 GB on 512 GB/1 TB)', storage:'256 GB – 1 TB', screen:6.8, res:'2992×1344 LTPO OLED', hz:120, nits:3600, battery:5115, chargeW:45, wirelessW:25, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical / 120× AI', weight:226, os:'Android 17 (7 yr)', updates:7, tags:'AI Camera Flagship' },
+      { id:'px11p', name:'Pixel 11 Pro', brand:'Google', cat:'phone', year:2026, chip:'Google Tensor G6 (2nm)', gb7Sc:null, gb7Mc:null, ram:12, ramNote:'12 GB (16 GB on 512 GB/1 TB)', storage:'256 GB – 1 TB', screen:6.3, res:'2856×1280 LTPO OLED', hz:120, nits:3600, battery:4850, chargeW:30, wirelessW:25, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical / 120× AI', weight:204, os:'Android 17 (7 yr)', updates:7, tags:'Compact Pro' },
+      { id:'px11', name:'Pixel 11', brand:'Google', cat:'phone', year:2026, chip:'Google Tensor G6 (2nm)', gb7Sc:null, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.3, res:'2424×1080 OLED', hz:120, nits:3000, battery:4985, chargeW:30, wirelessW:25, camMain:'48 MP + 13 MP UW + 10.8 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:196, os:'Android 17 (7 yr)', updates:7, tags:'5× Zoom Base' },
+      { id:'px10pxl', name:'Pixel 10 Pro XL', brand:'Google', cat:'phone', year:2025, chip:'Google Tensor G5', gb7Sc:null, gb7Mc:null, vulkan:4062, ram:16, storage:'256 GB – 1 TB', screen:6.8, res:'2992×1344 LTPO OLED', hz:120, nits:3300, battery:5200, chargeW:45, wirelessW:25, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical / 100× AI', weight:232, os:'Android 16 → 17 (7 yr)', updates:7 },
+      { id:'px10p', name:'Pixel 10 Pro', brand:'Google', cat:'phone', year:2025, chip:'Google Tensor G5', gb7Sc:1906, gb7Mc:null, ram:16, storage:'128 GB – 1 TB', screen:6.3, res:'2856×1280 LTPO OLED', hz:120, nits:3300, battery:4870, chargeW:30, wirelessW:15, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical / 100× AI', weight:207, os:'Android 16 → 17 (7 yr)', updates:7 },
+      { id:'px10', name:'Pixel 10', brand:'Google', cat:'phone', year:2025, chip:'Google Tensor G5', gb7Sc:1907, gb7Mc:null, ram:12, storage:'128 – 256 GB', screen:6.3, res:'2424×1080 OLED', hz:120, nits:3000, battery:4970, chargeW:30, wirelessW:15, camMain:'48 MP + 13 MP UW + 10.8 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:204, os:'Android 16 → 17 (7 yr)', updates:7 },
+      { id:'px9pxl', name:'Pixel 9 Pro XL', brand:'Google', cat:'phone', year:2024, chip:'Google Tensor G4', gb7Sc:1558, gb7Mc:null, ram:16, storage:'128 GB – 1 TB', screen:6.8, res:'LTPO OLED', hz:120, nits:3000, battery:5060, chargeW:37, wirelessW:23, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:221, os:'Android 14 → 17 (7 yr)', updates:7 },
+      { id:'px9p', name:'Pixel 9 Pro', brand:'Google', cat:'phone', year:2024, chip:'Google Tensor G4', gb7Sc:1570, gb7Mc:null, ram:16, storage:'128 GB – 1 TB', screen:6.3, res:'LTPO OLED', hz:120, nits:3000, battery:4700, chargeW:27, wirelessW:21, camMain:'50 MP + 48 MP UW + 48 MP 5×', zoomX:5, zoomLabel:'5× optical', weight:199, os:'Android 14 → 17 (7 yr)', updates:7 },
+      { id:'px9', name:'Pixel 9', brand:'Google', cat:'phone', year:2024, chip:'Google Tensor G4', gb7Sc:1395, gb7Mc:null, ram:12, storage:'128 – 256 GB', screen:6.3, res:'OLED', hz:120, nits:2700, battery:4700, chargeW:27, wirelessW:15, camMain:'50 MP + 48 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:198, os:'Android 14 → 17 (7 yr)', updates:7 },
+      { id:'px9a', name:'Pixel 9a', brand:'Google', cat:'phone', year:2025, chip:'Google Tensor G4', gb7Sc:1390, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.3, res:'OLED', hz:120, nits:null, battery:5100, chargeW:23, wirelessW:7.5, camMain:'48 MP + 13 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:186, os:'Android 15+ (7 yr)', updates:7, tags:'Best Value Pixel' },
+      { id:'px7p', name:'Pixel 7 Pro', brand:'Google', cat:'phone', year:2022, chip:'Google Tensor G2', gb7Sc:1298, gb7Mc:3764, ram:12, storage:'128 – 512 GB', screen:6.7, res:'3120×1440 LTPO OLED', hz:120, nits:1500, battery:5000, chargeW:23, wirelessW:23, camMain:'50 MP + 48 MP 5× + 12 MP UW', zoomX:5, zoomLabel:'5× optical', weight:212, os:'Android 13 → 17', updates:5 },
+      { id:'px6p', name:'Pixel 6 Pro', brand:'Google', cat:'phone', year:2021, chip:'Google Tensor', gb7Sc:1168, gb7Mc:null, ram:12, storage:'128 – 512 GB', screen:6.7, res:'3120×1440 LTPO OLED', hz:120, nits:null, battery:5003, chargeW:23, wirelessW:23, camMain:'50 MP + 48 MP 4× + 12 MP UW', zoomX:4, zoomLabel:'4× optical', weight:210, os:'Classic Pixel', updates:3 },
+      { id:'px6', name:'Pixel 6', brand:'Google', cat:'phone', year:2021, chip:'Google Tensor', gb7Sc:1206, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.4, res:'2400×1080 OLED', hz:90, nits:null, battery:4614, chargeW:21, wirelessW:21, camMain:'50 MP + 12 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:207, os:'Classic Pixel', updates:3 },
+
+      // -------------------- ONEPLUS --------------------
+      { id:'op15', name:'OnePlus 15', brand:'OnePlus', cat:'phone', year:2025, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:1950, gb7Mc:null, vulkan:25379, ram:12, ramNote:'12 GB / 16 GB LPDDR5X Ultra', storage:'256 – 512 GB', screen:6.78, res:'2772×1272 LTPO AMOLED', hz:165, nits:3600, battery:7300, chargeW:120, wirelessW:50, camMain:'50 MP + 50 MP UW + 50 MP 3.5×', zoomX:3.5, zoomLabel:'3.5× periscope', weight:211, os:'OxygenOS 16 (Android 16)', updates:4, tags:'7300 mAh · 165 Hz · IP69K' },
+      { id:'op13', name:'OnePlus 13', brand:'OnePlus', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:null, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.82, res:'3168×1440 LTPO AMOLED', hz:120, nits:null, battery:6000, chargeW:100, wirelessW:50, camMain:'50 MP Triple (Hasselblad)', zoomX:3, zoomLabel:'3× optical', weight:213, os:'OxygenOS 15 → 16', updates:4, tags:'6000 mAh' },
+      { id:'op13r', name:'OnePlus 13R', brand:'OnePlus', cat:'phone', year:2025, chip:'Snapdragon 8 Gen 3', gb7Sc:1051, gb7Mc:null, ram:12, storage:'256 GB', screen:6.78, res:'AMOLED LTPO', hz:120, nits:null, battery:6000, chargeW:80, wirelessW:0, camMain:'50 MP Triple', zoomX:2, zoomLabel:'2× telephoto', weight:null, os:'OxygenOS 15+', updates:4, tags:'Value Performance' },
+      { id:'op12', name:'OnePlus 12', brand:'OnePlus', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1336, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.82, res:'3168×1440 AMOLED', hz:120, nits:null, battery:5400, chargeW:100, wirelessW:50, camMain:'50 MP + 64 MP 3× + 48 MP UW', zoomX:3, zoomLabel:'3× optical', weight:220, os:'OxygenOS 14+', updates:4 },
+      { id:'op12r', name:'OnePlus 12R', brand:'OnePlus', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 2', gb7Sc:1053, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.78, res:'AMOLED LTPO', hz:120, nits:null, battery:5500, chargeW:100, wirelessW:0, camMain:'50 MP + 8 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:null, os:'OxygenOS 14+', updates:3 },
+      { id:'op11r', name:'OnePlus 11R', brand:'OnePlus', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1082, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.74, res:'AMOLED', hz:120, nits:null, battery:5000, chargeW:100, wirelessW:0, camMain:'50 MP + 8 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:null, os:'OxygenOS 13+', updates:3 },
+      { id:'op10p', name:'OnePlus 10 Pro 5G', brand:'OnePlus', cat:'phone', year:2022, chip:'Snapdragon 8 Gen 1', gb7Sc:1069, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.7, res:'3216×1440 AMOLED', hz:120, nits:null, battery:5000, chargeW:80, wirelessW:50, camMain:'48 MP + 50 MP UW + 8 MP 3.3×', zoomX:3.3, zoomLabel:'3.3× optical', weight:201, os:'Classic Flagship', updates:3 },
+
+      // -------------------- XIAOMI & POCO --------------------
+      { id:'mi17u', name:'Xiaomi 17 Ultra', brand:'Xiaomi', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:null, gb7Mc:null, ram:16, storage:'512 GB – 1 TB', screen:6.9, res:'2608×1200 HyperRGB LTPO', hz:120, nits:3500, battery:6000, chargeW:90, wirelessW:50, camMain:'Leica 1″ Sensor + 200 MP 75–100mm mech zoom', zoomX:4.3, zoomLabel:'75–100mm mech optical', weight:null, os:'HyperOS (Android 16)', updates:4, tags:'1″ Camera Monster' },
+      { id:'mi17', name:'Xiaomi 17', brand:'Xiaomi', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:null, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.3, res:'2656×1220 CrystalRes LTPO', hz:120, nits:3500, battery:6330, chargeW:100, wirelessW:50, camMain:'50 MP Leica + 50 MP 60mm + 50 MP UW', zoomX:2.6, zoomLabel:'60mm floating tele (5× crop)', weight:191, os:'HyperOS (Android 16)', updates:4, tags:'Compact · 6330 mAh' },
+      { id:'mi15p', name:'Xiaomi 15 Pro', brand:'Xiaomi', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1967, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:6.73, res:'AMOLED LTPO', hz:120, nits:null, battery:6100, chargeW:90, wirelessW:50, camMain:'50 MP Leica Triple', zoomX:5, zoomLabel:'5× periscope', weight:213, os:'HyperOS 2', updates:4 },
+      { id:'mi15', name:'Xiaomi 15', brand:'Xiaomi', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1836, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:6.36, res:'AMOLED LTPO', hz:120, nits:null, battery:5240, chargeW:90, wirelessW:50, camMain:'50 MP Leica Triple', zoomX:2.6, zoomLabel:'2.6× floating tele', weight:191, os:'HyperOS 2', updates:4 },
+      { id:'mi14p', name:'Xiaomi 14 Pro', brand:'Xiaomi', cat:'phone', year:2024, chip:'Snapdragon 8 Gen 3', gb7Sc:1352, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:6.73, res:'AMOLED LTPO', hz:120, nits:null, battery:4880, chargeW:120, wirelessW:50, camMain:'50 MP Leica Triple', zoomX:3.2, zoomLabel:'3.2× optical', weight:223, os:'HyperOS', updates:4 },
+      { id:'mi13', name:'Xiaomi 13', brand:'Xiaomi', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1244, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.36, res:'AMOLED', hz:120, nits:null, battery:4500, chargeW:67, wirelessW:50, camMain:'50 MP Leica Triple', zoomX:3.2, zoomLabel:'3.2× optical', weight:189, os:'HyperOS', updates:3 },
+      { id:'mi12p', name:'Xiaomi 12 Pro', brand:'Xiaomi', cat:'phone', year:2022, chip:'Snapdragon 8 Gen 1', gb7Sc:1057, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.73, res:'AMOLED LTPO', hz:120, nits:null, battery:4600, chargeW:120, wirelessW:50, camMain:'50 MP Triple', zoomX:2, zoomLabel:'2× optical', weight:205, os:'Classic', updates:3 },
+      { id:'pocox7p', name:'Xiaomi Poco X7 Pro', brand:'Xiaomi', cat:'phone', year:2025, chip:'Dimensity 8400 Ultra', gb7Sc:1054, gb7Mc:null, ram:8, storage:'256 – 512 GB', screen:6.67, res:'AMOLED 1.5K', hz:120, nits:null, battery:6000, chargeW:90, wirelessW:0, camMain:'50 MP + 8 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:null, os:'HyperOS 2', updates:3, tags:'Budget Gaming' },
+      { id:'pocof5p', name:'Xiaomi Poco F5 Pro', brand:'Xiaomi', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1194, gb7Mc:null, ram:8, storage:'256 – 512 GB', screen:6.67, res:'AMOLED 1440p', hz:120, nits:null, battery:5160, chargeW:67, wirelessW:30, camMain:'64 MP + 8 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:204, os:'Classic Value', updates:2 },
+
+      // -------------------- OTHER ANDROID FLAGSHIPS --------------------
+      { id:'np3', name:'Nothing Phone (3)', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8s Gen 4', gb7Sc:null, gb7Mc:null, ram:12, ramNote:'12 GB / 16 GB', storage:'256 – 512 GB', screen:6.67, res:'2800×1260 OLED', hz:120, nits:4500, battery:5150, chargeW:65, wirelessW:15, camMain:'50 MP + 50 MP 3× + 50 MP UW', zoomX:3, zoomLabel:'3× periscope', weight:218, os:'Nothing OS 3.5 (Android 15)', updates:5, tags:'Glyph Matrix · IP68' },
+      { id:'np3a', name:'Nothing Phone (3a)', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 7s Gen 3', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.8, res:'2392×1080 OLED', hz:120, nits:3000, battery:5000, chargeW:50, wirelessW:0, camMain:'50 MP + 50 MP 2× + 8 MP UW', zoomX:2, zoomLabel:'2× telephoto', weight:201, os:'Nothing OS 3', updates:3, tags:'Midrange Design' },
+      { id:'np2', name:'Nothing Phone (2)', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1401, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.7, res:'2412×1080 LTPO OLED', hz:120, nits:null, battery:4700, chargeW:45, wirelessW:15, camMain:'50 MP + 50 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:201, os:'Nothing OS', updates:3 },
+      { id:'iqoo15', name:'vivo iQOO 15', brand:'Other', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2557, gb7Mc:8919, vulkan:22373, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:144, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Gaming Beast' },
+      { id:'vx300p', name:'vivo X300 Pro', brand:'Other', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:2124, gb7Mc:null, vulkan:17237, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Flagship Camera', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Camera Flagship' },
+      { id:'vx200u', name:'vivo X200 Ultra', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2112, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Ultra Camera', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'vx200p', name:'vivo X200 Pro', brand:'Other', cat:'phone', year:2025, chip:'Dimensity 9400', gb7Sc:1844, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS 200 MP Tele', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'hm8p', name:'Honor Magic8 Pro', brand:'Other', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2016, gb7Mc:null, vulkan:25439, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Top Android GPU' },
+      { id:'hm7p', name:'Honor Magic7 Pro', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1758, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'ox9p', name:'Oppo Find X9 Pro', brand:'Other', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:1468, gb7Mc:null, vulkan:18713, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Camera', zoomX:null, weight:null, os:'ColorOS 16', updates:null },
+      { id:'ox8u', name:'Oppo Find X8 Ultra', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1348, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Ultra', zoomX:null, weight:null, os:'ColorOS 15', updates:null },
+      { id:'rgt7p', name:'Realme GT 7 Pro', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1376, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'50 MP Triple', zoomX:3, zoomLabel:'3× periscope', weight:null, os:'Realme UI', updates:null },
+      { id:'sx1v', name:'Sony Xperia 1 V', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1651, gb7Mc:null, ram:12, storage:'256 GB + microSD', screen:6.5, res:'4K 21:9 OLED', hz:120, nits:null, battery:5000, chargeW:30, wirelessW:15, camMain:'Exmor T + Cont. Zoom', zoomX:5.2, zoomLabel:'3.5–5.2× optical', weight:187, os:'Classic · 3.5mm jack', updates:2 },
+      { id:'zf10', name:'Asus Zenfone 10', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1504, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:5.9, res:'AMOLED', hz:144, nits:null, battery:4300, chargeW:30, wirelessW:15, camMain:'50 MP Gimbal + 13 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:172, os:'Classic Compact', updates:2 },
+
+      // -------------------- TABLETS: APPLE iPAD --------------------
+      { id:'ipdminia20', name:'iPad mini (A20 Pro)', brand:'Apple', cat:'tablet', year:2026, chip:'Apple A20 Pro', gb7Sc:3966, gb7Mc:null, ram:null, storage:'128 – 512 GB', screen:8.3, res:'Liquid Retina', hz:null, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:null, os:'iPadOS 27', updates:6, tags:'Fastest Compact Tablet' },
+      { id:'ipdpm5-13', name:'iPad Pro 13″ (M5)', brand:'Apple', cat:'tablet', year:2025, chip:'Apple M5', gb7Sc:3539, gb7Mc:null, ram:null, storage:'256 GB – 2 TB', screen:13.0, res:'Tandem OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:null, os:'iPadOS 26 → 27', updates:6, tags:'Pro Tablet' },
+      { id:'ipdpm5-11', name:'iPad Pro 11″ (M5)', brand:'Apple', cat:'tablet', year:2025, chip:'Apple M5', gb7Sc:3551, gb7Mc:null, ram:null, storage:'256 GB – 2 TB', screen:11.0, res:'Tandem OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:null, os:'iPadOS 26 → 27', updates:6, tags:'Pro Tablet' },
+      { id:'ipdpm4-13', name:'iPad Pro 13″ (M4)', brand:'Apple', cat:'tablet', year:2024, chip:'Apple M4', gb7Sc:3221, gb7Mc:null, ram:8, storage:'256 GB – 2 TB', screen:13.0, res:'2752×2064 Tandem OLED', hz:120, nits:1000, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:579, os:'iPadOS 17 → 27', updates:6 },
+      { id:'ipdpm4-11', name:'iPad Pro 11″ (M4)', brand:'Apple', cat:'tablet', year:2024, chip:'Apple M4', gb7Sc:3213, gb7Mc:null, ram:8, storage:'256 GB – 2 TB', screen:11.0, res:'Tandem OLED', hz:120, nits:1000, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:444, os:'iPadOS 17 → 27', updates:6 },
+      { id:'ipdam3-13', name:'iPad Air 13″ (M3)', brand:'Apple', cat:'tablet', year:2025, chip:'Apple M3', gb7Sc:2749, gb7Mc:11951, ram:8, storage:'128 GB – 1 TB', screen:13.0, res:'Liquid Retina LCD', hz:60, nits:600, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:616, os:'iPadOS 18+', updates:6 },
+      { id:'ipdam3-11', name:'iPad Air 11″ (M3)', brand:'Apple', cat:'tablet', year:2025, chip:'Apple M3', gb7Sc:2751, gb7Mc:null, ram:8, storage:'128 GB – 1 TB', screen:11.0, res:'Liquid Retina LCD', hz:60, nits:500, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:460, os:'iPadOS 18+', updates:6 },
+      { id:'ipdmini7', name:'iPad mini (7th gen, A17 Pro)', brand:'Apple', cat:'tablet', year:2024, chip:'Apple A17 Pro', gb7Sc:2491, gb7Mc:6646, ram:8, storage:'128 – 512 GB', screen:8.3, res:'Liquid Retina LCD', hz:60, nits:500, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:293, os:'iPadOS 18+', updates:6 },
+      { id:'ipda16', name:'iPad (11th gen, A16)', brand:'Apple', cat:'tablet', year:2025, chip:'Apple A16', gb7Sc:2354, gb7Mc:null, ram:6, storage:'128 – 512 GB', screen:11.0, res:'Liquid Retina LCD', hz:60, nits:500, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:null, os:'iPadOS 18+', updates:5, tags:'Best Value iPad' },
+      { id:'ipdam2-13', name:'iPad Air 13″ (M2)', brand:'Apple', cat:'tablet', year:2024, chip:'Apple M2', gb7Sc:2362, gb7Mc:null, ram:8, storage:'128 GB – 1 TB', screen:13.0, res:'Liquid Retina LCD', hz:60, nits:600, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:617, os:'iPadOS 17+', updates:5 },
+      { id:'ipdpm2-12', name:'iPad Pro 12.9″ (M2)', brand:'Apple', cat:'tablet', year:2022, chip:'Apple M2', gb7Sc:2354, gb7Mc:null, ram:8, storage:'128 GB – 2 TB', screen:12.9, res:'Mini-LED Liquid Retina XDR', hz:120, nits:1000, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP + 10 MP UW', zoomX:1, weight:682, os:'iPadOS 16+', updates:4 },
+      { id:'ipdam1', name:'iPad Air (5th gen, M1)', brand:'Apple', cat:'tablet', year:2022, chip:'Apple M1', gb7Sc:2149, gb7Mc:null, ram:8, storage:'64 – 256 GB', screen:10.9, res:'Liquid Retina LCD', hz:60, nits:500, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:461, os:'iPadOS 15+', updates:3 },
+      { id:'ipd10', name:'iPad (10th gen, A14)', brand:'Apple', cat:'tablet', year:2022, chip:'Apple A14 Bionic', gb7Sc:1856, gb7Mc:null, ram:4, storage:'64 – 256 GB', screen:10.9, res:'Liquid Retina LCD', hz:60, nits:500, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:477, os:'iPadOS 16+', updates:3 },
+
+      // -------------------- TABLETS: SAMSUNG GALAXY TAB --------------------
+      { id:'tabs12u', name:'Galaxy Tab S12 Ultra', brand:'Samsung', cat:'tablet', year:2026, chip:'Dimensity 9500', gb7Sc:2840, gb7Mc:9749, ram:12, storage:'256 GB+ (microSD)', screen:14.6, res:'2960×1848 AMOLED 2X', hz:120, nits:1600, battery:11600, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:692, os:'One UI 9 (Android 17)', updates:7, tags:'14.6″ · S Pen · IP68' },
+      { id:'tabs11u', name:'Galaxy Tab S11 Ultra', brand:'Samsung', cat:'tablet', year:2025, chip:'Dimensity 9400+ (3nm)', gb7Sc:2269, gb7Mc:null, ram:12, ramNote:'12 GB / 16 GB', storage:'256 GB – 1 TB + microSD', screen:14.6, res:'2960×1848 AMOLED 2X', hz:120, nits:1600, battery:11600, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:692, os:'Android 16 → 17 (7 yr)', updates:7, tags:'Anti-Refl · S Pen · 5.1mm' },
+      { id:'tabs11', name:'Galaxy Tab S11', brand:'Samsung', cat:'tablet', year:2025, chip:'Dimensity 9400+ (3nm)', gb7Sc:2255, gb7Mc:null, ram:12, storage:'128 – 512 GB + microSD', screen:11.0, res:'2560×1600 AMOLED 2X', hz:120, nits:1600, battery:8400, chargeW:45, wirelessW:0, camMain:'13 MP', zoomX:1, weight:469, os:'Android 16 → 17 (7 yr)', updates:7, tags:'S Pen · IP68' },
+      { id:'tabs10u', name:'Galaxy Tab S10 Ultra', brand:'Samsung', cat:'tablet', year:2024, chip:'Dimensity 9300+', gb7Sc:1842, gb7Mc:null, ram:12, storage:'256 GB – 1 TB + microSD', screen:14.6, res:'2960×1848 AMOLED 2X', hz:120, nits:930, battery:11200, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:718, os:'Android 14+ (7 yr)', updates:7 },
+      { id:'tabs10p', name:'Galaxy Tab S10+', brand:'Samsung', cat:'tablet', year:2024, chip:'Dimensity 9300+', gb7Sc:1834, gb7Mc:null, ram:12, storage:'256 – 512 GB + microSD', screen:12.4, res:'2800×1752 AMOLED 2X', hz:120, nits:null, battery:10090, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:null, os:'Android 14+ (7 yr)', updates:7 },
+      { id:'tabs9u', name:'Galaxy Tab S9 Ultra', brand:'Samsung', cat:'tablet', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1743, gb7Mc:null, ram:12, storage:'256 GB – 1 TB + microSD', screen:14.6, res:'2960×1848 AMOLED 2X', hz:120, nits:null, battery:11200, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:732, os:'Android 13+', updates:4 },
+      { id:'tabs9p', name:'Galaxy Tab S9+', brand:'Samsung', cat:'tablet', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1754, gb7Mc:null, ram:12, storage:'256 – 512 GB + microSD', screen:12.4, res:'2800×1752 AMOLED 2X', hz:120, nits:null, battery:10090, chargeW:45, wirelessW:0, camMain:'13 MP + 8 MP UW', zoomX:1, weight:581, os:'Android 13+', updates:4 },
+      { id:'tabs9', name:'Galaxy Tab S9', brand:'Samsung', cat:'tablet', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1744, gb7Mc:null, ram:8, storage:'128 – 256 GB + microSD', screen:11.0, res:'2560×1600 AMOLED 2X', hz:120, nits:750, battery:8400, chargeW:45, wirelessW:0, camMain:'13 MP', zoomX:1, weight:498, os:'Android 13+', updates:4 },
+      { id:'tabs8u', name:'Galaxy Tab S8 Ultra', brand:'Samsung', cat:'tablet', year:2022, chip:'Snapdragon 8 Gen 1', gb7Sc:1318, gb7Mc:null, ram:8, storage:'128 – 512 GB + microSD', screen:14.6, res:'AMOLED', hz:120, nits:null, battery:11200, chargeW:45, wirelessW:0, camMain:'13 MP + 6 MP UW', zoomX:1, weight:726, os:'Classic Tab', updates:4 },
+      { id:'tabs7p', name:'Galaxy Tab S7+', brand:'Samsung', cat:'tablet', year:2020, chip:'Snapdragon 865+', gb7Sc:1081, gb7Mc:null, ram:6, storage:'128 – 256 GB + microSD', screen:12.4, res:'AMOLED', hz:120, nits:null, battery:10090, chargeW:45, wirelessW:0, camMain:'13 MP + 5 MP UW', zoomX:1, weight:575, os:'Classic Tab', updates:0 },
+      { id:'tabs7', name:'Galaxy Tab S7', brand:'Samsung', cat:'tablet', year:2020, chip:'Snapdragon 865+', gb7Sc:1078, gb7Mc:null, ram:6, storage:'128 – 256 GB + microSD', screen:11.0, res:'LTPS LCD', hz:120, nits:null, battery:8000, chargeW:45, wirelessW:0, camMain:'13 MP + 5 MP UW', zoomX:1, weight:498, os:'Classic Tab', updates:0 }
+    ];
+
+    const PRESETS = [
+      { label: 'iPhone 18 Pro Max vs S26 Ultra', a: 'ip18pm', b: 's26u' },
+      { label: 'S26 Ultra vs S25 Ultra', a: 's26u', b: 's25u' },
+      { label: 'Pixel 11 Pro XL vs S26 Ultra', a: 'px11pxl', b: 's26u' },
+      { label: 'OnePlus 15 vs iPhone 18 Pro Max', a: 'op15', b: 'ip18pm' },
+      { label: 'Z Fold8 Ultra vs iPhone Duo', a: 'zfold8u', b: 'ipduo' },
+      { label: 'Tab S12 Ultra vs iPad Pro 13″ M5', a: 'tabs12u', b: 'ipdpm5-13' },
+      { label: 'Galaxy A57 vs Galaxy S25', a: 'a57', b: 's25' }
+    ];
+
+    const byId = id => DEVICES.find(d => d.id === id);
+    const fmt = n => typeof n === 'number' ? n.toLocaleString('en-US') : '—';
+    const isNum = n => typeof n === 'number' && !Number.isNaN(n);
+
+    // State
+    const params = new URLSearchParams(location.search);
+    let state = {
+      a: byId(params.get('a')) ? params.get('a') : 'ip18pm',
+      b: byId(params.get('b')) ? params.get('b') : 's26u',
+      diffOnly: false,
+      pickerSide: 'a',
+      catFilter: 'all',
+      brandFilter: 'All',
+      search: ''
     };
 
-    const DEVICES = [
-      // --- ALL 38 IPHONES (newest first in dropdowns, X through late 2026) ---
-      { id: "iphone-duo", name: "iPhone Duo", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2026, chip: "Apple A20 Pro", display: '7.6" inner / 5.4" outer OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 5400, batteryLabel: "5,400 mAh", weightG: 254, rearCam: "48 MP + 48 MP (Foldable)", port: "USB-C (10 Gbps)", gbSingle: 3918, gbMulti: 10788, scoreVersion: "GB7" },
-      { id: "iphone-18-pro-max", name: "iPhone 18 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2026, chip: "Apple A20 Pro", display: '6.9" OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 5567, batteryLabel: "5,567 mAh", batteryNote: "5,567 mAh eSIM / 5,391 mAh SIM", weightG: 249, rearCam: "48 MP triple (var. aperture) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 3995, gbMulti: 11262, scoreVersion: "GB7" },
-      { id: "iphone-18-pro", name: "iPhone 18 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2026, chip: "Apple A20 Pro", display: '6.3" OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 4288, batteryLabel: "4,288 mAh", batteryNote: "4,288 mAh eSIM / 4,056 mAh SIM", weightG: 211, rearCam: "48 MP triple (var. aperture) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 3988, gbMulti: 11222, scoreVersion: "GB7" },
-      { id: "iphone-17e", name: "iPhone 17e", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2026, chip: "Apple A19", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: 4005, batteryLabel: "4,005 mAh", weightG: 169, rearCam: "48 MP single", port: "USB-C (USB 2)", gbSingle: 2906, gbMulti: 8026, scoreVersion: "GB7" },
-      { id: "iphone-17-pro-max", name: "iPhone 17 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2025, chip: "Apple A19 Pro", display: '6.9" OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 5088, batteryLabel: "5,088 mAh", batteryNote: "5,088 mAh eSIM / 4,823 mAh SIM", weightG: 233, rearCam: "48 MP triple + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 3168, gbMulti: 8805, scoreVersion: "GB7" },
-      { id: "iphone-17-pro", name: "iPhone 17 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2025, chip: "Apple A19 Pro", display: '6.3" OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 4252, batteryLabel: "4,252 mAh", batteryNote: "4,252 mAh eSIM / 3,988 mAh SIM", weightG: 206, rearCam: "48 MP triple + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 3165, gbMulti: 8796, scoreVersion: "GB7" },
-      { id: "iphone-air", name: "iPhone Air", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2025, chip: "Apple A19 Pro", display: '6.5" OLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 3149, batteryLabel: "3,149 mAh", batteryNote: "eSIM-only", weightG: 165, rearCam: "48 MP single", port: "USB-C (USB 2)", gbSingle: 3023, gbMulti: 8455, scoreVersion: "GB7" },
-      { id: "iphone-17", name: "iPhone 17", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2025, chip: "Apple A19", display: '6.3" OLED (120 Hz)', refreshHz: 120, ramGb: 8, batteryMah: 3692, batteryLabel: "3,692 mAh", weightG: 177, rearCam: "48 MP + 48 MP", port: "USB-C (USB 2)", gbSingle: 3021, gbMulti: 8334, scoreVersion: "GB7" },
-      { id: "iphone-16e", name: "iPhone 16e", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2025, chip: "Apple A18", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: 4005, batteryLabel: "4,005 mAh", weightG: 167, rearCam: "48 MP single", port: "USB-C (USB 2)", gbSingle: 2719, gbMulti: 7289, scoreVersion: "GB7" },
-      { id: "iphone-16-pro-max", name: "iPhone 16 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2024, chip: "Apple A18 Pro", display: '6.9" OLED (120 Hz)', refreshHz: 120, ramGb: 8, batteryMah: 4685, batteryLabel: "4,685 mAh", weightG: 227, rearCam: "48 MP + 48 MP + 12 MP (5x) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 2878, gbMulti: 7723, scoreVersion: "GB7" },
-      { id: "iphone-16-pro", name: "iPhone 16 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2024, chip: "Apple A18 Pro", display: '6.3" OLED (120 Hz)', refreshHz: 120, ramGb: 8, batteryMah: 3582, batteryLabel: "3,582 mAh", weightG: 199, rearCam: "48 MP + 48 MP + 12 MP (5x) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 2897, gbMulti: 7814, scoreVersion: "GB7" },
-      { id: "iphone-16-plus", name: "iPhone 16 Plus", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2024, chip: "Apple A18", display: '6.7" OLED (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: 4674, batteryLabel: "4,674 mAh", weightG: 199, rearCam: "48 MP + 12 MP", port: "USB-C (USB 2)", gbSingle: 2803, gbMulti: 7590, scoreVersion: "GB7" },
-      { id: "iphone-16", name: "iPhone 16", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2024, chip: "Apple A18", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: 3561, batteryLabel: "3,561 mAh", weightG: 170, rearCam: "48 MP + 12 MP", port: "USB-C (USB 2)", gbSingle: 2802, gbMulti: 7619, scoreVersion: "GB7" },
-      { id: "iphone-15-pro-max", name: "iPhone 15 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2023, chip: "Apple A17 Pro", display: '6.7" OLED (120 Hz)', refreshHz: 120, ramGb: 8, batteryMah: 4422, batteryLabel: "4,422 mAh", weightG: 221, rearCam: "48 MP + 12 MP + 12 MP (5x) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 2506, gbMulti: 6838, scoreVersion: "GB7" },
-      { id: "iphone-15-pro", name: "iPhone 15 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2023, chip: "Apple A17 Pro", display: '6.1" OLED (120 Hz)', refreshHz: 120, ramGb: 8, batteryMah: 3274, batteryLabel: "3,274 mAh", weightG: 187, rearCam: "48 MP + 12 MP + 12 MP (3x) + LiDAR", port: "USB-C (10 Gbps)", gbSingle: 2497, gbMulti: 6826, scoreVersion: "GB7" },
-      { id: "iphone-15-plus", name: "iPhone 15 Plus", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2023, chip: "Apple A16 Bionic", display: '6.7" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 4383, batteryLabel: "4,383 mAh", weightG: 201, rearCam: "48 MP + 12 MP", port: "USB-C (USB 2)", gbSingle: 2271, gbMulti: 6000, scoreVersion: "GB7" },
-      { id: "iphone-15", name: "iPhone 15", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2023, chip: "Apple A16 Bionic", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 3349, batteryLabel: "3,349 mAh", weightG: 171, rearCam: "48 MP + 12 MP", port: "USB-C (USB 2)", gbSingle: 2257, gbMulti: 5983, scoreVersion: "GB7" },
-      { id: "iphone-14-pro-max", name: "iPhone 14 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2022, chip: "Apple A16 Bionic", display: '6.7" OLED (120 Hz)', refreshHz: 120, ramGb: 6, batteryMah: 4323, batteryLabel: "4,323 mAh", weightG: 240, rearCam: "48 MP + 12 MP + 12 MP (3x) + LiDAR", port: "Lightning", gbSingle: 2352, gbMulti: 6380, scoreVersion: "GB7" },
-      { id: "iphone-14-pro", name: "iPhone 14 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2022, chip: "Apple A16 Bionic", display: '6.1" OLED (120 Hz)', refreshHz: 120, ramGb: 6, batteryMah: 3200, batteryLabel: "3,200 mAh", weightG: 206, rearCam: "48 MP + 12 MP + 12 MP (3x) + LiDAR", port: "Lightning", gbSingle: 2364, gbMulti: 6409, scoreVersion: "GB7" },
-      { id: "iphone-14-plus", name: "iPhone 14 Plus", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2022, chip: "Apple A15 Bionic", display: '6.7" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 4325, batteryLabel: "4,325 mAh", weightG: 203, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 2099, gbMulti: 5426, scoreVersion: "GB7" },
-      { id: "iphone-14", name: "iPhone 14", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2022, chip: "Apple A15 Bionic", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 3279, batteryLabel: "3,279 mAh", weightG: 172, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 2082, gbMulti: 5391, scoreVersion: "GB7" },
-      { id: "iphone-se-3", name: "iPhone SE (3rd gen)", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2022, chip: "Apple A15 Bionic", display: '4.7" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 2018, batteryLabel: "2,018 mAh", weightG: 144, rearCam: "12 MP single", port: "Lightning", gbSingle: 2025, gbMulti: 5145, scoreVersion: "GB7" },
-      { id: "iphone-13-pro-max", name: "iPhone 13 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2021, chip: "Apple A15 Bionic", display: '6.7" OLED (120 Hz)', refreshHz: 120, ramGb: 6, batteryMah: 4352, batteryLabel: "4,352 mAh", weightG: 240, rearCam: "12 MP triple (3x) + LiDAR", port: "Lightning", gbSingle: 2114, gbMulti: 5482, scoreVersion: "GB7" },
-      { id: "iphone-13-pro", name: "iPhone 13 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2021, chip: "Apple A15 Bionic", display: '6.1" OLED (120 Hz)', refreshHz: 120, ramGb: 6, batteryMah: 3095, batteryLabel: "3,095 mAh", weightG: 204, rearCam: "12 MP triple (3x) + LiDAR", port: "Lightning", gbSingle: 2114, gbMulti: 5473, scoreVersion: "GB7" },
-      { id: "iphone-13", name: "iPhone 13", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2021, chip: "Apple A15 Bionic", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 3227, batteryLabel: "3,227 mAh", weightG: 174, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1954, gbMulti: 4971, scoreVersion: "GB7" },
-      { id: "iphone-13-mini", name: "iPhone 13 mini", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2021, chip: "Apple A15 Bionic", display: '5.4" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 2406, batteryLabel: "2,406 mAh", weightG: 140, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1977, gbMulti: 5019, scoreVersion: "GB7" },
-      { id: "iphone-12-pro-max", name: "iPhone 12 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2020, chip: "Apple A14 Bionic", display: '6.7" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 3687, batteryLabel: "3,687 mAh", weightG: 228, rearCam: "12 MP triple + LiDAR", port: "Lightning", gbSingle: 1944, gbMulti: 4722, scoreVersion: "GB7" },
-      { id: "iphone-12-pro", name: "iPhone 12 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2020, chip: "Apple A14 Bionic", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 6, batteryMah: 2815, batteryLabel: "2,815 mAh", weightG: 187, rearCam: "12 MP triple + LiDAR", port: "Lightning", gbSingle: 1892, gbMulti: 4506, scoreVersion: "GB7" },
-      { id: "iphone-12", name: "iPhone 12", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2020, chip: "Apple A14 Bionic", display: '6.1" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 2815, batteryLabel: "2,815 mAh", weightG: 162, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1819, gbMulti: 4268, scoreVersion: "GB7" },
-      { id: "iphone-12-mini", name: "iPhone 12 mini", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2020, chip: "Apple A14 Bionic", display: '5.4" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 2227, batteryLabel: "2,227 mAh", weightG: 133, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1832, gbMulti: 4302, scoreVersion: "GB7" },
-      { id: "iphone-se-2", name: "iPhone SE (2nd gen)", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2020, chip: "Apple A13 Bionic", display: '4.7" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 3, batteryMah: 1821, batteryLabel: "1,821 mAh", weightG: 148, rearCam: "12 MP single", port: "Lightning", gbSingle: 1400, gbMulti: 2808, scoreVersion: "GB7" },
-      { id: "iphone-11-pro-max", name: "iPhone 11 Pro Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2019, chip: "Apple A13 Bionic", display: '6.5" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 3969, batteryLabel: "3,969 mAh", weightG: 226, rearCam: "12 MP + 12 MP + 12 MP", port: "Lightning", gbSingle: 1509, gbMulti: 3450, scoreVersion: "GB7" },
-      { id: "iphone-11-pro", name: "iPhone 11 Pro", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2019, chip: "Apple A13 Bionic", display: '5.8" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 3046, batteryLabel: "3,046 mAh", weightG: 188, rearCam: "12 MP + 12 MP + 12 MP", port: "Lightning", gbSingle: 1452, gbMulti: 3276, scoreVersion: "GB7" },
-      { id: "iphone-11", name: "iPhone 11", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2019, chip: "Apple A13 Bionic", display: '6.1" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 3110, batteryLabel: "3,110 mAh", weightG: 194, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1518, gbMulti: 3293, scoreVersion: "GB7" },
-      { id: "iphone-xs-max", name: "iPhone XS Max", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2018, chip: "Apple A12 Bionic", display: '6.5" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 3174, batteryLabel: "3,174 mAh", weightG: 208, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1270, gbMulti: 2584, scoreVersion: "GB7" },
-      { id: "iphone-xs", name: "iPhone XS", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2018, chip: "Apple A12 Bionic", display: '5.8" OLED (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: 2658, batteryLabel: "2,658 mAh", weightG: 177, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: 1284, gbMulti: 2670, scoreVersion: "GB7" },
-      { id: "iphone-xr", name: "iPhone XR", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2018, chip: "Apple A12 Bionic", display: '6.1" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 3, batteryMah: 2942, batteryLabel: "2,942 mAh", weightG: 194, rearCam: "12 MP single", port: "Lightning", gbSingle: 1051, gbMulti: 2435, scoreVersion: "GB7" },
-      { id: "iphone-x", name: "iPhone X", brand: "Apple", group: "iPhones (X – Latest)", category: "phone", os: "iOS", year: 2017, chip: "Apple A11 Bionic", display: '5.8" OLED (60 Hz)', refreshHz: 60, ramGb: 3, batteryMah: 2716, batteryLabel: "2,716 mAh", weightG: 174, rearCam: "12 MP + 12 MP", port: "Lightning", gbSingle: null, gbMulti: null, scoreVersion: "GB7", note: "Maxes out on iOS 16.7; no GB7 chart avg" },
+    // Theme setup
+    const savedTheme = localStorage.getItem('sc_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const syncThemeBtn = () => {
+      const t = document.documentElement.getAttribute('data-theme');
+      document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+    };
+    syncThemeBtn();
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('sc_theme', next);
+      syncThemeBtn();
+    });
 
-      // --- ANDROID PHONES (starter GB6 estimates) ---
-      { id: "galaxy-s25-ultra", name: "Samsung Galaxy S25 Ultra", brand: "Samsung", group: "Android Phones (GB6 starter)", category: "phone", os: "Android", year: 2025, chip: "Snapdragon 8 Elite", display: '6.9" LTPO AMOLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 5000, batteryLabel: "5,000 mAh", weightG: 218, rearCam: "200 MP + 50 MP UW + 50 MP 5x + 10 MP 3x", port: "USB-C (USB 3.2) + Wireless", gbSingle: 3100, gbMulti: 9800, scoreVersion: "GB6" },
-      { id: "galaxy-s24-ultra", name: "Samsung Galaxy S24 Ultra", brand: "Samsung", group: "Android Phones (GB6 starter)", category: "phone", os: "Android", year: 2024, chip: "Snapdragon 8 Gen 3", display: '6.8" LTPO AMOLED (120 Hz)', refreshHz: 120, ramGb: 12, batteryMah: 5000, batteryLabel: "5,000 mAh", weightG: 232, rearCam: "200 MP + 12 MP UW + 50 MP 5x + 10 MP 3x", port: "USB-C (USB 3.2) + Wireless", gbSingle: 2250, gbMulti: 7000, scoreVersion: "GB6" },
-      { id: "pixel-9-pro", name: "Google Pixel 9 Pro", brand: "Google", group: "Android Phones (GB6 starter)", category: "phone", os: "Android", year: 2024, chip: "Google Tensor G4", display: '6.3" LTPO OLED (120 Hz)', refreshHz: 120, ramGb: 16, batteryMah: 4700, batteryLabel: "4,700 mAh", weightG: 199, rearCam: "50 MP + 48 MP UW + 48 MP 5x", port: "USB-C (USB 3.2) + Wireless", gbSingle: 1900, gbMulti: 4700, scoreVersion: "GB6" },
-      { id: "oneplus-13", name: "OnePlus 13", brand: "OnePlus", group: "Android Phones (GB6 starter)", category: "phone", os: "Android", year: 2024, chip: "Snapdragon 8 Elite", display: '6.82" LTPO AMOLED (120 Hz)', refreshHz: 120, ramGb: 12, ramLabel: "12 / 16 GB", batteryMah: 6000, batteryLabel: "6,000 mAh", weightG: 213, rearCam: "50 MP + 50 MP UW + 50 MP 3x", port: "USB-C (USB 3.2) + fast charging", gbSingle: 3000, gbMulti: 9200, scoreVersion: "GB6" },
-
-      // --- IPADS (starter GB6 estimates) ---
-      { id: "ipad-pro-13-m4", name: "iPad Pro 13-inch (M4)", brand: "Apple", group: "iPads (GB6 starter)", category: "tablet", os: "iPadOS", year: 2024, chip: "Apple M4", display: '13.0" Tandem OLED (120 Hz)', refreshHz: 120, ramGb: 8, ramLabel: "8 / 16 GB (1TB+)", batteryMah: null, batteryLabel: "38.99 Wh", weightG: 579, rearCam: "12 MP rear + 12 MP landscape front", port: "Thunderbolt / USB 4", gbSingle: 3700, gbMulti: 14500, scoreVersion: "GB6" },
-      { id: "ipad-air-11-m2", name: "iPad Air 11-inch (M2)", brand: "Apple", group: "iPads (GB6 starter)", category: "tablet", os: "iPadOS", year: 2024, chip: "Apple M2", display: '11" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: null, batteryLabel: "28.93 Wh", weightG: 462, rearCam: "12 MP rear + 12 MP landscape front", port: "USB-C (10 Gbps)", gbSingle: 2600, gbMulti: 9900, scoreVersion: "GB6" },
-      { id: "ipad-air-13-m2", name: "iPad Air 13-inch (M2)", brand: "Apple", group: "iPads (GB6 starter)", category: "tablet", os: "iPadOS", year: 2024, chip: "Apple M2", display: '13" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 8, batteryMah: null, batteryLabel: "36.59 Wh", weightG: 617, rearCam: "12 MP rear + 12 MP landscape front", port: "USB-C (10 Gbps)", gbSingle: 2600, gbMulti: 9900, scoreVersion: "GB6" },
-      { id: "ipad-10th-gen", name: "iPad (10th gen)", brand: "Apple", group: "iPads (GB6 starter)", category: "tablet", os: "iPadOS", year: 2022, chip: "Apple A14 Bionic", display: '10.9" IPS LCD (60 Hz)', refreshHz: 60, ramGb: 4, batteryMah: null, batteryLabel: "28.6 Wh", weightG: 477, rearCam: "12 MP rear + 12 MP landscape front", port: "USB-C (USB 2.0)", gbSingle: 2100, gbMulti: 4800, scoreVersion: "GB6" },
-
-      // --- ANDROID TABLETS (starter GB6 estimates) ---
-      { id: "galaxy-tab-s10-ultra", name: "Samsung Galaxy Tab S10 Ultra", brand: "Samsung", group: "Android Tablets (GB6 starter)", category: "tablet", os: "Android", year: 2024, chip: "MediaTek Dimensity 9300+", display: '14.6" AMOLED (120 Hz)', refreshHz: 120, ramGb: 12, ramLabel: "12 / 16 GB", batteryMah: 11200, batteryLabel: "11,200 mAh", weightG: 718, rearCam: "13 MP + 8 MP UW / dual 12 MP front", port: "USB-C (USB 3.2)", gbSingle: 2200, gbMulti: 7400, scoreVersion: "GB6" },
-      { id: "galaxy-tab-s9-ultra", name: "Samsung Galaxy Tab S9 Ultra", brand: "Samsung", group: "Android Tablets (GB6 starter)", category: "tablet", os: "Android", year: 2023, chip: "Snapdragon 8 Gen 2", display: '14.6" AMOLED (120 Hz)', refreshHz: 120, ramGb: 12, ramLabel: "12 / 16 GB", batteryMah: 11200, batteryLabel: "11,200 mAh", weightG: 732, rearCam: "13 MP + 8 MP UW / dual 12 MP front", port: "USB-C (USB 3.2)", gbSingle: 2050, gbMulti: 5300, scoreVersion: "GB6" },
-      { id: "galaxy-tab-s9", name: "Samsung Galaxy Tab S9", brand: "Samsung", group: "Android Tablets (GB6 starter)", category: "tablet", os: "Android", year: 2023, chip: "Snapdragon 8 Gen 2", display: '11.0" AMOLED (120 Hz)', refreshHz: 120, ramGb: 8, ramLabel: "8 / 12 GB", batteryMah: 8400, batteryLabel: "8,400 mAh", weightG: 498, rearCam: "13 MP rear + 12 MP front", port: "USB-C (USB 3.2)", gbSingle: 2050, gbMulti: 5300, scoreVersion: "GB6" },
-      { id: "oneplus-pad-2", name: "OnePlus Pad 2", brand: "OnePlus", group: "Android Tablets (GB6 starter)", category: "tablet", os: "Android", year: 2024, chip: "Snapdragon 8 Gen 3", display: '12.1" IPS LCD (144 Hz)', refreshHz: 144, ramGb: 12, batteryMah: 9510, batteryLabel: "9,510 mAh", weightG: 584, rearCam: "13 MP rear + 8 MP front", port: "USB-C (USB 3.2)", gbSingle: 2200, gbMulti: 6800, scoreVersion: "GB6" }
-    ];
-
-    const QUICK_MATCHUPS = [
-      ["iphone-18-pro-max", "iphone-16-pro-max", "18 Pro Max vs 16 Pro Max"],
-      ["iphone-15-pro-max", "iphone-13-pro-max", "15 Pro Max vs 13 Pro Max"],
-      ["iphone-17-pro", "iphone-17", "17 Pro vs 17"],
-      ["iphone-x", "iphone-15", "iPhone X vs 15"],
-      ["galaxy-s25-ultra", "pixel-9-pro", "S25 Ultra vs Pixel 9 Pro"],
-      ["ipad-pro-13-m4", "galaxy-tab-s10-ultra", "iPad Pro M4 vs Tab S10 Ultra"]
-    ];
-
-    let activeCat = "all";
-    const selectA = document.getElementById("device-a");
-    const selectB = document.getElementById("device-b");
-    const outputEl = document.getElementById("compare-output");
-
-    function byId(id) {
-      return DEVICES.find((d) => d.id === id);
+    // Helper: compare two numeric values
+    function cmp(av, bv, higherBetter = true) {
+      if (!isNum(av) || !isNum(bv)) return { winner: 'na', pct: 0, diff: 0 };
+      if (av === bv) return { winner: 'tie', pct: 0, diff: 0 };
+      const aWins = higherBetter ? av > bv : av < bv;
+      const hi = Math.max(av, bv), lo = Math.min(av, bv);
+      const pct = lo > 0 ? Math.round(((hi - lo) / lo) * 100) : 0;
+      return { winner: aWins ? 'a' : 'b', pct, diff: Math.abs(av - bv) };
     }
 
-    function applyConfig() {
-      document.title = SITE_CONFIG.siteName + " — Phone & Tablet Side-by-Side Comparison";
-      document.getElementById("site-brand").textContent = SITE_CONFIG.siteName;
-      document.getElementById("footer-brand").textContent = SITE_CONFIG.siteName;
-      document.querySelectorAll(".brand-inline").forEach((el) => { el.textContent = SITE_CONFIG.siteName; });
-      document.getElementById("about-updated").textContent = SITE_CONFIG.lastUpdated;
-      document.getElementById("privacy-date").textContent = SITE_CONFIG.lastUpdated;
-      document.getElementById("footer-year").textContent = new Date().getFullYear();
-      const emailLink = document.getElementById("contact-email-link");
-      emailLink.textContent = SITE_CONFIG.contactEmail;
-      emailLink.href = "mailto:" + SITE_CONFIG.contactEmail;
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    function filteredDevices() {
-      if (activeCat === "all") return DEVICES;
-      return DEVICES.filter((d) => d.category === activeCat);
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2100);
     }
 
-    function buildGroupedOptions(list) {
-      const groups = [];
-      const seen = new Map();
-      list.forEach((d) => {
-        if (!seen.has(d.group)) {
-          seen.set(d.group, []);
-          groups.push(d.group);
-        }
-        seen.get(d.group).push(d);
+    function updateUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('a', state.a);
+      u.searchParams.set('b', state.b);
+      history.replaceState({}, '', u);
+    }
+
+    // Build Presets
+    function renderPresets() {
+      const bar = document.getElementById('presetBar');
+      bar.innerHTML = PRESETS.map(p => {
+        const active = state.a === p.a && state.b === p.b;
+        return `<button class="chip ${active ? 'active' : ''}" data-a="${p.a}" data-b="${p.b}" type="button">${escapeHtml(p.label)}</button>`;
+      }).join('');
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.a = btn.dataset.a;
+          state.b = btn.dataset.b;
+          renderAll();
+        });
       });
-      return groups.map((g) => {
-        const opts = seen.get(g).map((d) =>
-          `<option value="${d.id}">${d.name} (${d.year})</option>`
-        ).join("");
-        return `<optgroup label="${g}">${opts}</optgroup>`;
-      }).join("");
     }
 
-    function populateSelects(preferredA, preferredB) {
-      const list = filteredDevices();
-      const html = buildGroupedOptions(list);
-      selectA.innerHTML = html;
-      selectB.innerHTML = html;
+    // Render everything
+    function renderAll() {
+      updateUrl();
+      const A = byId(state.a), B = byId(state.b);
+      document.getElementById('dbCountBadge').textContent = `${DEVICES.length} verified devices`;
 
-      const validIds = new Set(list.map((d) => d.id));
-      selectA.value = validIds.has(preferredA) ? preferredA : list[0].id;
-      if (validIds.has(preferredB) && preferredB !== selectA.value) {
-        selectB.value = preferredB;
-      } else {
-        const fallback = list.find((d) => d.id !== selectA.value) || list[0];
-        selectB.value = fallback.id;
-      }
-    }
+      // Compute key numeric comparisons
+      const cSc = cmp(A.gb7Sc, B.gb7Sc, true);
+      const cMc = cmp(A.gb7Mc, B.gb7Mc, true);
+      const cVk = cmp(A.vulkan, B.vulkan, true);
+      const cRam = cmp(A.ram, B.ram, true);
+      const cScr = cmp(A.screen, B.screen, true);
+      const cHz = cmp(A.hz, B.hz, true);
+      const cNit = cmp(A.nits, B.nits, true);
+      const cBat = cmp(A.battery, B.battery, true);
+      const cChg = cmp(A.chargeW, B.chargeW, true);
+      const cWir = cmp(A.wirelessW, B.wirelessW, true);
+      const cZm = cmp(A.zoomX, B.zoomX, true);
+      const cWt = cmp(A.weight, B.weight, false); // lighter wins!
+      const cYr = cmp(A.year, B.year, true);
+      const cUpd = cmp(A.updates, B.updates, true);
 
-    function syncUrl(aId, bId) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("a", aId);
-        url.searchParams.set("b", bId);
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {}
-    }
+      const tallies = [cSc, cMc, cVk, cRam, cScr, cHz, cNit, cBat, cChg, cWir, cZm, cWt, cYr, cUpd];
+      let aWins = 0, bWins = 0, ties = 0;
+      tallies.forEach(r => { if (r.winner === 'a') aWins++; else if (r.winner === 'b') bWins++; else if (r.winner === 'tie') ties++; });
 
-    function makeRow(label, subLabel, valA, valB, opts = {}) {
-      const {
-        numA = null,
-        numB = null,
-        higherBetter = true,
-        allowBar = true,
-        diffMode = "none",
-        subA = "",
-        subB = ""
-      } = opts;
+      renderPresets();
 
-      const validNums = allowBar && typeof numA === "number" && typeof numB === "number";
-      const max = validNums ? Math.max(numA, numB, 1) : 1;
-      const winA = validNums && numA !== numB && (higherBetter ? numA > numB : numA < numB);
-      const winB = validNums && numA !== numB && (higherBetter ? numB > numA : numB < numA);
+      // Arena Picker Cards
+      const renderCard = (d, side, lead, other) => {
+        const scRes = cmp(d.gb7Sc, other.gb7Sc, true);
+        const batRes = cmp(d.battery, other.battery, true);
+        const wtRes = cmp(d.weight, other.weight, false);
+        const scText = isNum(d.gb7Sc) ? `GB7 SC ${fmt(d.gb7Sc)}` : (isNum(d.gb6Sc) ? `GB6 SC ${fmt(d.gb6Sc)}` : 'GB7 Pending');
+        return `
+          <div class="picker-top">
+            <span class="side-tag">Device ${side.toUpperCase()} · ${escapeHtml(d.brand)}</span>
+            <span class="picker-change">Tap to change ▾</span>
+          </div>
+          <div class="picker-name">${escapeHtml(d.name)}</div>
+          <div class="picker-meta">${escapeHtml(d.chip)} · ${d.year}${d.tags ? ' · ' + escapeHtml(d.tags) : ''}</div>
+          <div class="picker-mini">
+            <span class="mini-stat ${scRes.winner === 'a' ? 'win-pill' : ''}">${scText}</span>
+            ${d.screen ? `<span class="mini-stat">${d.screen}″${d.hz ? ' · ' + d.hz + ' Hz' : ''}</span>` : ''}
+            ${d.battery ? `<span class="mini-stat ${batRes.winner === 'a' ? 'win-pill' : ''}">${fmt(d.battery)} mAh</span>` : (d.batNote ? `<span class="mini-stat">${escapeHtml(d.batNote)}</span>` : '')}
+            ${d.weight ? `<span class="mini-stat ${wtRes.winner === 'a' ? 'win-pill' : ''}">${d.weight} g</span>` : ''}
+          </div>
+        `;
+      };
+      const elA = document.getElementById('pickA');
+      const elB = document.getElementById('pickB');
+      elA.className = `picker-card side-a ${aWins > bWins ? 'leading' : ''}`;
+      elB.className = `picker-card side-b ${bWins > aWins ? 'leading' : ''}`;
+      elA.innerHTML = renderCard(A, 'a', aWins > bWins, B);
+      elB.innerHTML = renderCard(B, 'b', bWins > aWins, A);
 
-      let diffText = "";
-      if (validNums && numA !== numB) {
-        const hi = Math.max(numA, numB);
-        const lo = Math.min(numA, numB);
-        if (diffMode === "pct" && lo > 0) {
-          const pct = ((hi - lo) / lo) * 100;
-          if (pct >= 1) diffText = `+${pct.toFixed(0)}% faster`;
-        } else if (diffMode === "mah") {
-          diffText = `+${(hi - lo).toLocaleString()} mAh`;
-        } else if (diffMode === "weight") {
-          diffText = `${hi - lo} g lighter`;
-        } else if (diffMode === "hz") {
-          diffText = `Smoother`;
-        } else if (diffMode === "ram") {
-          diffText = `+${hi - lo} GB`;
-        }
-      }
+      // Verdict & Pros/Cons Builder
+      const aPros = [], aCons = [], bPros = [], bCons = [];
+      const addProCon = (res, label, aVal, bVal, detailA, detailB) => {
+        if (res.winner === 'a') { aPros.push(`${label} (${detailA})`); bCons.push(`Trails in ${label.toLowerCase()} (${detailB})`); }
+        else if (res.winner === 'b') { bPros.push(`${label} (${detailB})`); aCons.push(`Trails in ${label.toLowerCase()} (${detailA})`); }
+      };
 
-      const barA = validNums
-        ? `<div class="bar-track"><div class="bar-fill-a" style="width:${Math.max(8, Math.round((numA / max) * 100))}%"></div></div>`
-        : "";
-      const barB = validNums
-        ? `<div class="bar-track"><div class="bar-fill-b" style="width:${Math.max(8, Math.round((numB / max) * 100))}%"></div></div>`
-        : "";
+      addProCon(cSc, 'Faster single-core CPU', A.gb7Sc, B.gb7Sc, `+${cSc.pct}% (${fmt(A.gb7Sc)})`, `${fmt(B.gb7Sc)} vs ${fmt(A.gb7Sc)}`);
+      addProCon(cMc, 'Stronger multi-core CPU', A.gb7Mc, B.gb7Mc, `+${cMc.pct}% (${fmt(A.gb7Mc)})`, `${fmt(B.gb7Mc)} vs ${fmt(A.gb7Mc)}`);
+      addProCon(cVk, 'Faster Vulkan GPU', A.vulkan, B.vulkan, `${fmt(A.vulkan)} (+${cVk.pct}%)`, `${fmt(B.vulkan)}`);
+      addProCon(cBat, 'Larger battery capacity', A.battery, B.battery, `${fmt(A.battery)} mAh (+${fmt(cBat.diff)})`, `${fmt(B.battery)} mAh`);
+      addProCon(cChg, 'Faster wired charging', A.chargeW, B.chargeW, `${A.chargeW}W vs ${B.chargeW}W`, `${B.chargeW}W vs ${A.chargeW}W`);
+      addProCon(cHz, 'Smoother display refresh', A.hz, B.hz, `${A.hz} Hz vs ${B.hz} Hz`, `${B.hz} Hz vs ${A.hz} Hz`);
+      addProCon(cNit, 'Brighter peak display', A.nits, B.nits, `${fmt(A.nits)} nits`, `${fmt(B.nits)} nits`);
+      addProCon(cZm, 'Longer optical/tele zoom', A.zoomX, B.zoomX, `${A.zoomX}× vs ${B.zoomX}×`, `${B.zoomX}× vs ${A.zoomX}×`);
+      addProCon(cWt, 'Lighter in hand', A.weight, B.weight, `${A.weight} g (−${cWt.diff} g)`, `${B.weight} g (+${cWt.diff} g)`);
+      addProCon(cRam, 'More base RAM', A.ram, B.ram, `${A.ram} GB vs ${B.ram} GB`, `${B.ram} GB vs ${A.ram} GB`);
+      addProCon(cYr, 'Newer generation', A.year, B.year, `${A.year} vs ${B.year}`, `${B.year} vs ${A.year}`);
+      addProCon(cUpd, 'Longer OS update promise', A.updates, B.updates, `${A.updates} yrs vs ${B.updates} yrs`, `${B.updates} yrs vs ${A.updates} yrs`);
 
-      return `
-        <div class="sbs-cell sbs-a ${winA ? "sbs-win" : ""}">
-          <div class="val-main">${valA}</div>
-          ${subA ? `<div class="val-sub">${subA}</div>` : ""}
-          ${winA && diffText ? `<span class="win-diff">${diffText}</span>` : ""}
-          ${barA}
+      // Add qualitative context notes when relevant
+      if (A.id === 's26u' && B.id !== 's26u') aPros.push('Built-in Privacy Display, S Pen & 200 MP main sensor');
+      if (B.id === 's26u' && A.id !== 's26u') bPros.push('Built-in Privacy Display, S Pen & 200 MP main sensor');
+      if (A.brand === 'Apple' && B.brand !== 'Apple') aPros.push('iOS ecosystem, Apple Silicon efficiency & strong resale value');
+      if (B.brand === 'Apple' && A.brand !== 'Apple') bPros.push('iOS ecosystem, Apple Silicon efficiency & strong resale value');
+      if (A.brand === 'Google' && B.brand !== 'Google') aPros.push('Clean Pixel UI, Gemini Intelligence & reliable still photography');
+      if (B.brand === 'Google' && A.brand !== 'Google') bPros.push('Clean Pixel UI, Gemini Intelligence & reliable still photography');
+      if (A.id === 'op15') aPros.push('IP69K durability + 165 Hz gaming display & huge Si/C battery');
+      if (B.id === 'op15') bPros.push('IP69K durability + 165 Hz gaming display & huge Si/C battery');
+
+      // Scenario Verdict Logic
+      const scenarios = [
+        (() => {
+          let w = 'na', why = 'No matched GB7/GPU data for both devices yet — compare chipsets and cooling.';
+          if (cMc.winner === 'a' || (cMc.winner === 'na' && cSc.winner === 'a')) {
+            w = 'a'; why = `${A.name} leads raw CPU speed${cMc.winner==='a' ? ` (+${cMc.pct}% multi-core)` : ` (+${cSc.pct}% single-core)`}${cHz.winner==='b' ? `, though ${B.name} has a higher ${B.hz} Hz screen.` : '.'}`;
+          } else if (cMc.winner === 'b' || (cMc.winner === 'na' && cSc.winner === 'b')) {
+            w = 'b'; why = `${B.name} leads raw CPU speed${cMc.winner==='b' ? ` (+${cMc.pct}% multi-core)` : ` (+${cSc.pct}% single-core)`}${cHz.winner==='a' ? `, though ${A.name} has a higher ${A.hz} Hz screen.` : '.'}`;
+          } else if (cVk.winner !== 'na' && cVk.winner !== 'tie') {
+            w = cVk.winner; why = `${w==='a'?A.name:B.name} leads Vulkan GPU graphics (+${cVk.pct}%).`;
+          } else if (cHz.winner !== 'na' && cHz.winner !== 'tie') {
+            w = cHz.winner; why = `${w==='a'?A.name:B.name} offers a smoother ${w==='a'?A.hz:B.hz} Hz refresh rate.`;
+          }
+          return { icon:'🎮', title:'Gaming & Heavy Tasks', w, why };
+        })(),
+        (() => {
+          let w = cSc.winner !== 'na' ? cSc.winner : (cYr.winner !== 'na' ? cYr.winner : 'na');
+          let why = cSc.winner === 'a' ? `${A.name} scores ${cSc.pct}% higher in Geekbench 7 single-core for snappier app launches.` :
+                    cSc.winner === 'b' ? `${B.name} scores ${cSc.pct}% higher in Geekbench 7 single-core for snappier app launches.` :
+                    cSc.winner === 'tie' ? 'Virtually identical single-core responsiveness.' :
+                    'Compare chip generation until verified GB7 scores are indexed for both.';
+          return { icon:'⚡', title:'Everyday Speed', w, why };
+        })(),
+        (() => {
+          let w = cZm.winner !== 'na' ? cZm.winner : 'na';
+          let why = w === 'a' ? `${A.name} reaches further with ${A.zoomLabel || A.zoomX+'× zoom'} vs ${B.zoomLabel || B.zoomX+'×'}. Note: real photo quality also depends on processing & sensor size.` :
+                    w === 'b' ? `${B.name} reaches further with ${B.zoomLabel || B.zoomX+'× zoom'} vs ${A.zoomLabel || A.zoomX+'×'}. Note: real photo quality also depends on processing & sensor size.` :
+                    w === 'tie' ? `Matched zoom reach (${A.zoomX}×) — pick based on color science and video preference.` :
+                    'Both camera systems vary in tuning and sensor specs; see full camera row below.';
+          return { icon:'📸', title:'Cameras & Zoom', w, why };
+        })(),
+        (() => {
+          let w = 'na', why = 'One device lacks a confirmed mAh or wired wattage spec.';
+          if (cBat.winner === 'a' && cChg.winner !== 'b') { w = 'a'; why = `${fmt(A.battery)} mAh battery${cChg.winner==='a' ? ` + faster ${A.chargeW}W charging` : ''}.`; }
+          else if (cBat.winner === 'b' && cChg.winner !== 'a') { w = 'b'; why = `${fmt(B.battery)} mAh battery${cChg.winner==='b' ? ` + faster ${B.chargeW}W charging` : ''}.`; }
+          else if (cBat.winner === 'a' && cChg.winner === 'b') { w = 'tie'; why = `${A.name} has the bigger cell (+${fmt(cBat.diff)} mAh), while ${B.name} charges faster (${B.chargeW}W vs ${A.chargeW}W).`; }
+          else if (cBat.winner === 'b' && cChg.winner === 'a') { w = 'tie'; why = `${B.name} has the bigger cell (+${fmt(cBat.diff)} mAh), while ${A.name} charges faster (${A.chargeW}W vs ${B.chargeW}W).`; }
+          else if (cChg.winner === 'a' || cChg.winner === 'b') { w = cChg.winner; why = `${w==='a'?A.name:B.name} charges faster (${w==='a'?A.chargeW:B.chargeW}W).`; }
+          else if (cBat.winner === 'tie') { w = 'tie'; why = `Same rated battery size (${fmt(A.battery)} mAh) — efficiency depends on chip & screen.`; }
+          return { icon:'🔋', title:'Battery & Charging', w, why };
+        })(),
+        (() => {
+          let scoreA = (cHz.winner==='a'?2:0) + (cNit.winner==='a'?1:0) + (cScr.winner==='a'?1:0);
+          let scoreB = (cHz.winner==='b'?2:0) + (cNit.winner==='b'?1:0) + (cScr.winner==='b'?1:0);
+          let w = scoreA > scoreB ? 'a' : (scoreB > scoreA ? 'b' : (scoreA===0 && cHz.winner==='na' ? 'na' : 'tie'));
+          let why = w === 'a' ? `Better mix of refresh rate (${A.hz||'—'} Hz), brightness (${fmt(A.nits)} nits), and size (${A.screen||'—'}″).` :
+                    w === 'b' ? `Better mix of refresh rate (${B.hz||'—'} Hz), brightness (${fmt(B.nits)} nits), and size (${B.screen||'—'}″).` :
+                    w === 'tie' ? 'Closely matched screens — pick based on preferred size and panel look.' : 'See full display specs below.';
+          return { icon:'📱', title:'Display & Media', w, why };
+        })(),
+        (() => {
+          let w = cWt.winner;
+          let why = w === 'a' ? `${A.name} is ${cWt.diff} g lighter (${A.weight} g vs ${B.weight} g) for easier one-handed use.` :
+                    w === 'b' ? `${B.name} is ${cWt.diff} g lighter (${B.weight} g vs ${A.weight} g) for easier one-handed use.` :
+                    w === 'tie' ? `Identical weight (${A.weight} g).` : 'Official weight not available for both models.';
+          return { icon:'🪶', title:'Portability & Comfort', w, why };
+        })(),
+        (() => {
+          let scoreA = (cYr.winner==='a'?2:0) + (cUpd.winner==='a'?2:0);
+          let scoreB = (cYr.winner==='b'?2:0) + (cUpd.winner==='b'?2:0);
+          let w = scoreA > scoreB ? 'a' : (scoreB > scoreA ? 'b' : (scoreA===0 && cYr.winner==='na' ? 'na' : 'tie'));
+          let why = w === 'a' ? `${A.name} (${A.year}) has the edge with ${A.updates ?? '—'} yrs listed software support.` :
+                    w === 'b' ? `${B.name} (${B.year}) has the edge with ${B.updates ?? '—'} yrs listed software support.` :
+                    `Both released around ${A.year}/${B.year} with comparable long-term support.`;
+          return { icon:'🛡️', title:'Longevity & Updates', w, why };
+        })()
+      ];
+
+      const totalMeasured = aWins + bWins + ties || 1;
+      const pctA = Math.round((aWins / totalMeasured) * 100);
+      const pctT = Math.round((ties / totalMeasured) * 100);
+      const pctB = Math.max(0, 100 - pctA - pctT);
+      const leadLabel = aWins > bWins ? `${A.name} leads ${aWins}–${bWins}` :
+                        bWins > aWins ? `${B.name} leads ${bWins}–${aWins}` : `Deadlocked ${aWins}–${bWins}`;
+
+      document.getElementById('verdictSection').innerHTML = `
+        <div class="verdict-top">
+          <div>
+            <div class="sec-title">🧠 Suggestion Overview & Scenario Guide</div>
+            <div class="sec-sub">Computed strictly from verified specs & benchmarks — no arbitrary ratings</div>
+          </div>
+          <span class="verdict-badge">${escapeHtml(leadLabel)} · ${ties} tied</span>
         </div>
-        <div class="sbs-cell sbs-label">
-          ${label}
-          ${subLabel ? `<small>${subLabel}</small>` : ""}
+        <div class="tug-bar">
+          <div class="tug-a" style="width:${pctA}%"></div>
+          <div class="tug-t" style="width:${pctT}%"></div>
+          <div class="tug-b" style="width:${pctB}%"></div>
         </div>
-        <div class="sbs-cell sbs-b ${winB ? "sbs-win" : ""}">
-          <div class="val-main">${valB}</div>
-          ${subB ? `<div class="val-sub">${subB}</div>` : ""}
-          ${winB && diffText ? `<span class="win-diff">${diffText}</span>` : ""}
-          ${barB}
+        <div class="tug-labels">
+          <span>${escapeHtml(A.name)}: ${aWins} wins</span>
+          <span>${ties} ties</span>
+          <span>${B.name}: ${bWins} wins</span>
         </div>
-      `;
-    }
 
-    function fmtScore(d, key) {
-      if (typeof d[key] === "number") return d[key].toLocaleString();
-      return d.note ? "No GB7 avg" : "N/A";
-    }
-
-    function buildTakeaways(a, b, sameBench) {
-      const items = [];
-      if (a.category !== b.category) {
-        items.push(`<strong>Different device types:</strong> You are comparing a ${a.category} with a ${b.category}, so screen size and apps matter more than raw numbers.`);
-      }
-      if (!sameBench) {
-        items.push(`<strong>Different speed test versions:</strong> ${a.name} uses ${a.scoreVersion} while ${b.name} uses ${b.scoreVersion}, so speed bars are turned off to keep this fair.`);
-      } else if (typeof a.gbSingle === "number" && typeof b.gbSingle === "number") {
-        const hi = Math.max(a.gbSingle, b.gbSingle);
-        const lo = Math.min(a.gbSingle, b.gbSingle);
-        const pct = lo > 0 ? ((hi - lo) / lo) * 100 : 0;
-        if (pct < 8) {
-          items.push(`<strong>Everyday speed:</strong> Both devices sit within ~${pct.toFixed(0)}% on Single-Core (${a.scoreVersion}), so daily scrolling and app opening feel very similar.`);
-        } else {
-          const fast = a.gbSingle > b.gbSingle ? a.name : b.name;
-          items.push(`<strong>Everyday speed:</strong> ${fast} is roughly <strong>${pct.toFixed(0)}%</strong> ahead on Single-Core (${a.scoreVersion}).`);
-        }
-      }
-      if (a.refreshHz !== b.refreshHz) {
-        const smooth = a.refreshHz > b.refreshHz ? a : b;
-        items.push(`<strong>Screen smoothness:</strong> ${smooth.name} has a ${smooth.refreshHz} Hz screen vs. ${Math.min(a.refreshHz, b.refreshHz)} Hz—easier on the eyes when scrolling.`);
-      }
-      if (Math.abs(a.weightG - b.weightG) >= 20) {
-        const light = a.weightG < b.weightG ? a : b;
-        items.push(`<strong>Weight:</strong> ${light.name} is ${Math.abs(a.weightG - b.weightG)} g lighter to hold.`);
-      }
-      if (a.os !== b.os) {
-        items.push(`<strong>Switching OS (${a.os} vs ${b.os}):</strong> Your existing charger, watch/buds, backups, and favorite apps matter alongside the hardware specs.`);
-      }
-      return items.map((t) => `<li>${t}</li>`).join("");
-    }
-
-    function renderSideBySide() {
-      const a = byId(selectA.value);
-      const b = byId(selectB.value);
-      if (!a || !b) return;
-      syncUrl(a.id, b.id);
-
-      const sameBench = Boolean(a.scoreVersion && a.scoreVersion === b.scoreVersion);
-      const benchTitle = sameBench
-        ? (a.scoreVersion === "GB7" ? "Geekbench 7" : "Geekbench 6 (est.)")
-        : "Different tests";
-      const benchSubA = sameBench ? "" : a.scoreVersion;
-      const benchSubB = sameBench ? "" : b.scoreVersion;
-
-      const mismatchBanner = !sameBench
-        ? `<div class="mismatch-note"><strong>Heads up:</strong> ${a.name} uses <strong>${a.scoreVersion}</strong> scores and ${b.name} uses <strong>${b.scoreVersion}</strong> estimates. Speed bars are hidden until both share the same test version.</div>`
-        : "";
-
-      const sameBatteryUnit = typeof a.batteryMah === "number" && typeof b.batteryMah === "number";
-      const hasRamRange = Boolean(a.ramLabel || b.ramLabel);
-
-      outputEl.innerHTML = `
-        ${mismatchBanner}
-        <div class="sbs-scroll">
-          <div class="sbs-grid">
-            <div class="sbs-cell sbs-a sbs-head">
-              <span class="dev-badge badge-a">${a.os}</span>
-              <div class="dev-title">${a.name}</div>
-              <div class="dev-sub">${a.year} &middot; ${a.chip}</div>
-            </div>
-            <div class="sbs-cell sbs-label sbs-head">
-              <div class="vs-pill">VS</div>
-            </div>
-            <div class="sbs-cell sbs-b sbs-head">
-              <span class="dev-badge badge-b">${b.os}</span>
-              <div class="dev-title">${b.name}</div>
-              <div class="dev-sub">${b.year} &middot; ${b.chip}</div>
-            </div>
-
-            ${makeRow("Single-Core", benchTitle, fmtScore(a, "gbSingle"), fmtScore(b, "gbSingle"), {
-              numA: a.gbSingle, numB: b.gbSingle, allowBar: sameBench, diffMode: "pct",
-              subA: a.note ? a.note : benchSubA, subB: b.note ? b.note : benchSubB
-            })}
-            ${makeRow("Multi-Core", benchTitle, fmtScore(a, "gbMulti"), fmtScore(b, "gbMulti"), {
-              numA: a.gbMulti, numB: b.gbMulti, allowBar: sameBench, diffMode: "pct",
-              subA: benchSubA, subB: benchSubB
-            })}
-            ${makeRow("Display", "bar = refresh rate (Hz)", a.display, b.display, {
-              numA: a.refreshHz, numB: b.refreshHz, allowBar: true, diffMode: "hz"
-            })}
-            ${makeRow("Chipset", "", a.chip, b.chip, { allowBar: false })}
-            ${makeRow("RAM", hasRamRange ? "bar = starting tier" : "", a.ramLabel || (a.ramGb + " GB"), b.ramLabel || (b.ramGb + " GB"), {
-              numA: a.ramGb, numB: b.ramGb, allowBar: true, diffMode: "ram"
-            })}
-            ${makeRow("Battery", sameBatteryUnit ? "mAh" : "Wh vs mAh (no bar)", a.batteryLabel, b.batteryLabel, {
-              numA: a.batteryMah, numB: b.batteryMah, allowBar: sameBatteryUnit, diffMode: "mah",
-              subA: a.batteryNote || "", subB: b.batteryNote || ""
-            })}
-            ${makeRow("Weight", "lighter wins", a.weightG + " g", b.weightG + " g", {
-              numA: a.weightG, numB: b.weightG, higherBetter: false, allowBar: true, diffMode: "weight"
-            })}
-            ${makeRow("Rear Cameras", "", a.rearCam, b.rearCam, { allowBar: false })}
-            ${makeRow("Port", "", a.port, b.port, { allowBar: false })}
+        <div class="pros-grid">
+          <div class="pc-box">
+            <h3><span>${escapeHtml(A.name)}</span><span class="side-tag" style="color:var(--accent-a)">A</span></h3>
+            <div class="pc-label">What’s Better</div>
+            <ul class="pc-list">
+              ${(aPros.length ? aPros.slice(0,5) : ['No clear measured spec lead over rival']).map(x => `<li><span class="sym-p">+</span><span>${escapeHtml(x)}</span></li>`).join('')}
+            </ul>
+            <hr class="pc-divider" />
+            <div class="pc-label">What’s Worse / Trade-offs</div>
+            <ul class="pc-list">
+              ${(aCons.length ? aCons.slice(0,4) : ['No clear measured spec deficit']).map(x => `<li><span class="sym-m">−</span><span>${escapeHtml(x)}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="pc-box">
+            <h3><span>${escapeHtml(B.name)}</span><span class="side-tag" style="color:var(--accent-b)">B</span></h3>
+            <div class="pc-label">What’s Better</div>
+            <ul class="pc-list">
+              ${(bPros.length ? bPros.slice(0,5) : ['No clear measured spec lead over rival']).map(x => `<li><span class="sym-p">+</span><span>${escapeHtml(x)}</span></li>`).join('')}
+            </ul>
+            <hr class="pc-divider" />
+            <div class="pc-label">What’s Worse / Trade-offs</div>
+            <ul class="pc-list">
+              ${(bCons.length ? bCons.slice(0,4) : ['No clear measured spec deficit']).map(x => `<li><span class="sym-m">−</span><span>${escapeHtml(x)}</span></li>`).join('')}
+            </ul>
           </div>
         </div>
 
-        <div class="card">
-          <h2>Quick Summary</h2>
-          <ul class="summary-list">${buildTakeaways(a, b, sameBench)}</ul>
+        <div class="scenarios">
+          ${scenarios.map(s => {
+            const label = s.w === 'a' ? A.name : s.w === 'b' ? B.name : s.w === 'tie' ? 'Tie / Trade-off' : 'Data Pending';
+            return `
+              <div class="scen-card">
+                <div class="scen-top">
+                  <span class="scen-title">${s.icon} ${escapeHtml(s.title)}</span>
+                  ${s.w === 'a' || s.w === 'b' ? '<span class="win-tag">PICK</span>' : ''}
+                </div>
+                <div class="scen-winner w-${s.w}">${escapeHtml(label)}</div>
+                <div class="scen-why">${escapeHtml(s.why)}</div>
+              </div>`;
+          }).join('')}
         </div>
+      `;
+
+      // Benchmark Visual Bars
+      const benchDefs = [
+        { label: 'Geekbench 7 Single-Core', sub: 'Higher is better · everyday speed', av: A.gb7Sc, bv: B.gb7Sc, unit: '', res: cSc, noteA: !isNum(A.gb7Sc) && isNum(A.gb6Sc) ? `GB6: ${fmt(A.gb6Sc)}` : '', noteB: !isNum(B.gb7Sc) && isNum(B.gb6Sc) ? `GB6: ${fmt(B.gb6Sc)}` : '' },
+        { label: 'Geekbench 7 Multi-Core', sub: 'Higher is better · heavy multitasking', av: A.gb7Mc, bv: B.gb7Mc, unit: '', res: cMc, noteA: !isNum(A.gb7Mc) && isNum(A.gb6Mc) ? `GB6: ${fmt(A.gb6Mc)}` : '', noteB: !isNum(B.gb7Mc) && isNum(B.gb6Mc) ? `GB6: ${fmt(B.gb6Mc)}` : '' },
+        { label: 'Geekbench 7 Vulkan GPU', sub: 'Android graphics chart (where indexed)', av: A.vulkan, bv: B.vulkan, unit: '', res: cVk, hideIfBothNull: true },
+        { label: 'Battery Capacity', sub: 'Higher is better · mAh', av: A.battery, bv: B.battery, unit: ' mAh', res: cBat, hideIfBothNull: true },
+        { label: 'Wired Charging Speed', sub: 'Higher is better · rated watts', av: A.chargeW, bv: B.chargeW, unit: 'W', res: cChg, hideIfBothNull: true },
+        { label: 'Peak Display Brightness', sub: 'Higher is better · outdoor nits', av: A.nits, bv: B.nits, unit: ' nits', res: cNit, hideIfBothNull: true }
+      ].filter(x => !(x.hideIfBothNull && !isNum(x.av) && !isNum(x.bv)));
+
+      document.getElementById('benchSection').innerHTML = `
+        <div class="sec-head">
+          <div>
+            <div class="sec-title">📊 Head-to-Head Bars</div>
+            <div class="sec-sub">Proportional comparison bars — verified figures only</div>
+          </div>
+        </div>
+        <div class="bench-list">
+          ${benchDefs.map(b => {
+            const max = Math.max(isNum(b.av)?b.av:0, isNum(b.bv)?b.bv:0, 1);
+            const wa = isNum(b.av) ? Math.max(4, Math.round((b.av/max)*100)) : 0;
+            const wb = isNum(b.bv) ? Math.max(4, Math.round((b.bv/max)*100)) : 0;
+            const deltaHtml = b.res.winner === 'a' ? `<span class="delta-pill">${escapeHtml(A.name)} +${b.res.pct}%</span>` :
+                              b.res.winner === 'b' ? `<span class="delta-pill">${escapeHtml(B.name)} +${b.res.pct}%</span>` :
+                              b.res.winner === 'tie' ? `<span class="delta-pill tie">Exact Tie</span>` :
+                              `<span class="delta-pill tie">Pending full pair</span>`;
+            return `
+              <div class="bench-item">
+                <div class="bench-title-row">
+                  <span class="bench-label">${escapeHtml(b.label)} <span class="sec-sub">· ${escapeHtml(b.sub)}</span></span>
+                  ${deltaHtml}
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name ${b.res.winner==='a'?'is-win':''}">${escapeHtml(A.name)}</span>
+                  <div class="bar-track"><div class="bar-fill ${b.res.winner==='a'?'win':'a'}" style="width:${wa}%"></div></div>
+                  <span class="bar-val">${isNum(b.av) ? fmt(b.av)+b.unit : (b.noteA ? `<span class="sub-tag">${escapeHtml(b.noteA)}</span>` : '—')} ${b.res.winner==='a'?'<span class="win-tag">WIN</span>':b.res.winner==='tie'?'<span class="tie-tag">TIE</span>':''}</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name ${b.res.winner==='b'?'is-win':''}">${escapeHtml(B.name)}</span>
+                  <div class="bar-track"><div class="bar-fill ${b.res.winner==='b'?'win':'b'}" style="width:${wb}%"></div></div>
+                  <span class="bar-val">${isNum(b.bv) ? fmt(b.bv)+b.unit : (b.noteB ? `<span class="sub-tag">${escapeHtml(b.noteB)}</span>` : '—')} ${b.res.winner==='b'?'<span class="win-tag">WIN</span>':b.res.winner==='tie'?'<span class="tie-tag">TIE</span>':''}</span>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+
+      // Full Spec Table
+      const row = (label, txtA, txtB, res, deltaTxt) => {
+        const isSame = txtA === txtB && res.winner !== 'a' && res.winner !== 'b';
+        if (state.diffOnly && isSame) return '';
+        return `
+          <tr class="data-row">
+            <td>${escapeHtml(label)}</td>
+            <td class="cell-val ${res.winner==='a'?'cell-win':''}">
+              ${txtA} ${res.winner==='a' ? '<span class="win-tag">WIN</span>' : (res.winner==='tie' ? '<span class="tie-tag">TIE</span>' : '')}
+              ${res.winner==='a' && deltaTxt ? `<span class="cell-delta">${escapeHtml(deltaTxt)}</span>` : ''}
+            </td>
+            <td class="cell-val ${res.winner==='b'?'cell-win':''}">
+              ${txtB} ${res.winner==='b' ? '<span class="win-tag">WIN</span>' : (res.winner==='tie' ? '<span class="tie-tag">TIE</span>' : '')}
+              ${res.winner==='b' && deltaTxt ? `<span class="cell-delta">${escapeHtml(deltaTxt)}</span>` : ''}
+            </td>
+          </tr>`;
+      };
+
+      const noRes = { winner: 'na' };
+      const htmlGroups = [
+        { title: 'Overview & Platform', rows: [
+          row('Brand', escapeHtml(A.brand), escapeHtml(B.brand), noRes),
+          row('Release Year', String(A.year), String(B.year), cYr, cYr.diff ? `${cYr.diff} yr newer` : ''),
+          row('OS / UI', escapeHtml(A.os || '—'), escapeHtml(B.os || '—'), noRes),
+          row('OS Update Promise', isNum(A.updates) ? (A.updates ? `${A.updates} years` : 'Ended / Classic') : '—', isNum(B.updates) ? (B.updates ? `${B.updates} years` : 'Ended / Classic') : '—', cUpd, cUpd.diff ? `+${cUpd.diff} yr longer` : '')
+        ]},
+        { title: 'Performance & Memory', rows: [
+          row('Processor (SoC)', escapeHtml(A.chip), escapeHtml(B.chip), noRes),
+          row('Geekbench 7 Single-Core', isNum(A.gb7Sc) ? fmt(A.gb7Sc) : (isNum(A.gb6Sc) ? `<span class="sub-tag">GB6: ${fmt(A.gb6Sc)}</span>` : '—'), isNum(B.gb7Sc) ? fmt(B.gb7Sc) : (isNum(B.gb6Sc) ? `<span class="sub-tag">GB6: ${fmt(B.gb6Sc)}</span>` : '—'), cSc, cSc.pct ? `+${cSc.pct}% faster` : ''),
+          row('Geekbench 7 Multi-Core', isNum(A.gb7Mc) ? fmt(A.gb7Mc) : (isNum(A.gb6Mc) ? `<span class="sub-tag">GB6: ${fmt(A.gb6Mc)}</span>` : '—'), isNum(B.gb7Mc) ? fmt(B.gb7Mc) : (isNum(B.gb6Mc) ? `<span class="sub-tag">GB6: ${fmt(B.gb6Mc)}</span>` : '—'), cMc, cMc.pct ? `+${cMc.pct}% faster` : ''),
+          row('Vulkan GPU (GB7)', isNum(A.vulkan) ? fmt(A.vulkan) : '—', isNum(B.vulkan) ? fmt(B.vulkan) : '—', cVk, cVk.pct ? `+${cVk.pct}% higher` : ''),
+          row('Base RAM', isNum(A.ram) ? `${A.ram} GB${A.ramNote ? `<span class="note-line">${escapeHtml(A.ramNote)}</span>` : ''}` : 'Not listed', isNum(B.ram) ? `${B.ram} GB${B.ramNote ? `<span class="note-line">${escapeHtml(B.ramNote)}</span>` : ''}` : 'Not listed', cRam, cRam.diff ? `+${cRam.diff} GB` : ''),
+          row('Storage Tiers', escapeHtml(A.storage || '—'), escapeHtml(B.storage || '—'), noRes)
+        ]},
+        { title: 'Display & Design', rows: [
+          row('Screen Size', isNum(A.screen) ? `${A.screen}″` : '—', isNum(B.screen) ? `${B.screen}″` : '—', cScr, cScr.diff ? `+${cScr.diff.toFixed(1)}″ larger` : ''),
+          row('Resolution & Panel', escapeHtml(A.res || '—'), escapeHtml(B.res || '—'), noRes),
+          row('Refresh Rate', isNum(A.hz) ? `${A.hz} Hz` : '—', isNum(B.hz) ? `${B.hz} Hz` : '—', cHz, cHz.diff ? `+${cHz.diff} Hz smoother` : ''),
+          row('Peak Brightness', isNum(A.nits) ? `${fmt(A.nits)} nits` : '—', isNum(B.nits) ? `${fmt(B.nits)} nits` : '—', cNit, cNit.diff ? `+${fmt(cNit.diff)} nits brighter` : ''),
+          row('Weight (Lower Wins)', isNum(A.weight) ? `${A.weight} g` : '—', isNum(B.weight) ? `${B.weight} g` : '—', cWt, cWt.diff ? `${cWt.diff} g lighter` : '')
+        ]},
+        { title: 'Cameras', rows: [
+          row('Rear Camera System', escapeHtml(A.camMain || '—'), escapeHtml(B.camMain || '—'), noRes),
+          row('Optical / Tele Zoom', A.zoomLabel ? escapeHtml(A.zoomLabel) : (isNum(A.zoomX) ? `${A.zoomX}×` : '—'), B.zoomLabel ? escapeHtml(B.zoomLabel) : (isNum(B.zoomX) ? `${B.zoomX}×` : '—'), cZm, cZm.diff ? `+${cZm.diff.toFixed(1)}× further` : '')
+        ]},
+        { title: 'Battery & Charging', rows: [
+          row('Battery Capacity', isNum(A.battery) ? `${fmt(A.battery)} mAh${A.batNote ? `<span class="note-line">${escapeHtml(A.batNote)}</span>`:''}` : escapeHtml(A.batNote || '—'), isNum(B.battery) ? `${fmt(B.battery)} mAh${B.batNote ? `<span class="note-line">${escapeHtml(B.batNote)}</span>`:''}` : escapeHtml(B.batNote || '—'), cBat, cBat.diff ? `+${fmt(cBat.diff)} mAh` : ''),
+          row('Wired Charging', isNum(A.chargeW) ? `${A.chargeW}W${A.chargeNote ? `<span class="note-line">${escapeHtml(A.chargeNote)}</span>`:''}` : escapeHtml(A.chargeNote || '—'), isNum(B.chargeW) ? `${B.chargeW}W${B.chargeNote ? `<span class="note-line">${escapeHtml(B.chargeNote)}</span>`:''}` : escapeHtml(B.chargeNote || '—'), cChg, cChg.diff ? `+${cChg.diff}W faster` : ''),
+          row('Wireless Charging', isNum(A.wirelessW) ? (A.wirelessW === 0 ? 'None' : `${A.wirelessW}W`) : '—', isNum(B.wirelessW) ? (B.wirelessW === 0 ? 'None' : `${B.wirelessW}W`) : '—', cWir, cWir.diff ? `+${cWir.diff}W faster` : '')
+        ]}
+      ];
+
+      document.getElementById('specTable').innerHTML = `
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>${escapeHtml(A.name)}</th>
+            <th>${escapeHtml(B.name)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${htmlGroups.map(g => {
+            const visible = g.rows.join('');
+            return visible ? `<tr class="group-row"><td colspan="3">${escapeHtml(g.title)}</td></tr>${visible}` : '';
+          }).join('')}
+        </tbody>
       `;
     }
 
-    function renderQuickMatchups() {
-      const wrap = document.getElementById("quick-matchups");
-      QUICK_MATCHUPS.forEach(([aId, bId, label]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip-btn";
-        btn.textContent = label;
-        btn.addEventListener("click", () => {
-          activeCat = "all";
-          document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === "all"));
-          populateSelects(aId, bId);
-          renderSideBySide();
-        });
-        wrap.appendChild(btn);
+    // Picker Modal Logic
+    const pickerModal = document.getElementById('pickerModal');
+    const searchInput = document.getElementById('deviceSearch');
+
+    function openPicker(side) {
+      state.pickerSide = side;
+      document.getElementById('pickerTitle').textContent = side === 'a' ? 'Choose Device A' : 'Choose Device B';
+      pickerModal.classList.add('open');
+      renderPickerFilters();
+      renderPickerList();
+      setTimeout(() => searchInput.focus(), 40);
+    }
+
+    function renderPickerFilters() {
+      const cats = [{id:'all', label:'All Devices'}, {id:'phone', label:'Phones'}, {id:'tablet', label:'Tablets'}];
+      const brands = ['All', 'Samsung', 'Apple', 'Google', 'OnePlus', 'Xiaomi', 'Other'];
+      document.getElementById('catFilters').innerHTML = cats.map(c =>
+        `<button class="chip ${state.catFilter===c.id?'active':''}" data-cat="${c.id}" type="button">${c.label}</button>`
+      ).join('');
+      document.getElementById('brandFilters').innerHTML = brands.map(b =>
+        `<button class="chip ${state.brandFilter===b?'active':''}" data-brand="${b}" type="button">${b}</button>`
+      ).join('');
+
+      document.querySelectorAll('#catFilters .chip').forEach(btn => btn.onclick = () => {
+        state.catFilter = btn.dataset.cat; renderPickerFilters(); renderPickerList();
+      });
+      document.querySelectorAll('#brandFilters .chip').forEach(btn => btn.onclick = () => {
+        state.brandFilter = btn.dataset.brand; renderPickerFilters(); renderPickerList();
       });
     }
 
-    function renderDevicesTable(query) {
-      const q = (query || "").trim().toLowerCase();
-      const rows = DEVICES.filter((d) => {
+    function renderPickerList() {
+      const q = state.search.trim().toLowerCase();
+      const activeId = state[state.pickerSide];
+      const filtered = DEVICES.filter(d => {
+        if (state.catFilter !== 'all' && d.cat !== state.catFilter) return false;
+        if (state.brandFilter !== 'All' && d.brand !== state.brandFilter) return false;
         if (!q) return true;
-        return [d.name, d.brand, d.chip, d.os, d.category, d.scoreVersion, String(d.year)]
-          .join(" ")
-          .toLowerCase()
-          .includes(q);
+        return `${d.name} ${d.brand} ${d.chip} ${d.year} ${d.tags || ''}`.toLowerCase().includes(q);
       });
 
-      document.getElementById("device-count").textContent = rows.length;
-      const tbody = document.getElementById("devices-table-body");
-      tbody.innerHTML = rows.map((d) => `
-        <tr>
-          <td><strong>${d.name}</strong><div style="font-size:0.75rem;color:var(--muted);">${d.year}</div></td>
-          <td>${d.category === "tablet" ? "Tablet" : "Phone"} / ${d.os}</td>
-          <td>${d.chip}</td>
-          <td>${d.display}</td>
-          <td style="font-variant-numeric:tabular-nums;">${fmtScore(d, "gbSingle")} / ${fmtScore(d, "gbMulti")}</td>
-          <td><span class="status-tag ${d.scoreVersion === "GB7" ? "tag-gb7" : "tag-gb6"}">${d.scoreVersion}</span></td>
-          <td><button type="button" class="chip-btn" data-pick="${d.id}">Compare</button></td>
-        </tr>`).join("");
+      const listEl = document.getElementById('deviceList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:0.86rem;">No matching devices. Try another brand or clear filters.</div>`;
+        return;
+      }
 
-      tbody.querySelectorAll("[data-pick]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const dev = byId(btn.dataset.pick);
-          if (!dev) return;
-          activeCat = dev.category;
-          document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === activeCat));
-          const rival =
-            DEVICES.find((x) => x.category === dev.category && x.id !== dev.id && x.scoreVersion === dev.scoreVersion) ||
-            DEVICES.find((x) => x.category === dev.category && x.id !== dev.id) ||
-            dev;
-          populateSelects(dev.id, rival.id);
-          renderSideBySide();
-          showPage("compare");
-        });
+      listEl.innerHTML = filtered.map(d => `
+        <button class="dev-opt ${d.id===activeId?'selected':''}" data-id="${d.id}" type="button">
+          <div>
+            <div class="dev-opt-name">${escapeHtml(d.name)}</div>
+            <div class="dev-opt-sub">${escapeHtml(d.brand)} · ${escapeHtml(d.chip)} · ${d.year} ${d.cat==='tablet'?'· Tablet':''}</div>
+          </div>
+          <div class="dev-opt-score">
+            ${isNum(d.gb7Sc) ? `${fmt(d.gb7Sc)}<span>GB7 Single</span>` : (isNum(d.gb6Sc) ? `${fmt(d.gb6Sc)}<span>GB6 Single</span>` : `—<span>GB7 Pending</span>`)}
+          </div>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.dev-opt').forEach(btn => btn.onclick = () => {
+        state[state.pickerSide] = btn.dataset.id;
+        pickerModal.classList.remove('open');
+        renderAll();
       });
     }
 
-    function showPage(pageId) {
-      const valid = ["compare", "devices", "methodology", "about", "privacy", "terms", "contact"];
-      const target = valid.includes(pageId) ? pageId : "compare";
-      document.querySelectorAll(".page-view").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === "page-" + target);
-      });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === target);
-      });
-      if (target === "devices") {
-        renderDevicesTable(document.getElementById("device-search").value);
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    // Events
+    document.getElementById('pickA').addEventListener('click', () => openPicker('a'));
+    document.getElementById('pickB').addEventListener('click', () => openPicker('b'));
+    document.getElementById('closePicker').addEventListener('click', () => pickerModal.classList.remove('open'));
+    pickerModal.addEventListener('click', e => { if (e.target === pickerModal) pickerModal.classList.remove('open'); });
+    searchInput.addEventListener('input', e => { state.search = e.target.value; renderPickerList(); });
 
-    function initTheme() {
-      const btn = document.getElementById("theme-toggle");
-      let saved = "dark";
-      try { saved = localStorage.getItem("sc_theme") || "dark"; } catch (e) {}
-      if (saved === "light") {
-        document.documentElement.removeAttribute("data-theme");
-        btn.textContent = "Dark";
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        btn.textContent = "Light";
-      }
-      btn.addEventListener("click", () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        if (isDark) {
-          document.documentElement.removeAttribute("data-theme");
-          btn.textContent = "Dark";
-          try { localStorage.setItem("sc_theme", "light"); } catch (e) {}
-        } else {
-          document.documentElement.setAttribute("data-theme", "dark");
-          btn.textContent = "Light";
-          try { localStorage.setItem("sc_theme", "dark"); } catch (e) {}
-        }
-      });
-    }
-
-    // Start app
-    applyConfig();
-    initTheme();
-    renderQuickMatchups();
-
-    const params = new URLSearchParams(window.location.search);
-    const initA = params.get("a") || "iphone-16-pro-max";
-    const initB = params.get("b") || "iphone-18-pro-max";
-    populateSelects(initA, initB);
-    renderSideBySide();
-
-    selectA.addEventListener("change", renderSideBySide);
-    selectB.addEventListener("change", renderSideBySide);
-
-    document.getElementById("swap-btn").addEventListener("click", () => {
-      const tmp = selectA.value;
-      selectA.value = selectB.value;
-      selectB.value = tmp;
-      renderSideBySide();
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      [state.a, state.b] = [state.b, state.a];
+      renderAll();
     });
 
-    document.querySelectorAll(".pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        activeCat = pill.dataset.cat;
-        document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === pill));
-        populateSelects(selectA.value, selectB.value);
-        renderSideBySide();
-      });
+    document.getElementById('diffOnlyBtn').addEventListener('click', e => {
+      state.diffOnly = !state.diffOnly;
+      e.currentTarget.classList.toggle('active', state.diffOnly);
+      renderAll();
     });
 
-    document.querySelectorAll("[data-page]").forEach((el) => {
-      el.addEventListener("click", () => showPage(el.dataset.page));
-    });
-
-    document.getElementById("brand-home").addEventListener("click", () => showPage("compare"));
-    document.getElementById("device-search").addEventListener("input", (e) => renderDevicesTable(e.target.value));
-    document.getElementById("dismiss-notice").addEventListener("click", () => {
-      document.getElementById("ver-banner").style.display = "none";
-    });
-
-    const copyBtn = document.getElementById("copy-link-btn");
-    copyBtn.addEventListener("click", () => {
-      const shareUrl = window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          copyBtn.textContent = "Link copied!";
-          setTimeout(() => { copyBtn.textContent = "Copy shareable link"; }, 1800);
-        }).catch(() => { copyBtn.textContent = "Copy from address bar"; });
-      } else {
-        copyBtn.textContent = "Copy from address bar";
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Comparison link copied!');
+      } catch {
+        showToast('Copy the URL from your address bar.');
       }
     });
-  </script>
-</body>
-</html>
+
+    document.getElementById('homeReset').addEventListener('click', e => {
+      e.preventDefault();
+      state.a = 'ip18pm'; state.b = 's26u'; state.diffOnly = false;
+      document.getElementById('diffOnlyBtn').classList.remove('active');
+      renderAll();
+    });
+
+    // Info Modals (About / Methodology / Privacy)
+    const INFO_CONTENT = {
+      about: {
+        title: 'About SpecCompare',
+        body: `
+          <p>SpecCompare is a fast, distraction-free comparison tool built for comparing real smartphones and tablets side by side — covering major Apple iPhone & iPad generations, Samsung Galaxy S, Z Fold/Flip, Note, A, and Tab S lines, Google Pixel, OnePlus, Xiaomi, and more.</p>
+          <h3>Why this site exists</h3>
+          <ul>
+            <li>Instant winner highlights so you can see who wins every spec without scanning walls of text.</li>
+            <li>Scenario verdicts covering gaming, daily speed, cameras & zoom, battery, display, portability, and longevity.</li>
+            <li>Strict accuracy policy: unverified benchmark scores are left blank rather than guessed or fabricated.</li>
+          </ul>`
+      },
+      method: {
+        title: 'Benchmark Methodology & Sources',
+        body: `
+          <h3>How Benchmarks Are Tracked</h3>
+          <ul>
+            <li><strong>Primary CPU Scores:</strong> Verified averages from Primate Labs Geekbench 7 iOS & Android Browser charts (December 2026 snapshot).</li>
