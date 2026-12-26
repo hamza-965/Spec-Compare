@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Methodology — SpecCompare</title>
+  <meta name="description" content="Learn how SpecCompare tests, verifies, and compares iPhone, Samsung Galaxy, Pixel, OnePlus, Xiaomi, and tablet benchmarks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e; --bg-soft: #0d111a; --card: rgba(16, 21, 33, 0.82);
+      --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc; --text-dim: #9aa6be; --text-muted: #68758f;
+      --accent-a: #38bdf8; --accent-b: #a78bfa; --win-text: #34d399;
+      --pill-bg: rgba(255, 255, 255, 0.06); --shadow: 0 24px 60px rgba(0,0,0,.45);
+      --radius: 18px; --max: 920px;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6fb; --bg-soft: #eaf0f8; --card: rgba(255,255,255,.94);
+      --border: rgba(15,23,42,.09); --border-strong: rgba(15,23,42,.18);
+      --text: #0f172a; --text-dim: #475569; --text-muted: #64748b;
+      --accent-a: #0284c7; --accent-b: #7c3aed; --win-text: #047857;
+      --pill-bg: rgba(15,23,42,.05); --shadow: 0 20px 50px rgba(15,23,42,.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; min-height: 100vh;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(640px circle at 12% 8%, rgba(56,189,248,.11), transparent 60%),
+        radial-gradient(680px circle at 88% 12%, rgba(167,139,250,.11), transparent 62%);
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--max); margin: 0 auto; padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); color: #fff; font-weight: 800;
+    }
+    .btn {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--pill-bg); color: var(--text); font: inherit; font-size: .8rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    main { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 36px 18px 64px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .grad { background: linear-gradient(110deg, var(--accent-a), var(--accent-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--text-dim); font-size: 1rem; margin-bottom: 24px; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 22px 0 10px; color: var(--text); }
+    p, li { color: var(--text-dim); font-size: .94rem; }
+    ul { margin: 8px 0 8px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .pill-card {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .pill-card strong { display: block; color: var(--text); margin-bottom: 4px; font-size: .95rem; }
+    footer { text-align: center; color: var(--text-muted); font-size: .8rem; padding: 12px 0; }
+    footer a { color: var(--text-dim); text-decoration: none; margin: 0 10px; font-weight: 600; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">⇄</span><span>SpecCompare</span></a>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="index.html">← Back to Compare</a>
+        <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>About <span class="grad">SpecCompare</span></h1>
+      <p class="lead">Built to make comparing smartphones and tablets fast, honest, and clutter-free—without ads blocking your specs or fabricated benchmark numbers.</p>
+
+      <div class="grid">
+        <div class="pill-card">
+          <strong>Zero Guessed Scores</strong>
+          <p>If a device lacks a verified Geekbench 7 average, we leave the slot blank instead of estimating it.</p>
+        </div>
+        <div class="pill-card">
+          <strong>Clear Winner Highlights</strong>
+          <p>Every measurable row automatically highlights the winning device and calculates the exact percentage gap.</p>
+        </div>
+        <div class="pill-card">
+          <strong>Scenario Verdicts</strong>
+          <p>We break down gaming, everyday speed, cameras, battery, display, portability, and OS longevity separately.</p>
+        </div>
+      </div>
+
+      <h2>How We Source Benchmarks & Specs</h2>
+      <ul>
+        <li><strong>CPU Benchmarks:</strong> Verified average scores pulled from Primate Labs Geekbench 7 iOS &amp; Android Browser charts (December 2026 snapshot).</li>
+        <li><strong>GPU Benchmarks:</strong> Geekbench 7 Vulkan averages where indexed for Android flagships.</li>
+        <li><strong>Hardware Specifications:</strong> Cross-checked against official manufacturer spec sheets (Apple, Samsung, Google, OnePlus, Xiaomi, and others).</li>
+      </ul>
+
+      <h2>Editorial Independence</h2>
+      <p>SpecCompare is an independent comparison tool and is not affiliated with, endorsed by, or sponsored by Apple, Samsung, Google, OnePlus, Xiaomi, or Primate Labs. All brand names and trademarks belong to their respective owners.</p>
+    </section>
+
+    <footer>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+      <p style="margin-top:10px;">© 2026 SpecCompare</p>
+    </footer>
+  </main>
+
+  <script>
+    const t = localStorage.getItem('sc_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    const btn = document.getElementById('themeBtn');
+    const sync = () => btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Light' : '🌙 Dark';
+    sync();
+    btn.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('sc_theme', next);
+      sync();
+    };
+  </script>
+</body>
+</html>
