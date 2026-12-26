@@ -1816,4 +1816,47 @@
         body: `
           <h3>How Benchmarks Are Tracked</h3>
           <ul>
-            <li><strong>Primary CPU Scores:</strong> Verified averages from Primate Labs Geekbench 7 iOS & Android Browser charts (December 2026 snapshot).</li>
+                        <li><strong>Primary CPU Scores:</strong> Verified averages from Primate Labs Geekbench 7 iOS & Android Browser charts (December 2026 snapshot).</li>
+            <li><strong>GPU Scores:</strong> Geekbench 7 Vulkan averages where indexed for Android flagships.</li>
+            <li><strong>Hardware Specs:</strong> Official manufacturer spec sheets. Missing or unverified numbers are intentionally left blank rather than guessed.</li>
+          </ul>`
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        body: `
+          <p>SpecCompare runs entirely in your browser as a static comparison tool. We do not require accounts or collect personal information directly.</p>
+          <ul>
+            <li>Your light/dark theme preference is stored locally in your browser via <code>localStorage</code>.</li>
+            <li>Share links store only the two selected device IDs in the URL query string.</li>
+            <li>If advertising (such as Google AdSense) is enabled, third-party vendors may use cookies to serve ads based on prior visits.</li>
+          </ul>`
+      }
+    };
+
+    const infoModal = document.getElementById('infoModal');
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.modal;
+        const item = INFO_CONTENT[key];
+        if (!item) return;
+        document.getElementById('infoTitle').textContent = item.title;
+        document.getElementById('infoBody').innerHTML = item.body;
+        infoModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeInfo').addEventListener('click', () => infoModal.classList.remove('open'));
+    infoModal.addEventListener('click', e => { if (e.target === infoModal) infoModal.classList.remove('open'); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        pickerModal.classList.remove('open');
+        infoModal.classList.remove('open');
+      }
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
+
