@@ -1050,6 +1050,24 @@
         <table class="spec-table" id="specTable"></table>
       </div>
     </section>
+    <!-- Popular Comparisons (SEO Internal Links) -->
+    <section class="section" id="popularComparisons">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title">🔥 Popular Flagship Matchups</div>
+          <div class="sec-sub">Direct links to the most searched side-by-side comparisons</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="?a=ip18pm&amp;b=s26u" class="chip" style="text-decoration:none;">iPhone 18 Pro Max vs Galaxy S26 Ultra</a>
+        <a href="?a=s26u&amp;b=s25u" class="chip" style="text-decoration:none;">Galaxy S26 Ultra vs Galaxy S25 Ultra</a>
+        <a href="?a=px11pxl&amp;b=s26u" class="chip" style="text-decoration:none;">Pixel 11 Pro XL vs Galaxy S26 Ultra</a>
+        <a href="?a=op15&amp;b=ip18pm" class="chip" style="text-decoration:none;">OnePlus 15 vs iPhone 18 Pro Max</a>
+        <a href="?a=zfold8u&amp;b=ipduo" class="chip" style="text-decoration:none;">Galaxy Z Fold8 Ultra vs iPhone Duo</a>
+        <a href="?a=tabs12u&amp;b=ipdpm5-13" class="chip" style="text-decoration:none;">Galaxy Tab S12 Ultra vs iPad Pro 13″ M5</a>
+        <a href="?a=a57&amp;b=s25" class="chip" style="text-decoration:none;">Galaxy A57 vs Galaxy S25</a>
+      </div>
+    </section>
 
         <!-- FAQ / Guide Section for SEO & Clarity -->
     <section class="section" id="faqSection">
@@ -1388,6 +1406,8 @@
     function renderAll() {
       updateUrl();
       const A = byId(state.a), B = byId(state.b);
+         document.title = `${A.name} vs ${B.name} — SpecCompare (2026)`;
+
       document.getElementById('dbCountBadge').textContent = `${DEVICES.length} verified devices`;
 
       // Compute key numeric comparisons
