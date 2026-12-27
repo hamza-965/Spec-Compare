@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://spec-compare.pages.dev/</loc></url>
-  <url><loc>https://spec-compare.pages.dev/about.html</loc></url>
-  <url><loc>https://spec-compare.pages.dev/privacy.html</loc></url>
-  <url><loc>https://spec-compare.pages.dev/contact.html</loc></url>
+  <url><loc>https://spec-compare.pages.dev/</loc><priority>1.0</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ip18pm&amp;b=s26u</loc><priority>0.9</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=s26u&amp;b=s25u</loc><priority>0.9</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ip18pm&amp;b=ip17pm</loc><priority>0.9</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ip18p&amp;b=s26-sd</loc><priority>0.9</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=px11pxl&amp;b=s26u</loc><priority>0.9</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=op15&amp;b=ip18pm</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=op15&amp;b=s26u</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=zfold8u&amp;b=ipduo</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=tabs12u&amp;b=ipdpm5-13</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ipdpm5-11&amp;b=tabs11</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ip17&amp;b=ip13p</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=ip16p&amp;b=ip15p</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=a57&amp;b=s25</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=a57&amp;b=a56</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/?a=mi17u&amp;b=s26u</loc><priority>0.8</priority></url>
+  <url><loc>https://spec-compare.pages.dev/about.html</loc><priority>0.5</priority></url>
+  <url><loc>https://spec-compare.pages.dev/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://spec-compare.pages.dev/contact.html</loc><priority>0.4</priority></url>
 </urlset>
