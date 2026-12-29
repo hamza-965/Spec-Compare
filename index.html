@@ -1112,8 +1112,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           <p style="margin-top:8px;font-size:.84rem;color:var(--text-dim);"><strong>Single-Core</strong> measures how snappy one CPU core feels during everyday tasks like opening apps, scrolling, and web browsing. <strong>Multi-Core</strong> measures all cores working together for heavier workloads like video export, multitasking, and demanding games.</p>
         </details>
         <details style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;">
-          <summary style="font-weight:700;font-size:.9rem;">Why are some benchmark bars blank or marked “Pending”?</summary>
-          <p style="margin-top:8px;font-size:.84rem;color:var(--text-dim);">SpecCompare never invents or estimates scores. If a device hasn’t been indexed with enough verified Geekbench 7 samples yet, that field stays blank until real averages are available.</p>
+          <summary style="font-weight:700;font-size:.9rem;">Why are some benchmark bars blank or marked unavailable?</summary>
+          <p style="margin-top:8px;font-size:.84rem;color:var(--text-dim);">Benchmark fields show available results. Scenario guidance can estimate a possible advantage from known chipset generations. These estimates do not supply benchmark scores or predict frame rates.</p>
         </details>
         <details style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;">
           <summary style="font-weight:700;font-size:.9rem;">Does a bigger battery (mAh) always mean longer battery life?</summary>
@@ -1395,6 +1395,63 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       syncThemeBtn();
     });
 
+
+    // Qualitative comparisons use documented chip names within a family.
+    // Ranks describe generations, not measured frame rates or benchmark scores.
+    const chipProfiles = new Map([
+      ['Apple A12 Bionic',['Apple A',12]],
+      ['Apple A13 Bionic',['Apple A',13]],
+      ['Apple A14 Bionic',['Apple A',14]],
+      ['Apple A15 Bionic',['Apple A',15]],
+      ['Apple A16',['Apple A',16]],
+      ['Apple A16 Bionic',['Apple A',16]],
+      ['Apple A18',['Apple A',18]],
+      ['Apple A19',['Apple A',19]],
+      ['Apple A17 Pro',['Apple A Pro',17]],
+      ['Apple A18 Pro',['Apple A Pro',18]],
+      ['Apple A19 Pro',['Apple A Pro',19]],
+      ['Apple A20 Pro',['Apple A Pro',20]],
+      ['Apple A20 Pro (2nm)',['Apple A Pro',20]],
+      ['Apple M1',['Apple M',1]], ['Apple M2',['Apple M',2]],
+      ['Apple M3',['Apple M',3]], ['Apple M4',['Apple M',4]],
+      ['Apple M5',['Apple M',5]],
+      ['Snapdragon 8 Gen 1',['Snapdragon 8',1]],
+      ['Snapdragon 8+ Gen 1',['Snapdragon 8',1.5]],
+      ['Snapdragon 8+ Gen 1 4G',['Snapdragon 8',1.5]],
+      ['Snapdragon 8 Gen 2',['Snapdragon 8',2]],
+      ['Snapdragon 8 Gen 3',['Snapdragon 8',3]],
+      ['Snapdragon 8 Elite',['Snapdragon 8',4]],
+      ['Snapdragon 8 Elite Gen 5',['Snapdragon 8',5]],
+      ['Dimensity 9300+',['Dimensity flagship',93.5]],
+      ['Dimensity 9400',['Dimensity flagship',94]],
+      ['Dimensity 9400+ (3nm)',['Dimensity flagship',94.5]],
+      ['Dimensity 9500',['Dimensity flagship',95]],
+      ['Samsung Exynos 2100',['Exynos flagship',21]],
+      ['Samsung Exynos 2200',['Exynos flagship',22]],
+      ['Samsung Exynos 2400',['Exynos flagship',24]],
+      ['Samsung Exynos 2400e',['Exynos flagship',24]],
+      ['Samsung Exynos 2500',['Exynos flagship',25]],
+      ['Samsung Exynos 2500 (3nm)',['Exynos flagship',25]],
+      ['Samsung Exynos 2600 (2nm)',['Exynos flagship',26]],
+      ['Google Tensor',['Tensor',1]], ['Google Tensor G2',['Tensor',2]],
+      ['Google Tensor G4',['Tensor',4]], ['Google Tensor G5',['Tensor',5]],
+      ['Google Tensor G6 (2nm)',['Tensor',6]]
+    ]);
+    function chipGuidance(a,b) {
+      const left = chipProfiles.get(a.chip), right = chipProfiles.get(b.chip);
+      const caveat = ' Actual gaming performance also depends on GPU design, cooling, power limits and game optimization.';
+      if (a.chip && a.chip === b.chip) {
+        return {w:'tie', why:'Both list '+a.chip+'. Cooling and GPU configuration can still differ.'+caveat, estimated:true};
+      }
+      if (!left || !right || left[0] !== right[0] || left[1] === right[1]) {
+        return {w:'na', why:'Chipsets '+(a.chip || 'unlisted')+' and '+(b.chip || 'unlisted')+' need comparable GPU tests to establish a gaming lead.'+caveat, estimated:true};
+      }
+      const w = left[1] > right[1] ? 'a' : 'b';
+      const newer = w === 'a' ? a : b;
+      const older = w === 'a' ? b : a;
+      return {w, why:newer.chip+' is a newer version in the '+left[0]+' family than '+older.chip+' and may have a performance advantage.'+caveat, estimated:true};
+    }
+
     // Helper: compare two numeric values
     function cmp(av, bv, higherBetter = true) {
       if (!isNum(av) || !isNum(bv)) return { winner: 'na', pct: 0, diff: 0 };
@@ -1474,7 +1531,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         const scRes = cmp(d.gb7Sc, other.gb7Sc, true);
         const batRes = cmp(d.battery, other.battery, true);
         const wtRes = cmp(d.weight, other.weight, false);
-        const scText = d.gb7Run ? 'GB7 SC '+fmt(d.gb7Run.sc)+' · run' : isNum(d.gb7Sc) ? `GB7 SC ${fmt(d.gb7Sc)}` : (isNum(d.gb6Sc) ? `GB6 SC ${fmt(d.gb6Sc)}` : 'GB7 Pending');
+        const scText = d.gb7Run ? 'GB7 SC '+fmt(d.gb7Run.sc)+' · run' : isNum(d.gb7Sc) ? `GB7 SC ${fmt(d.gb7Sc)}` : (isNum(d.gb6Sc) ? `GB6 SC ${fmt(d.gb6Sc)}` : 'GB7 unavailable');
         return `
           <div class="picker-top">
             <span class="side-tag">Device ${side.toUpperCase()} · ${escapeHtml(d.brand)}</span>
@@ -1531,25 +1588,20 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       // Scenario Verdict Logic
       const scenarios = [
         (() => {
-          let w = 'na', why = 'No matched GB7/GPU data for both devices yet — compare chipsets and cooling.';
-          if (cMc.winner === 'a' || (cMc.winner === 'na' && cSc.winner === 'a')) {
-            w = 'a'; why = `${A.name} leads raw CPU speed${cMc.winner==='a' ? ` (+${cMc.pct}% multi-core)` : ` (+${cSc.pct}% single-core)`}${cHz.winner==='b' ? `, though ${B.name} has a higher ${B.hz} Hz screen.` : '.'}`;
-          } else if (cMc.winner === 'b' || (cMc.winner === 'na' && cSc.winner === 'b')) {
-            w = 'b'; why = `${B.name} leads raw CPU speed${cMc.winner==='b' ? ` (+${cMc.pct}% multi-core)` : ` (+${cSc.pct}% single-core)`}${cHz.winner==='a' ? `, though ${A.name} has a higher ${A.hz} Hz screen.` : '.'}`;
-          } else if (cVk.winner !== 'na' && cVk.winner !== 'tie') {
-            w = cVk.winner; why = `${w==='a'?A.name:B.name} leads Vulkan GPU graphics (+${cVk.pct}%).`;
-          } else if (cHz.winner !== 'na' && cHz.winner !== 'tie') {
-            w = cHz.winner; why = `${w==='a'?A.name:B.name} offers a smoother ${w==='a'?A.hz:B.hz} Hz refresh rate.`;
-          }
-          return { icon:'🎮', title:'Gaming & Heavy Tasks', w, why };
+          let guidance = chipGuidance(A,B);
+          let w = guidance.w, why = guidance.why;
+          // CPU scores alone cannot establish a sustained gaming lead.
+          let estimated = true;
+          return { icon:'🎮', title:'Gaming & Heavy Tasks', w, why, estimated };
         })(),
         (() => {
-          let w = cSc.winner !== 'na' ? cSc.winner : (cYr.winner !== 'na' ? cYr.winner : 'na');
-          let why = cSc.winner === 'a' ? `${A.name} scores ${cSc.pct}% higher in Geekbench 7 single-core for snappier app launches.` :
-                    cSc.winner === 'b' ? `${B.name} scores ${cSc.pct}% higher in Geekbench 7 single-core for snappier app launches.` :
-                    cSc.winner === 'tie' ? 'Virtually identical single-core responsiveness.' :
-                    'Compare chip generation until verified GB7 scores are indexed for both.';
-          return { icon:'⚡', title:'Everyday Speed', w, why };
+          let guidance = chipGuidance(A,B);
+          let w = cSc.winner === 'a' || cSc.winner === 'b' || cSc.winner === 'tie' ? cSc.winner : guidance.w;
+          let estimated = cSc.winner === 'na';
+          let why = estimated ? guidance.why.replaceAll('gaming','everyday use') :
+            w === 'tie' ? 'The listed single-core results match.' :
+            (w==='a'?A.name:B.name)+' leads the listed single-core comparison. App responsiveness can also depend on software and storage.';
+          return { icon:'⚡', title:'Everyday Speed', w, why, estimated };
         })(),
         (() => {
           let w = cZm.winner !== 'na' ? cZm.winner : 'na';
@@ -1651,12 +1703,12 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
         <div class="scenarios">
           ${scenarios.map(s => {
-            const label = s.w === 'a' ? A.name : s.w === 'b' ? B.name : s.w === 'tie' ? 'Tie / Trade-off' : 'Data Pending';
+            const label = s.w === 'a' ? A.name : s.w === 'b' ? B.name : s.w === 'tie' ? 'Tie / Trade-off' : 'No clear lead';
             return `
               <div class="scen-card">
                 <div class="scen-top">
                   <span class="scen-title">${s.icon} ${escapeHtml(s.title)}</span>
-                  ${s.w === 'a' || s.w === 'b' ? '<span class="win-tag">PICK</span>' : ''}
+                  ${s.w === 'a' || s.w === 'b' ? (s.estimated ? '<span class="tie-tag">ESTIMATE</span>' : '<span class="win-tag">PICK</span>') : ''}
                 </div>
                 <div class="scen-winner w-${s.w}">${escapeHtml(label)}</div>
                 <div class="scen-why">${escapeHtml(s.why)}</div>
@@ -1690,7 +1742,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
             const deltaHtml = b.label.startsWith('Geekbench') && (isNum(b.av) || isNum(b.bv)) ? '<span class="delta-pill tie">Individual runs</span>' : b.res.winner === 'a' ? `<span class="delta-pill">${escapeHtml(A.name)} +${b.res.pct}%</span>` :
                               b.res.winner === 'b' ? `<span class="delta-pill">${escapeHtml(B.name)} +${b.res.pct}%</span>` :
                               b.res.winner === 'tie' ? `<span class="delta-pill tie">Exact Tie</span>` :
-                              `<span class="delta-pill tie">Pending full pair</span>`;
+                              `<span class="delta-pill tie">Measurement unavailable</span>`;
             return `
               <div class="bench-item">
                 <div class="bench-title-row">
@@ -1855,7 +1907,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
             <div class="dev-opt-sub">${escapeHtml(d.brand)} · ${escapeHtml(d.chip || 'Chip not listed')} · ${d.year} ${d.cat==='tablet'?'· Tablet':''}</div>
           </div>
           <div class="dev-opt-score">
-            ${isNum(d.gb7Sc) ? `${fmt(d.gb7Sc)}<span>GB7 Single</span>` : (isNum(d.gb6Sc) ? `${fmt(d.gb6Sc)}<span>GB6 Single</span>` : `—<span>GB7 Pending</span>`)}
+            ${isNum(d.gb7Sc) ? `${fmt(d.gb7Sc)}<span>GB7 Single</span>` : (isNum(d.gb6Sc) ? `${fmt(d.gb6Sc)}<span>GB6 Single</span>` : `—<span>GB7 unavailable</span>`)}
           </div>
         </button>
       `).join('');
@@ -1974,6 +2026,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
   renderAll();
 </script>
 <script src="device-picker.js?v=brand-filters-1"></script>
+
 
 
 
