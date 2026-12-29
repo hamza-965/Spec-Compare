@@ -1346,7 +1346,10 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       { id:'tabs7', name:'Galaxy Tab S7', brand:'Samsung', cat:'tablet', year:2020, chip:'Snapdragon 865+', gb7Sc:1078, gb7Mc:null, ram:6, storage:'128 – 256 GB + microSD', screen:11.0, res:'LTPS LCD', hz:120, nits:null, battery:8000, chargeW:45, wirelessW:0, camMain:'13 MP + 5 MP UW', zoomX:1, weight:498, os:'Classic Tab', updates:0 }
     ];
     // Existing scores lack per-device source records. Exclude them from verdicts.
-    DEVICES.forEach(d => { d.gb7Sc = null; d.gb7Mc = null; d.vulkan = null; d.gb6Sc = null; });
+    DEVICES.forEach(d => {
+      d.unverifiedBench = { gb7Sc:d.gb7Sc, gb7Mc:d.gb7Mc, vulkan:d.vulkan, gb6Sc:d.gb6Sc, gb6Mc:d.gb6Mc };
+      d.gb7Sc = null; d.gb7Mc = null; d.vulkan = null; d.gb6Sc = null; d.gb6Mc = null;
+    });
 
     const PRESETS = [
       { label: 'iPhone 16 Pro vs 15 Pro', a: 'ip16p', b: 'ip15p' },
@@ -1674,7 +1677,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         <div class="sec-head">
           <div>
             <div class="sec-title">📊 Head-to-Head Bars</div>
-            <div class="sec-sub">Proportional comparison bars — catalog figures; benchmarks pending</div>
+            <div class="sec-sub">Benchmark bars await verified sources. Existing unverified scores appear in the specifications table.</div>
           </div>
         </div>
         <div class="bench-list">
@@ -1726,6 +1729,13 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       };
 
       const noRes = { winner: 'na' };
+      const unverifiedScore = (d,key,older) => {
+        const value = d.unverifiedBench?.[key];
+        const fallback = older ? d.unverifiedBench?.[older] : null;
+        if (isNum(value)) return fmt(value) + '<span class="note-line">Unverified</span>';
+        if (isNum(fallback)) return 'GB6: ' + fmt(fallback) + '<span class="note-line">Unverified</span>';
+        return '—';
+      };
       const htmlGroups = [
         { title: 'Overview & Platform', rows: [
           row('Brand', escapeHtml(A.brand), escapeHtml(B.brand), noRes),
@@ -1735,9 +1745,9 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         ]},
         { title: 'Performance & Memory', rows: [
           row('Processor (SoC)', escapeHtml(A.chip), escapeHtml(B.chip), noRes),
-          row('Geekbench 7 Single-Core', isNum(A.gb7Sc) ? fmt(A.gb7Sc) : (isNum(A.gb6Sc) ? `<span class="sub-tag">GB6: ${fmt(A.gb6Sc)}</span>` : '—'), isNum(B.gb7Sc) ? fmt(B.gb7Sc) : (isNum(B.gb6Sc) ? `<span class="sub-tag">GB6: ${fmt(B.gb6Sc)}</span>` : '—'), cSc, cSc.pct ? `+${cSc.pct}% faster` : ''),
-          row('Geekbench 7 Multi-Core', isNum(A.gb7Mc) ? fmt(A.gb7Mc) : (isNum(A.gb6Mc) ? `<span class="sub-tag">GB6: ${fmt(A.gb6Mc)}</span>` : '—'), isNum(B.gb7Mc) ? fmt(B.gb7Mc) : (isNum(B.gb6Mc) ? `<span class="sub-tag">GB6: ${fmt(B.gb6Mc)}</span>` : '—'), cMc, cMc.pct ? `+${cMc.pct}% faster` : ''),
-          row('Vulkan GPU (GB7)', isNum(A.vulkan) ? fmt(A.vulkan) : '—', isNum(B.vulkan) ? fmt(B.vulkan) : '—', cVk, cVk.pct ? `+${cVk.pct}% higher` : ''),
+          row('Geekbench 7 Single-Core', unverifiedScore(A,'gb7Sc','gb6Sc'), unverifiedScore(B,'gb7Sc','gb6Sc'), noRes),
+          row('Geekbench 7 Multi-Core', unverifiedScore(A,'gb7Mc','gb6Mc'), unverifiedScore(B,'gb7Mc','gb6Mc'), noRes),
+          row('Vulkan GPU (GB7)', unverifiedScore(A,'vulkan'), unverifiedScore(B,'vulkan'), noRes),
           row('Base RAM', isNum(A.ram) ? `${A.ram} GB${A.ramNote ? `<span class="note-line">${escapeHtml(A.ramNote)}</span>` : ''}` : 'Not listed', isNum(B.ram) ? `${B.ram} GB${B.ramNote ? `<span class="note-line">${escapeHtml(B.ramNote)}</span>` : ''}` : 'Not listed', cRam, cRam.diff ? `+${cRam.diff} GB` : ''),
           row('Storage Tiers', escapeHtml(A.storage || '—'), escapeHtml(B.storage || '—'), noRes)
         ]},
@@ -1938,6 +1948,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
   </script>
 
 <script src="device-picker.js"></script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

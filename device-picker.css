@@ -52,3 +52,8 @@
   .hero .eyebrow{font-size:.68rem}
   .picker-card{padding:15px;gap:8px}
 }
+
+.catalog-filters{display:flex;gap:8px;margin-top:8px}
+.catalog-filters select{min-width:0;flex:1;padding:8px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:.8rem}
+.catalog-count{font-size:.76rem;color:var(--text-dim);margin-top:8px}
+.inline-results{max-height:320px}

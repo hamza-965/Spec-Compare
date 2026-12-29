@@ -34,7 +34,20 @@
     list.id = 'inlineResults'+side;
     list.className = 'inline-results';
     list.setAttribute('role','listbox');
-    panel.append(input,list);
+    const filters = document.createElement('div');
+    filters.className = 'catalog-filters';
+    const category = document.createElement('select');
+    category.setAttribute('aria-label','Device category');
+    [['all','All devices'],['phone','Phones'],['tablet','Tablets']].forEach(([v,t])=>category.add(new Option(t,v)));
+    const brand = document.createElement('select');
+    brand.setAttribute('aria-label','Device brand');
+    brand.add(new Option('All brands','all'));
+    [...new Set(DEVICES.map(d=>d.brand))].sort().forEach(b=>brand.add(new Option(b,b)));
+    filters.append(category,brand);
+    const count = document.createElement('p');
+    count.className = 'catalog-count';
+    count.setAttribute('aria-live','polite');
+    panel.append(input,filters,count,list);
     card.append(panel);
     let results = [], active = -1;
     function select(device) {
@@ -51,7 +64,12 @@
     }
     function search() {
       const words = normalize(input.value).split(' ').filter(Boolean);
-      results = DEVICES.filter(d => words.every(w=>normalize([d.name,d.brand,d.chip,d.year].join(' ')).includes(w))).slice(0,12);
+      results = DEVICES.filter(d =>
+        (category.value === 'all' || d.cat === category.value) &&
+        (brand.value === 'all' || d.brand === brand.value) &&
+        words.every(w=>normalize([d.name,d.brand,d.chip,d.year].join(' ')).includes(w))
+      );
+      count.textContent = results.length + ' matching devices';
       active = -1;
       list.replaceChildren();
       input.removeAttribute('aria-activedescendant');
@@ -85,11 +103,14 @@
         panel.hidden = false;
         toggle.setAttribute('aria-expanded','true');
         input.value = '';
+        category.value = 'all'; brand.value = 'all';
         search();
         input.focus();
       }
     });
     input.addEventListener('input',search);
+    category.addEventListener('change',search);
+    brand.addEventListener('change',search);
     input.addEventListener('keydown',e=>{
       if(e.key==='Escape') {closeAll();toggle.focus();return;}
       if((e.key==='ArrowDown'||e.key==='ArrowUp') && results.length) {
