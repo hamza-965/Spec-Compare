@@ -1048,10 +1048,11 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       <div class="picker-card side-b" id="pickB"></div>
     </section>
 
-    <section class="guide-strip" aria-label="Upgrade guides"><div class="guide-heading">Editor’s upgrade guides</div><div class="guide-grid"><a class="guide-card" href="guides/ip16p-vs-ip15p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Is the Pro upgrade worth it?</strong><span>iPhone 16 Pro vs iPhone 15 Pro</span></a><a class="guide-card" href="guides/s26u-vs-s25u.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy Ultra upgrade guide</strong><span>Galaxy S26 Ultra vs Galaxy S25 Ultra</span></a><a class="guide-card" href="guides/a57-vs-a56.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy A-series value guide</strong><span>Galaxy A57 vs Galaxy A56</span></a><a class="guide-card" href="guides/ip17-vs-ip13p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>A long-term iPhone upgrade</strong><span>iPhone 17 vs iPhone 13 Pro</span></a></div></section>
+    <section class="guide-strip" aria-label="Upgrade guides"><div class="guide-heading">Editor’s upgrade guides</div><div class="guide-grid"><a class="guide-card" href="guides/ip16p-vs-ip15p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Is the Pro upgrade worth it?</strong><span>iPhone 16 Pro vs iPhone 15 Pro</span></a><a class="guide-card" href="guides/s26u-vs-s25u.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy Ultra upgrade guide</strong><span>Galaxy S26 Ultra vs Galaxy S25 Ultra</span></a><a class="guide-card" href="guides/a57-vs-a56.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy A-series value guide</strong><span>Galaxy A57 vs Galaxy A56</span></a><a class="guide-card" href="guides/ip17-vs-ip13p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>A long-term iPhone upgrade</strong><span>iPhone 17 vs iPhone 13 Pro</span></a><a class="guide-card" href="guides/ip17-vs-ip16.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>iPhone 17 vs iPhone 16</strong><span>Display, cameras and upgrade value</span></a></div></section>
     <!-- Verdict & Suggestion Overview -->
     <section class="section" id="verdictSection"></section>
 
+<section id="sponsorPlacement" class="section" hidden aria-label="Advertisement" style="text-align:center;border:1px solid var(--border);border-radius:16px;padding:16px;color:var(--text-dim)"><div style="font-size:.7rem;letter-spacing:.12em">Advertisement</div><div id="sponsorContent"></div></section>
     <!-- Visual Benchmarks -->
     <section class="section" id="benchSection"></section>
 
@@ -1437,7 +1438,15 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       ['Google Tensor G4',['Tensor',4]], ['Google Tensor G5',['Tensor',5]],
       ['Google Tensor G6 (2nm)',['Tensor',6]]
     ]);
+    function iphoneGenerationGuidance(a,b) {
+      if(a.brand!=='Apple'||b.brand!=='Apple'||a.cat!=='phone'||b.cat!=='phone')return null;
+      const gen=d=>{const m=/^Apple A(\d+)(?:\s|$)/.exec(d.chip||'');const n=m?Number(m[1]):0;return n>=12&&n<=19?n:null;};
+      const x=gen(a),y=gen(b);if(!x||!y||x===y)return null;
+      const w=x>y?'a':'b',newer=w==='a'?a:b,older=w==='a'?b:a;
+      return {w,estimated:false,why:newer.chip+' is a newer Apple A-series chip than '+older.chip+'. It is the performance pick for everyday tasks. Sustained gaming also depends on cooling, GPU configuration and game settings.'};
+    }
     function chipGuidance(a,b) {
+      const iphonePick=iphoneGenerationGuidance(a,b);if(iphonePick)return iphonePick;
       const left = chipProfiles.get(a.chip), right = chipProfiles.get(b.chip);
       const caveat = ' Actual gaming performance also depends on GPU design, cooling, power limits and game optimization.';
       if (a.chip && a.chip === b.chip) {
@@ -1591,14 +1600,14 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           let guidance = chipGuidance(A,B);
           let w = guidance.w, why = guidance.why;
           // CPU scores alone cannot establish a sustained gaming lead.
-          let estimated = true;
+          let estimated = guidance.estimated;
           return { icon:'🎮', title:'Gaming & Heavy Tasks', w, why, estimated };
         })(),
         (() => {
           let guidance = chipGuidance(A,B);
           let w = cSc.winner === 'a' || cSc.winner === 'b' || cSc.winner === 'tie' ? cSc.winner : guidance.w;
-          let estimated = cSc.winner === 'na';
-          let why = estimated ? guidance.why.replaceAll('gaming','everyday use') :
+          let estimated = cSc.winner === 'na' && guidance.estimated;
+          let why = cSc.winner === 'na' ? guidance.why.replaceAll('gaming','everyday use') :
             w === 'tie' ? 'The listed single-core results match.' :
             (w==='a'?A.name:B.name)+' leads the listed single-core comparison. App responsiveness can also depend on software and storage.';
           return { icon:'⚡', title:'Everyday Speed', w, why, estimated };
@@ -2030,6 +2039,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
 
 
+
+<script src="monetization.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
