@@ -2,9 +2,10 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <link rel="canonical" href="https://spec-compare.pages.dev/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpecCompare — iPhone, Samsung & Android Side-by-Side (2026)</title>
-  <meta name="description" content="Compare iPhone, Samsung Galaxy, Pixel, OnePlus, Xiaomi, and tablet specs & Geekbench 7 benchmarks side by side with clear winners and scenario verdicts." />
+  <title>SpecCompare — iPhone, Samsung & Android Side-by-Side</title>
+  <meta name="description" content="Compare phones and tablets side by side with listed specifications, linked benchmark runs and practical buying guidance." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1049,6 +1050,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     </section>
 
     <section class="guide-strip" aria-label="Upgrade guides"><div class="guide-heading">Editor’s upgrade guides</div><div class="guide-grid"><a class="guide-card" href="guides/ip16p-vs-ip15p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Is the Pro upgrade worth it?</strong><span>iPhone 16 Pro vs iPhone 15 Pro</span></a><a class="guide-card" href="guides/s26u-vs-s25u.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy Ultra upgrade guide</strong><span>Galaxy S26 Ultra vs Galaxy S25 Ultra</span></a><a class="guide-card" href="guides/a57-vs-a56.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy A-series value guide</strong><span>Galaxy A57 vs Galaxy A56</span></a><a class="guide-card" href="guides/ip17-vs-ip13p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>A long-term iPhone upgrade</strong><span>iPhone 17 vs iPhone 13 Pro</span></a><a class="guide-card" href="guides/ip17-vs-ip16.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>iPhone 17 vs iPhone 16</strong><span>Display, cameras and upgrade value</span></a></div></section>
+    <p class="sec-sub" style="margin:12px 0">Catalog specifications may vary by region and configuration. Manufacturer links can cover a different regional variant or only some fields. Confirm the exact model before buying.</p>
     <!-- Verdict & Suggestion Overview -->
     <section class="section" id="verdictSection"></section>
 
@@ -1129,7 +1131,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         <a href="privacy.html" style="color:var(--text-dim);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>
         <a href="contact.html" style="color:var(--text-dim);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Contact</a>
       </div>
-      <p>Data compiled from Primate Labs Geekbench 7 charts (Dec 2026 snapshots) and official manufacturer spec sheets. Not affiliated with Apple, Samsung, Google, OnePlus, or Xiaomi.</p>
+      <p>Independent comparison tool. Benchmark links show individual Geekbench runs. Check manufacturer documentation for regional specifications. Not affiliated with the brands listed.</p>
     </footer>
   </main>
 
@@ -1509,29 +1511,29 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     function renderAll() {
       updateUrl();
       const A = byId(state.a), B = byId(state.b);
-         document.title = `${A.name} vs ${B.name} — SpecCompare (2026)`;
+         document.title = `${A.name} vs ${B.name} — SpecCompare`;
 
       document.getElementById('dbCountBadge').textContent = `${DEVICES.length} devices in catalog`;
 
       // Compute key numeric comparisons
       const cSc = cmp(A.gb7Sc, B.gb7Sc, true);
       const cMc = cmp(A.gb7Mc, B.gb7Mc, true);
-      const cVk = cmp(A.vulkan, B.vulkan, true);
-      const cRam = cmp(A.ram, B.ram, true);
-      const cScr = cmp(A.screen, B.screen, true);
+      const cVk = cmp(null, null);
+      const cRam = cmp(null, null);
+      const cScr = cmp(null, null);
       const cHz = cmp(A.hz, B.hz, true);
-      const cNit = cmp(A.nits, B.nits, true);
+      const cNit = cmp(null, null);
       const cBat = cmp(A.battery, B.battery, true);
-      const cChg = cmp(A.chargeW, B.chargeW, true);
-      const cWir = cmp(A.wirelessW, B.wirelessW, true);
-      const cZm = cmp(A.zoomX, B.zoomX, true);
+      const cChg = cmp(null, null);
+      const cWir = cmp(null, null);
+      const optical = d => /optical|telephoto/i.test(d.zoomLabel || '');
+      const cZm = optical(A)&&optical(B) ? cmp(A.zoomX,B.zoomX,true) : cmp(null,null);
       const cWt = cmp(A.weight, B.weight, false); // lighter wins!
-      const cYr = cmp(A.year, B.year, true);
-      const cUpd = cmp(A.updates, B.updates, true);
+      const cYr = cmp(null, null);
+      const cUpd = cmp(null, null);
 
-      const tallies = [cSc, cMc, cVk, cRam, cScr, cHz, cNit, cBat, cChg, cWir, cZm, cWt, cYr, cUpd];
-      let aWins = 0, bWins = 0, ties = 0;
-      tallies.forEach(r => { if (r.winner === 'a') aWins++; else if (r.winner === 'b') bWins++; else if (r.winner === 'tie') ties++; });
+      // Listed specifications are not combined into an overall quality score.
+      const aWins=0, bWins=0;
 
       renderPresets();
 
@@ -1573,26 +1575,13 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
       addProCon(cSc, 'Faster single-core CPU', A.gb7Sc, B.gb7Sc, `+${cSc.pct}% (${fmt(A.gb7Sc)})`, `${fmt(B.gb7Sc)} vs ${fmt(A.gb7Sc)}`);
       addProCon(cMc, 'Stronger multi-core CPU', A.gb7Mc, B.gb7Mc, `+${cMc.pct}% (${fmt(A.gb7Mc)})`, `${fmt(B.gb7Mc)} vs ${fmt(A.gb7Mc)}`);
-      addProCon(cVk, 'Faster Vulkan GPU', A.vulkan, B.vulkan, `${fmt(A.vulkan)} (+${cVk.pct}%)`, `${fmt(B.vulkan)}`);
       addProCon(cBat, 'Larger battery capacity', A.battery, B.battery, `${fmt(A.battery)} mAh (+${fmt(cBat.diff)})`, `${fmt(B.battery)} mAh`);
       addProCon(cChg, 'Faster wired charging', A.chargeW, B.chargeW, `${A.chargeW}W vs ${B.chargeW}W`, `${B.chargeW}W vs ${A.chargeW}W`);
-      addProCon(cHz, 'Smoother display refresh', A.hz, B.hz, `${A.hz} Hz vs ${B.hz} Hz`, `${B.hz} Hz vs ${A.hz} Hz`);
-      addProCon(cNit, 'Brighter peak display', A.nits, B.nits, `${fmt(A.nits)} nits`, `${fmt(B.nits)} nits`);
+      addProCon(cHz, 'Higher listed refresh rate', A.hz, B.hz, `${A.hz} Hz vs ${B.hz} Hz`, `${B.hz} Hz vs ${A.hz} Hz`);
       addProCon(cZm, 'Longer optical/tele zoom', A.zoomX, B.zoomX, `${A.zoomX}× vs ${B.zoomX}×`, `${B.zoomX}× vs ${A.zoomX}×`);
-      addProCon(cWt, 'Lighter in hand', A.weight, B.weight, `${A.weight} g (−${cWt.diff} g)`, `${B.weight} g (+${cWt.diff} g)`);
-      addProCon(cRam, 'More base RAM', A.ram, B.ram, `${A.ram} GB vs ${B.ram} GB`, `${B.ram} GB vs ${A.ram} GB`);
-      addProCon(cYr, 'Newer generation', A.year, B.year, `${A.year} vs ${B.year}`, `${B.year} vs ${A.year}`);
-      addProCon(cUpd, 'Longer OS update promise', A.updates, B.updates, `${A.updates} yrs vs ${B.updates} yrs`, `${B.updates} yrs vs ${A.updates} yrs`);
+      addProCon(cWt, "Lighter in hand", A.weight, B.weight, A.weight+" g", B.weight+" g");
 
-      // Add qualitative context notes when relevant
-      if (A.id === 's26u' && B.id !== 's26u') aPros.push('Built-in Privacy Display, S Pen & 200 MP main sensor');
-      if (B.id === 's26u' && A.id !== 's26u') bPros.push('Built-in Privacy Display, S Pen & 200 MP main sensor');
-      if (A.brand === 'Apple' && B.brand !== 'Apple') aPros.push('iOS ecosystem, Apple Silicon efficiency & strong resale value');
-      if (B.brand === 'Apple' && A.brand !== 'Apple') bPros.push('iOS ecosystem, Apple Silicon efficiency & strong resale value');
-      if (A.brand === 'Google' && B.brand !== 'Google') aPros.push('Clean Pixel UI, Gemini Intelligence & reliable still photography');
-      if (B.brand === 'Google' && A.brand !== 'Google') bPros.push('Clean Pixel UI, Gemini Intelligence & reliable still photography');
-      if (A.id === 'op15') aPros.push('IP69K durability + 165 Hz gaming display & huge Si/C battery');
-      if (B.id === 'op15') bPros.push('IP69K durability + 165 Hz gaming display & huge Si/C battery');
+      // Scenario guidance is based on the listed features below.
 
       // Scenario Verdict Logic
       const scenarios = [
@@ -1621,23 +1610,19 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           return { icon:'📸', title:'Cameras & Zoom', w, why };
         })(),
         (() => {
-          let w = 'na', why = 'One device lacks a confirmed mAh or wired wattage spec.';
-          if (cBat.winner === 'a' && cChg.winner !== 'b') { w = 'a'; why = `${fmt(A.battery)} mAh battery${cChg.winner==='a' ? ` + faster ${A.chargeW}W charging` : ''}.`; }
-          else if (cBat.winner === 'b' && cChg.winner !== 'a') { w = 'b'; why = `${fmt(B.battery)} mAh battery${cChg.winner==='b' ? ` + faster ${B.chargeW}W charging` : ''}.`; }
-          else if (cBat.winner === 'a' && cChg.winner === 'b') { w = 'tie'; why = `${A.name} has the bigger cell (+${fmt(cBat.diff)} mAh), while ${B.name} charges faster (${B.chargeW}W vs ${A.chargeW}W).`; }
-          else if (cBat.winner === 'b' && cChg.winner === 'a') { w = 'tie'; why = `${B.name} has the bigger cell (+${fmt(cBat.diff)} mAh), while ${A.name} charges faster (${A.chargeW}W vs ${B.chargeW}W).`; }
-          else if (cChg.winner === 'a' || cChg.winner === 'b') { w = cChg.winner; why = `${w==='a'?A.name:B.name} charges faster (${w==='a'?A.chargeW:B.chargeW}W).`; }
-          else if (cBat.winner === 'tie') { w = 'tie'; why = `Same rated battery size (${fmt(A.battery)} mAh) — efficiency depends on chip & screen.`; }
-          return { icon:'🔋', title:'Battery & Charging', w, why };
+          const ar=A.ratedPlayback, br=B.ratedPlayback;
+          const sameMaker=A.brand===B.brand;
+          let w='na', why='Battery life depends on workload, screen and signal. Compare playback ratings where available.';
+          if(ar && br && sameMaker){
+            w=ar.hours===br.hours?'tie':ar.hours>br.hours?'a':'b';
+            why='Manufacturer video playback ratings are '+ar.hours+' h and '+br.hours+' h. Everyday battery life varies.';
+          }
+          return {icon:'🔋', title:'Battery & Charging', w, why};
         })(),
         (() => {
-          let scoreA = (cHz.winner==='a'?2:0) + (cNit.winner==='a'?1:0) + (cScr.winner==='a'?1:0);
-          let scoreB = (cHz.winner==='b'?2:0) + (cNit.winner==='b'?1:0) + (cScr.winner==='b'?1:0);
-          let w = scoreA > scoreB ? 'a' : (scoreB > scoreA ? 'b' : (scoreA===0 && cHz.winner==='na' ? 'na' : 'tie'));
-          let why = w === 'a' ? `Better mix of refresh rate (${A.hz||'—'} Hz), brightness (${fmt(A.nits)} nits), and size (${A.screen||'—'}″).` :
-                    w === 'b' ? `Better mix of refresh rate (${B.hz||'—'} Hz), brightness (${fmt(B.nits)} nits), and size (${B.screen||'—'}″).` :
-                    w === 'tie' ? 'Closely matched screens — pick based on preferred size and panel look.' : 'See full display specs below.';
-          return { icon:'📱', title:'Display & Media', w, why };
+          const w=cHz.winner;
+          const why=w==='a'||w==='b' ? 'The selected device lists a higher maximum refresh rate. Smoothness depends on app support and settings.' : w==='tie' ? 'Both list the same maximum refresh rate. Choose a display size that suits you.' : 'Compare display size, resolution and refresh rate below.';
+          return {icon:'📱', title:'Display & Media', w, why};
         })(),
         (() => {
           let w = cWt.winner;
@@ -1647,42 +1632,24 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           return { icon:'🪶', title:'Portability & Comfort', w, why };
         })(),
         (() => {
-          let scoreA = (cYr.winner==='a'?2:0) + (cUpd.winner==='a'?2:0);
-          let scoreB = (cYr.winner==='b'?2:0) + (cUpd.winner==='b'?2:0);
-          let w = scoreA > scoreB ? 'a' : (scoreB > scoreA ? 'b' : (scoreA===0 && cYr.winner==='na' ? 'na' : 'tie'));
-          let why = w === 'a' ? `${A.name} (${A.year}) has the edge with ${A.updates ?? '—'} yrs listed software support.` :
-                    w === 'b' ? `${B.name} (${B.year}) has the edge with ${B.updates ?? '—'} yrs listed software support.` :
-                    `Both released around ${A.year}/${B.year} with comparable long-term support.`;
-          return { icon:'🛡️', title:'Longevity & Updates', w, why };
+          const link = d => {
+            const urls={Apple:"https://support.apple.com/100100",Samsung:"https://security.samsungmobile.com/workScope.smsb",Google:"https://support.google.com/pixelphone/answer/4457705"};
+            return urls[d.brand] ? '<a href="'+urls[d.brand]+'" target="_blank" rel="noopener">'+escapeHtml(d.brand)+' update information ↗</a>' : "Check the manufacturer";
+          };
+          return {icon:"🛡️", title:"Longevity & Updates", w:"na", why:"Update periods vary by model, region and start date. Check the manufacturer’s current policy for each device."};
         })()
       ];
 
-      const totalMeasured = aWins + bWins + ties || 1;
-      const pctA = Math.round((aWins / totalMeasured) * 100);
-      const pctT = Math.round((ties / totalMeasured) * 100);
-      const pctB = Math.max(0, 100 - pctA - pctT);
-      const leadLabel = aWins > bWins ? `${A.name} leads ${aWins}–${bWins}` :
-                        bWins > aWins ? `${B.name} leads ${bWins}–${aWins}` : `Deadlocked ${aWins}–${bWins}`;
+      const leadLabel = "Compare by priority";
 
       document.getElementById('verdictSection').innerHTML = `
         <div class="verdict-top">
           <div>
             <div class="sec-title">🧠 Suggestion Overview & Scenario Guide</div>
-            <div class="sec-sub">Based on listed specifications. Confirm figures with the manufacturer before buying.</div>
+            <div class="sec-sub">Guidance uses listed specifications and chipset families. A larger number does not always mean a better choice. <a href="about.html">Read our methodology</a>.</div>
           </div>
-          <span class="verdict-badge">${escapeHtml(leadLabel)} · ${ties} tied</span>
+          <span class="verdict-badge">${escapeHtml(leadLabel)}</span>
         </div>
-        <div class="tug-bar">
-          <div class="tug-a" style="width:${pctA}%"></div>
-          <div class="tug-t" style="width:${pctT}%"></div>
-          <div class="tug-b" style="width:${pctB}%"></div>
-        </div>
-        <div class="tug-labels">
-          <span>${escapeHtml(A.name)}: ${aWins} wins</span>
-          <span>${ties} ties</span>
-          <span>${B.name}: ${bWins} wins</span>
-        </div>
-
         <div class="pros-grid">
           <div class="pc-box">
             <h3><span>${escapeHtml(A.name)}</span><span class="side-tag" style="color:var(--accent-a)">A</span></h3>
@@ -1730,7 +1697,6 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       const benchDefs = [
         { label: 'Geekbench 7 Single-Core', sub: 'Higher is better · everyday speed', av: A.gb7Run?.sc ?? A.gb7Sc, bv: B.gb7Run?.sc ?? B.gb7Sc, unit: '', res: cSc, noteA: !isNum(A.gb7Sc) && isNum(A.gb6Sc) ? `GB6: ${fmt(A.gb6Sc)}` : '', noteB: !isNum(B.gb7Sc) && isNum(B.gb6Sc) ? `GB6: ${fmt(B.gb6Sc)}` : '' },
         { label: 'Geekbench 7 Multi-Core', sub: 'Higher is better · heavy multitasking', av: A.gb7Run?.mc ?? A.gb7Mc, bv: B.gb7Run?.mc ?? B.gb7Mc, unit: '', res: cMc, noteA: !isNum(A.gb7Mc) && isNum(A.gb6Mc) ? `GB6: ${fmt(A.gb6Mc)}` : '', noteB: !isNum(B.gb7Mc) && isNum(B.gb6Mc) ? `GB6: ${fmt(B.gb6Mc)}` : '' },
-        { label: 'Geekbench 7 Vulkan GPU', sub: 'Android graphics chart (where indexed)', av: A.vulkan, bv: B.vulkan, unit: '', res: cVk, hideIfBothNull: true },
         { label: 'Battery Capacity', sub: 'Higher is better · mAh', av: A.battery, bv: B.battery, unit: ' mAh', res: cBat, hideIfBothNull: true },
         { label: 'Wired Charging Speed', sub: 'Higher is better · rated watts', av: A.chargeW, bv: B.chargeW, unit: 'W', res: cChg, hideIfBothNull: true },
         { label: 'Peak Display Brightness', sub: 'Higher is better · outdoor nits', av: A.nits, bv: B.nits, unit: ' nits', res: cNit, hideIfBothNull: true }
@@ -1797,11 +1763,15 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           const score = key === 'gb7Sc' ? d.gb7Run.sc : d.gb7Run.mc;
           return fmt(score) + '<span class="note-line"><a href="'+escapeHtml(d.gb7Run.url)+'" target="_blank" rel="noopener">Geekbench 7 single run ↗</a></span>';
         }
-        const value = d.unverifiedBench?.[key];
-        const fallback = older ? d.unverifiedBench?.[older] : null;
-        if (isNum(value)) return fmt(value) + '<span class="note-line">Unverified</span>';
-        if (isNum(fallback)) return 'GB6: ' + fmt(fallback) + '<span class="note-line">Unverified</span>';
-        return '—';
+        return "Not verified";
+      };
+      const listedCharge = d => {
+        if(d.brand==='Apple')return 'Check Apple specifications';
+        return isNum(d.chargeW) ? fmt(d.chargeW)+' W · listed maximum' : 'Not verified';
+      };
+      const updateInfo = d => {
+        const urls={Apple:'https://support.apple.com/100100',Samsung:'https://security.samsungmobile.com/workScope.smsb',Google:'https://support.google.com/pixelphone/answer/4457705'};
+        return urls[d.brand] ? '<a href="'+urls[d.brand]+'" target="_blank" rel="noopener">'+escapeHtml(d.brand)+' update information ↗</a>' : 'Check the manufacturer';
       };
       const ratedPlayback = d => d.ratedPlayback
         ? 'Up to '+d.ratedPlayback.hours+' hours<span class="note-line"><a href="'+escapeHtml(d.ratedPlayback.url)+'" target="_blank" rel="noopener">'+(d.ratedPlayback.brand || 'Apple')+' video playback rating ↗</a></span>'
@@ -1812,10 +1782,10 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       const htmlGroups = [
         { title: 'Overview & Platform', rows: [
           row('Brand', escapeHtml(A.brand), escapeHtml(B.brand), noRes),
-          row('Manufacturer source', A.sourceUrl ? '<a href="'+escapeHtml(A.sourceUrl)+'" target="_blank" rel="noopener">Huawei specifications</a>' : '—', B.sourceUrl ? '<a href="'+escapeHtml(B.sourceUrl)+'" target="_blank" rel="noopener">Huawei specifications</a>' : '—', noRes),
+          row('Manufacturer source', A.sourceUrl ? '<a href="'+escapeHtml(A.sourceUrl)+'" target="_blank" rel="noopener">Manufacturer page ↗</a>' : 'Not linked', B.sourceUrl ? '<a href="'+escapeHtml(B.sourceUrl)+'" target="_blank" rel="noopener">Manufacturer page ↗</a>' : 'Not linked', noRes),
           row('Release Year', String(A.year), String(B.year), cYr, cYr.diff ? `${cYr.diff} yr newer` : ''),
           row('OS / UI', escapeHtml(A.os || '—'), escapeHtml(B.os || '—'), noRes),
-          row('OS Update Promise', isNum(A.updates) ? (A.updates ? `${A.updates} years` : 'Ended / Classic') : '—', isNum(B.updates) ? (B.updates ? `${B.updates} years` : 'Ended / Classic') : '—', cUpd, cUpd.diff ? `+${cUpd.diff} yr longer` : '')
+          row('Update information', updateInfo(A), updateInfo(B), noRes)
         ]},
         { title: 'Performance & Memory', rows: [
           row('Processor (SoC)', escapeHtml(A.chip || 'Not listed'), escapeHtml(B.chip || 'Not listed'), noRes),
@@ -1840,8 +1810,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
           row('Manufacturer-rated video playback', ratedPlayback(A), ratedPlayback(B), noRes),
           row('Battery drain test', batteryTest(A), batteryTest(B), noRes),
           row('Battery Capacity', isNum(A.battery) ? `${fmt(A.battery)} mAh${A.batNote ? `<span class="note-line">${escapeHtml(A.batNote)}</span>`:''}` : escapeHtml(A.batNote || '—'), isNum(B.battery) ? `${fmt(B.battery)} mAh${B.batNote ? `<span class="note-line">${escapeHtml(B.batNote)}</span>`:''}` : escapeHtml(B.batNote || '—'), cBat, cBat.diff ? `+${fmt(cBat.diff)} mAh` : ''),
-          row('Wired Charging', isNum(A.chargeW) ? `${A.chargeW}W${A.chargeNote ? `<span class="note-line">${escapeHtml(A.chargeNote)}</span>`:''}` : escapeHtml(A.chargeNote || '—'), isNum(B.chargeW) ? `${B.chargeW}W${B.chargeNote ? `<span class="note-line">${escapeHtml(B.chargeNote)}</span>`:''}` : escapeHtml(B.chargeNote || '—'), cChg, cChg.diff ? `+${cChg.diff}W faster` : ''),
-          row('Wireless Charging', isNum(A.wirelessW) ? (A.wirelessW === 0 ? 'None' : `${A.wirelessW}W`) : '—', isNum(B.wirelessW) ? (B.wirelessW === 0 ? 'None' : `${B.wirelessW}W`) : '—', cWir, cWir.diff ? `+${cWir.diff}W faster` : '')
+          row('Wired charging (listed)', listedCharge(A), listedCharge(B), noRes),
+          row('Wireless charging (listed)', isNum(A.wirelessW) ? (A.wirelessW === 0 ? 'None' : `${A.wirelessW}W`) : '—', isNum(B.wirelessW) ? (B.wirelessW === 0 ? 'None' : `${B.wirelessW}W`) : '—', cWir, cWir.diff ? `+${cWir.diff}W faster` : '')
         ]}
       ];
 
@@ -1965,37 +1935,9 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
     // Info Modals (About / Methodology / Privacy)
     const INFO_CONTENT = {
-      about: {
-        title: 'About SpecCompare',
-        body: `
-          <p>SpecCompare is a fast, distraction-free comparison tool built for comparing real smartphones and tablets side by side — covering major Apple iPhone & iPad generations, Samsung Galaxy S, Z Fold/Flip, Note, A, and Tab S lines, Google Pixel, OnePlus, Xiaomi, and more.</p>
-          <h3>Why this site exists</h3>
-          <ul>
-            <li>Instant winner highlights so you can see who wins every spec without scanning walls of text.</li>
-            <li>Scenario verdicts covering gaming, daily speed, cameras & zoom, battery, display, portability, and longevity.</li>
-            <li>Strict accuracy policy: unverified benchmark scores are left blank rather than guessed or fabricated.</li>
-          </ul>`
-      },
-      method: {
-        title: 'Benchmark Methodology & Sources',
-        body: `
-          <h3>How Benchmarks Are Tracked</h3>
-          <ul>
-                        <li><strong>Primary CPU Scores:</strong> Benchmark figures are withheld until a per-device source and test version can be documented.</li>
-            <li><strong>GPU Scores:</strong> Geekbench 7 Vulkan averages where indexed for Android flagships.</li>
-            <li><strong>Hardware Specs:</strong> Official manufacturer spec sheets. Missing or unverified numbers are intentionally left blank rather than guessed.</li>
-          </ul>`
-      },
-      privacy: {
-        title: 'Privacy Policy',
-        body: `
-          <p>SpecCompare runs entirely in your browser as a static comparison tool. We do not require accounts or collect personal information directly.</p>
-          <ul>
-            <li>Your light/dark theme preference is stored locally in your browser via <code>localStorage</code>.</li>
-            <li>Share links store only the two selected device IDs in the URL query string.</li>
-            <li>If advertising (such as Google AdSense) is enabled, third-party vendors may use cookies to serve ads based on prior visits.</li>
-          </ul>`
-      }
+      about:{title:"About SpecCompare",body:'<p>Compare listed specifications and explore trade-offs. <a href="about.html">Read the methodology</a>.</p>'},
+      method:{title:"Methodology",body:'<p>Linked Geekbench scores are individual runs. Catalog figures may need verification. <a href="about.html">Read the methodology</a>.</p>'},
+      privacy:{title:"Privacy Policy",body:'<p>Theme preferences are stored locally. Cloudflare hosts the site and provides analytics. <a href="privacy.html">Read the full privacy policy</a>.</p>'}
     };
 
     const infoModal = document.getElementById('infoModal');
@@ -2029,9 +1971,11 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     const item = {"hw-p60pro":{"run":{"name":"Huawei P60 Pro","url":"https://browser.geekbench.com/v7/cpu/1189790","sc":1513,"mc":4094},"rated":null,"video":false},"hw-pura70pro":{"run":{"name":"Huawei Pura 70 Pro","url":"https://browser.geekbench.com/v7/cpu/942129","sc":1278,"mc":3805},"rated":null,"video":false},"ip17pm":{"run":{"name":"iPhone 17 Pro Max","url":"https://browser.geekbench.com/v7/cpu/58366","sc":3311,"mc":9108},"rated":{"name":"iPhone 17 Pro Max","url":"https://support.apple.com/en-in/125091","hours":37},"video":true},"ip17p":{"run":{"name":"iPhone 17 Pro","url":"https://browser.geekbench.com/v7/cpu/381600","sc":3322,"mc":9102},"rated":{"name":"iPhone 17 Pro","url":"https://support.apple.com/en-us/125090","hours":33},"video":false},"ipair":{"run":{"name":"iPhone Air","url":"https://browser.geekbench.com/v7/cpu/1005324","sc":3375,"mc":9280},"rated":null,"video":false},"ip17":{"run":{"name":"iPhone 17","url":"https://browser.geekbench.com/v7/cpu/452378","sc":2914,"mc":8149},"rated":{"name":"iPhone 17","url":"https://support.apple.com/en-us/125089","hours":30},"video":false},"ip16p":{"run":{"name":"iPhone 16 Pro","url":"https://browser.geekbench.com/v7/cpu/768885","sc":3041,"mc":8105},"rated":{"name":"iPhone 16 Pro","url":"https://support.apple.com/en-us/121031","hours":27},"video":false},"ip16pm":{"run":{"name":"iPhone 16 Pro Max","url":"https://browser.geekbench.com/v7/cpu/1198300","sc":3065,"mc":8115},"rated":{"name":"iPhone 16 Pro Max","url":"https://support.apple.com/en-us/121032","hours":33},"video":false},"ip16pl":{"run":{"name":"iPhone 16 Plus","url":"https://browser.geekbench.com/v7/cpu/770920","sc":2430,"mc":7483},"rated":{"name":"iPhone 16 Plus","url":"https://support.apple.com/en-us/121030","hours":27},"video":false},"ip16":{"run":{"name":"iPhone 16","url":"https://browser.geekbench.com/v7/cpu/1201101","sc":2947,"mc":7908},"rated":{"name":"iPhone 16","url":"https://support.apple.com/en-us/121029","hours":22},"video":false},"ip16e":{"run":{"name":"iPhone 16e","url":"https://browser.geekbench.com/v7/cpu/1201071","sc":2857,"mc":7611},"rated":{"name":"iPhone 16e","url":"https://support.apple.com/en-us/122208","hours":26},"video":false},"ip15pm":{"run":{"name":"iPhone 15 Pro Max","url":"https://browser.geekbench.com/v7/cpu/1175124","sc":2252,"mc":7052},"rated":{"name":"iPhone 15 Pro Max","url":"https://support.apple.com/en-us/111828","hours":29},"video":false},"ip15p":{"run":{"name":"iPhone 15 Pro","url":"https://browser.geekbench.com/v7/cpu/359397","sc":2579,"mc":6713},"rated":{"name":"iPhone 15 Pro","url":"https://support.apple.com/en-us/111829","hours":23},"video":false},"ip14p":{"run":{"name":"iPhone 14 Pro","url":"https://browser.geekbench.com/v7/cpu/1018729","sc":2401,"mc":6487},"rated":{"name":"iPhone 14 Pro","url":"https://support.apple.com/en-us/111849","hours":23},"video":false},"ip14pm":{"run":{"name":"iPhone 14 Pro Max","url":"https://browser.geekbench.com/v7/cpu/1195921","sc":2408,"mc":6605},"rated":null,"video":false},"ip15pl":{"run":{"name":"iPhone 15 Plus","url":"https://browser.geekbench.com/v7/cpu/1201962","sc":2353,"mc":6256},"rated":{"name":"iPhone 15 Plus","url":"https://support.apple.com/en-us/111830","hours":26},"video":false},"ip15":{"run":{"name":"iPhone 15","url":"https://browser.geekbench.com/v7/cpu/1201202","sc":2192,"mc":5761},"rated":{"name":"iPhone 15","url":"https://support.apple.com/en-mide/111831","hours":20},"video":false},"ip13pm":{"run":{"name":"iPhone 13 Pro Max","url":"https://browser.geekbench.com/v7/cpu/1002806","sc":2186,"mc":5683},"rated":{"name":"iPhone 13 Pro Max","url":"https://support.apple.com/en-euro/111870","hours":28},"video":false},"ip13p":{"run":{"name":"iPhone 13 Pro","url":"https://browser.geekbench.com/v7/cpu/999758","sc":2153,"mc":5604},"rated":{"name":"iPhone 13 Pro","url":"https://support.apple.com/en-euro/111871","hours":22},"video":false},"ip14pl":{"run":{"name":"iPhone 14 Plus","url":"https://browser.geekbench.com/v7/cpu/1201097","sc":1087,"mc":3741},"rated":{"name":"iPhone 14 Plus","url":"https://support.apple.com/en-asia/111854","hours":26},"video":false},"ip14":{"run":{"name":"iPhone 14","url":"https://browser.geekbench.com/v7/cpu/1170302","sc":2039,"mc":6359},"rated":null,"video":false},"ipse3":{"run":{"name":"iPhone SE (3rd gen)","url":"https://browser.geekbench.com/v7/cpu/1201203","sc":2048,"mc":5236,"cpu":"Apple A15 Bionic"},"rated":null,"video":false},"ip13m":{"run":{"name":"iPhone 13 mini","url":"https://browser.geekbench.com/v7/cpu/604808","sc":1957,"mc":5081},"rated":null,"video":false},"ip13":{"run":{"name":"iPhone 13","url":"https://browser.geekbench.com/v7/cpu/1201365","sc":1981,"mc":4602},"rated":{"name":"iPhone 13","url":"https://support.apple.com/en-la/111872","hours":19},"video":false},"ip12pm":{"run":{"name":"iPhone 12 Pro Max","url":"https://browser.geekbench.com/v7/cpu/764459","sc":1999,"mc":4738},"rated":null,"video":false},"ip12p":{"run":{"name":"iPhone 12 Pro","url":"https://browser.geekbench.com/v7/cpu/1178773","sc":1925,"mc":4443},"rated":null,"video":false},"ip12m":{"run":{"name":"iPhone 12 Mini","url":"https://browser.geekbench.com/v7/cpu/1000552","sc":1910,"mc":4682},"rated":{"name":"iPhone 12 mini","url":"https://support.apple.com/en-us/111877","hours":15},"video":false},"ip12":{"run":{"name":"iPhone 12","url":"https://browser.geekbench.com/v7/cpu/1202960","sc":1914,"mc":4634},"rated":{"name":"iPhone 12","url":"https://support.apple.com/en-us/111876","hours":17},"video":false},"ip11":{"run":{"name":"iPhone 11","url":"https://browser.geekbench.com/v7/cpu/1195350","sc":1583,"mc":3076},"rated":{"name":"iPhone 11","url":"https://support.apple.com/en-mide/111865","hours":17},"video":false},"ip11pm":{"run":{"name":"iPhone 11 Pro Max","url":"https://browser.geekbench.com/v7/cpu/753306","sc":1606,"mc":3320},"rated":{"name":"iPhone 11 Pro Max","url":"https://support.apple.com/en-lamr/111878","hours":20},"video":false},"ip11p":{"run":{"name":"iPhone 11 Pro","url":"https://browser.geekbench.com/v7/cpu/1002043","sc":1597,"mc":3103},"rated":null,"video":false},"ipse2":{"run":{"name":"iPhone SE (2nd gen)","url":"https://browser.geekbench.com/v7/cpu/1186822","sc":1550,"mc":3347,"cpu":"Apple A13 Bionic"},"rated":null,"video":false},"ipxs":{"run":{"name":"iPhone XS","url":"https://browser.geekbench.com/v7/cpu/768680","sc":918,"mc":1806},"rated":null,"video":false},"ipxsm":{"run":{"name":"iPhone XS Max","url":"https://browser.geekbench.com/v7/cpu/1174573","sc":1331,"mc":2810},"rated":null,"video":false},"ipxr":{"run":{"name":"iPhone XR","url":"https://browser.geekbench.com/v7/cpu/1107854","sc":831,"mc":2643},"rated":{"name":"iPhone XR","url":"https://support.apple.com/en-us/111868","hours":16},"video":false},"s26u":{"run":{"name":"Samsung Galaxy S26 Ultra","url":"https://browser.geekbench.com/v7/cpu/1201632","sc":2405,"mc":9668},"rated":{"name":"Galaxy S26 Ultra","url":"https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-256gb-online-exclusive-sm-s948bzsdeub/","hours":31,"brand":"Samsung"},"video":true},"s26p-sd":{"run":{"name":"Galaxy S26+ (Snapdragon)","url":"https://browser.geekbench.com/v7/cpu/1100158","sc":3207,"mc":10548},"rated":null,"video":false},"s26fe":{"run":null,"rated":{"name":"Galaxy S26 FE","url":"https://www.samsung.com/au/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgaats/","hours":29,"brand":"Samsung"},"video":false},"s25u":{"run":{"name":"Samsung Galaxy S25 Ultra","url":"https://browser.geekbench.com/v7/cpu/1199401","sc":2249,"mc":7715},"rated":{"name":"Galaxy S25 Ultra","url":"https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s25-ultra-titanium-grey-256gb-sm-s938bztdeub/","hours":31,"brand":"Samsung"},"video":true},"s25e":{"run":{"name":"Samsung Galaxy S25 Edge","url":"https://browser.geekbench.com/v7/cpu/1198677","sc":2262,"mc":7186},"rated":{"name":"Galaxy S25 Edge","url":"https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsdeub/","hours":24,"brand":"Samsung"},"video":false},"s25p":{"run":{"name":"Samsung Galaxy S25+","url":"https://browser.geekbench.com/v7/cpu/1197343","sc":2161,"mc":8550},"rated":{"name":"Galaxy S25+","url":"https://www.samsung.com/ca/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936wzdaxac/","hours":30,"brand":"Samsung"},"video":false},"s25":{"run":{"name":"Samsung Galaxy S25","url":"https://browser.geekbench.com/v7/cpu/1190420","sc":2127,"mc":8389},"rated":{"name":"Galaxy S25","url":"https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-sm-s931blgbins/","hours":29,"brand":"Samsung"},"video":false},"s25fe":{"run":null,"rated":{"name":"Galaxy S25 FE","url":"https://www.samsung.com/au/smartphones/galaxy-s/galaxy-s25-fe-jetblack-256gb-sm-s731bzkeats/","hours":28,"brand":"Samsung"},"video":false},"s24u":{"run":{"name":"Samsung Galaxy S24 Ultra","url":"https://browser.geekbench.com/v7/cpu/1198760","sc":1772,"mc":5905},"rated":null,"video":false},"s24p-sd":{"run":{"name":"Galaxy S24+ (Snapdragon)","url":"https://browser.geekbench.com/v7/cpu/1200563","sc":1871,"mc":6260,"cpu":"Qualcomm Snapdragon 8 Gen 3"},"rated":null,"video":false},"s24p-ex":{"run":{"name":"Galaxy S24+ (Exynos 2400)","url":"https://browser.geekbench.com/v7/cpu/1199224","sc":1740,"mc":6376},"rated":null,"video":false},"s24-sd":{"run":{"name":"Galaxy S24 (Snapdragon)","url":"https://browser.geekbench.com/v7/cpu/1199249","sc":1388,"mc":3556,"cpu":"Qualcomm Snapdragon 8 Gen 3"},"rated":null,"video":false},"s24-ex":{"run":{"name":"Galaxy S24 (Exynos 2400)","url":"https://browser.geekbench.com/v7/cpu/1196316","sc":1679,"mc":6002},"rated":null,"video":false},"s24fe":{"run":{"name":"Samsung Galaxy S24 FE","url":"https://browser.geekbench.com/v7/cpu/1200623","sc":1861,"mc":4961},"rated":{"name":"Galaxy S24 FE","url":"https://www.samsung.com/uk/business/smartphones/galaxy-s/galaxy-s24-fe-mint-128gb-sm-s721blgdeub/","hours":28,"brand":"Samsung"},"video":false},"s23u":{"run":{"name":"Samsung Galaxy S23 Ultra","url":"https://browser.geekbench.com/v7/cpu/1177337","sc":1592,"mc":4893},"rated":null,"video":false},"s23p":{"run":{"name":"Galaxy S23+","url":"https://browser.geekbench.com/v7/cpu/1173079","sc":1665,"mc":4308},"rated":null,"video":false},"s23":{"run":{"name":"Samsung Galaxy S23","url":"https://browser.geekbench.com/v7/cpu/1198978","sc":1597,"mc":4953},"rated":null,"video":false},"s23fe":{"run":{"name":"Samsung Galaxy S23 FE","url":"https://browser.geekbench.com/v7/cpu/567220","sc":1391,"mc":3497},"rated":null,"video":false},"s22u":{"run":{"name":"Samsung Galaxy S22 Ultra","url":"https://browser.geekbench.com/v7/cpu/1182367","sc":1466,"mc":3738},"rated":null,"video":false},"s22p":{"run":{"name":"Samsung Galaxy S22+","url":"https://browser.geekbench.com/v7/cpu/1178075","sc":1432,"mc":3445},"rated":null,"video":false},"s22":{"run":{"name":"Samsung Galaxy S22","url":"https://browser.geekbench.com/v7/cpu/1180628","sc":1391,"mc":3706},"rated":null,"video":false},"s21u":{"run":{"name":"Samsung Galaxy S21 Ultra 5G","url":"https://browser.geekbench.com/v7/cpu/1198871","sc":1248,"mc":3745},"rated":null,"video":false},"s21p":{"run":{"name":"Samsung Galaxy S21+ 5G","url":"https://browser.geekbench.com/v7/cpu/442947","sc":1264,"mc":3510},"rated":null,"video":false},"s21fe":{"run":{"name":"Samsung Galaxy S21 FE","url":"https://browser.geekbench.com/v7/cpu/750371","sc":909,"mc":3243},"rated":null,"video":false},"s21":{"run":{"name":"Samsung Galaxy S21 5G","url":"https://browser.geekbench.com/v7/cpu/751294","sc":744,"mc":3235},"rated":null,"video":false},"s20u":{"run":{"name":"Samsung Galaxy S20 Ultra 5G","url":"https://browser.geekbench.com/v7/cpu/1021461","sc":1074,"mc":3530},"rated":null,"video":false},"s20":{"run":{"name":"Samsung Galaxy S20 5G","url":"https://browser.geekbench.com/v7/cpu/57098","sc":1074,"mc":3566},"rated":null,"video":false},"s10p":{"run":{"name":"Samsung Galaxy S10+","url":"https://browser.geekbench.com/v7/cpu/1049288","sc":907,"mc":2920},"rated":null,"video":false},"zfold7":{"run":{"name":"Samsung Galaxy Z Fold7","url":"https://browser.geekbench.com/v7/cpu/1198691","sc":2563,"mc":8690},"rated":null,"video":false},"zfold6":{"run":{"name":"Samsung Galaxy Z Fold6","url":"https://browser.geekbench.com/v7/cpu/1192530","sc":1854,"mc":6139},"rated":null,"video":false},"zflip6":{"run":{"name":"Samsung Galaxy Z Flip6","url":"https://browser.geekbench.com/v7/cpu/1185100","sc":1925,"mc":6419},"rated":null,"video":false},"zfold5":{"run":{"name":"Samsung Galaxy Z Fold5","url":"https://browser.geekbench.com/v7/cpu/1194673","sc":1640,"mc":3701},"rated":null,"video":false},"zflip5":{"run":{"name":"Samsung Galaxy Z Flip5","url":"https://browser.geekbench.com/v7/cpu/1200576","sc":1054,"mc":2375},"rated":null,"video":false},"zfold4":{"run":{"name":"Samsung Galaxy Z Fold4","url":"https://browser.geekbench.com/v7/cpu/758505","sc":1226,"mc":3674},"rated":null,"video":false},"zflip4":{"run":{"name":"Samsung Galaxy Z Flip4","url":"https://browser.geekbench.com/v7/cpu/44981","sc":1328,"mc":3678},"rated":null,"video":false},"zfold3":{"run":{"name":"Samsung Galaxy Z Fold3 5G","url":"https://browser.geekbench.com/v7/cpu/1201297","sc":1211,"mc":3644},"rated":null,"video":false},"zflip3":{"run":{"name":"Samsung Galaxy Z Flip3","url":"https://browser.geekbench.com/v7/cpu/116711","sc":1145,"mc":3708},"rated":null,"video":false},"zfold2":{"run":{"name":"Samsung Galaxy Z Fold2 5G","url":"https://browser.geekbench.com/v7/cpu/1115820","sc":848,"mc":3274},"rated":null,"video":false},"note20u":{"run":{"name":"Samsung Galaxy Note20 Ultra 5G","url":"https://browser.geekbench.com/v7/cpu/1050983","sc":1148,"mc":3402},"rated":null,"video":false},"note20":{"run":{"name":"Samsung Galaxy Note20 5G","url":"https://browser.geekbench.com/v7/cpu/750275","sc":1153,"mc":3370},"rated":null,"video":false},"a56":{"run":{"name":"Samsung Galaxy A56","url":"https://browser.geekbench.com/v7/cpu/1200071","sc":1188,"mc":3796},"rated":{"name":"Galaxy A56","url":"https://www.samsung.com/uk/business/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgrey-256gb-sm-a566bzaceub/","hours":29,"brand":"Samsung"},"video":false},"a55":{"run":{"name":"Samsung Galaxy A55","url":"https://browser.geekbench.com/v7/cpu/1174189","sc":982,"mc":3411},"rated":null,"video":false},"a54":{"run":{"name":"Galaxy A54 5G","url":"https://browser.geekbench.com/v7/cpu/1201074","sc":873,"mc":2811,"cpu":"Samsung s5e8835"},"rated":null,"video":false},"a37":{"run":null,"rated":{"name":"Galaxy A37","url":"https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a37-5g-awesome-graygreen-256gb-sm-a376bdggeub/","hours":29,"brand":"Samsung"},"video":false},"a36":{"run":{"name":"Galaxy A36","url":"https://browser.geekbench.com/v7/cpu/1001592","sc":876,"mc":2910},"rated":{"name":"Galaxy A36","url":"https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-white-256gb-sm-a366ezakins/","hours":29,"brand":"Samsung"},"video":false},"px10pxl":{"run":{"name":"Google Pixel 10 Pro XL","url":"https://browser.geekbench.com/v7/cpu/1199312","sc":1867,"mc":5692},"rated":null,"video":true},"px10p":{"run":{"name":"Google Pixel 10 Pro","url":"https://browser.geekbench.com/v7/cpu/568670","sc":1978,"mc":5707},"rated":null,"video":false},"px10":{"run":{"name":"Google Pixel 10","url":"https://browser.geekbench.com/v7/cpu/1197040","sc":1958,"mc":5764},"rated":null,"video":false},"px9pxl":{"run":{"name":"Google Pixel 9 Pro XL","url":"https://browser.geekbench.com/v7/cpu/1199295","sc":1491,"mc":4153},"rated":null,"video":false},"px9p":{"run":{"name":"Google Pixel 9 Pro","url":"https://browser.geekbench.com/v7/cpu/1199626","sc":1673,"mc":4359},"rated":null,"video":false},"px9":{"run":{"name":"Google Pixel 9","url":"https://browser.geekbench.com/v7/cpu/1202603","sc":1522,"mc":4336},"rated":null,"video":false},"px9a":{"run":{"name":"Google Pixel 9a","url":"https://browser.geekbench.com/v7/cpu/1002476","sc":1441,"mc":3516},"rated":null,"video":false},"px7p":{"run":{"name":"Google Pixel 7 Pro","url":"https://browser.geekbench.com/v7/cpu/1007328","sc":1265,"mc":3521},"rated":null,"video":false},"px6p":{"run":{"name":"Google Pixel 6 Pro","url":"https://browser.geekbench.com/v7/cpu/558562","sc":1252,"mc":3268},"rated":null,"video":false},"px6":{"run":{"name":"Google Pixel 6","url":"https://browser.geekbench.com/v7/cpu/1203036","sc":1269,"mc":3541},"rated":null,"video":false},"op15":{"run":{"name":"OnePlus 15","url":"https://browser.geekbench.com/v7/cpu/41875","sc":2176,"mc":9376},"rated":null,"video":true},"op13":{"run":{"name":"OnePlus 13","url":"https://browser.geekbench.com/v7/cpu/1199620","sc":2687,"mc":9850},"rated":null,"video":false},"op13r":{"run":{"name":"OnePlus 13R","url":"https://browser.geekbench.com/v7/cpu/1198601","sc":914,"mc":4860},"rated":null,"video":false},"op12":{"run":{"name":"OnePlus 12","url":"https://browser.geekbench.com/v7/cpu/1001825","sc":846,"mc":4673},"rated":null,"video":false},"op12r":{"run":{"name":"OnePlus 12R","url":"https://browser.geekbench.com/v7/cpu/1197536","sc":579,"mc":3019},"rated":null,"video":false},"op11r":{"run":{"name":"OnePlus 11R","url":"https://browser.geekbench.com/v7/cpu/1200976","sc":718,"mc":3100},"rated":null,"video":false},"op10p":{"run":{"name":"OnePlus 10 Pro 5G","url":"https://browser.geekbench.com/v7/cpu/686247","sc":984,"mc":3083},"rated":null,"video":false},"mi17u":{"run":null,"rated":null,"video":true},"mi17":{"run":{"name":"Xiaomi 17","url":"https://browser.geekbench.com/v7/cpu/42527","sc":1415,"mc":6917},"rated":null,"video":false},"mi15p":{"run":{"name":"Xiaomi 15 Pro","url":"https://browser.geekbench.com/v7/cpu/1178584","sc":2411,"mc":8428},"rated":null,"video":false},"mi15":{"run":{"name":"Xiaomi 15","url":"https://browser.geekbench.com/v7/cpu/1180071","sc":1701,"mc":8200},"rated":null,"video":false},"mi14p":{"run":{"name":"Xiaomi 14 Pro","url":"https://browser.geekbench.com/v7/cpu/1170669","sc":1825,"mc":6068},"rated":null,"video":false},"mi13":{"run":{"name":"Xiaomi 13","url":"https://browser.geekbench.com/v7/cpu/1192056","sc":1242,"mc":5327},"rated":null,"video":false},"mi12p":{"run":{"name":"Xiaomi 12 Pro","url":"https://browser.geekbench.com/v7/cpu/745015","sc":884,"mc":3732},"rated":null,"video":false},"pocox7p":{"run":{"name":"Xiaomi Poco X7 Pro","url":"https://browser.geekbench.com/v7/cpu/271098","sc":1403,"mc":5705},"rated":null,"video":false},"pocof5p":{"run":{"name":"Xiaomi Poco F5 Pro","url":"https://browser.geekbench.com/v7/cpu/1024596","sc":875,"mc":3098},"rated":null,"video":false},"np2":{"run":{"name":"Nothing Phone (2)","url":"https://browser.geekbench.com/v7/cpu/1201151","sc":1522,"mc":4417},"rated":null,"video":false},"iqoo15":{"run":{"name":"vivo iQOO 15","url":"https://browser.geekbench.com/v7/cpu/748416","sc":2574,"mc":9919},"rated":null,"video":false},"vx300p":{"run":{"name":"vivo X300 Pro","url":"https://browser.geekbench.com/v7/cpu/1196977","sc":2152,"mc":7808},"rated":null,"video":false},"vx200u":{"run":{"name":"vivo X200 Ultra","url":"https://browser.geekbench.com/v7/cpu/1195861","sc":2192,"mc":7950},"rated":null,"video":false},"vx200p":{"run":{"name":"vivo X200 Pro","url":"https://browser.geekbench.com/v7/cpu/1200538","sc":2044,"mc":7139},"rated":null,"video":false},"hm8p":{"run":{"name":"Honor Magic8 Pro","url":"https://browser.geekbench.com/v7/cpu/455663","sc":3044,"mc":10602},"rated":null,"video":false},"hm7p":{"run":{"name":"Honor Magic7 Pro","url":"https://browser.geekbench.com/v7/cpu/1184951","sc":1049,"mc":5077},"rated":null,"video":false},"ox9p":{"run":{"name":"Oppo Find X9 Pro","url":"https://browser.geekbench.com/v7/cpu/770150","sc":2181,"mc":8339},"rated":null,"video":false},"ox8u":{"run":{"name":"Oppo Find X8 Ultra","url":"https://browser.geekbench.com/v7/cpu/1200998","sc":2644,"mc":9584},"rated":null,"video":false},"rgt7p":{"run":{"name":"Realme GT 7 Pro","url":"https://browser.geekbench.com/v7/cpu/1192071","sc":2496,"mc":8884},"rated":null,"video":false},"sx1v":{"run":{"name":"Sony Xperia 1 V","url":"https://browser.geekbench.com/v7/cpu/1035930","sc":1727,"mc":4990},"rated":null,"video":false},"zf10":{"run":{"name":"Asus Zenfone 10","url":"https://browser.geekbench.com/v7/cpu/1047002","sc":944,"mc":3419},"rated":null,"video":false}}[d.id];
     if (!item) continue;
     if (item.run) d.gb7Run = item.run;
-    if (item.rated) d.ratedPlayback = item.rated;
+    if (item.rated) { d.ratedPlayback = item.rated; if(!d.sourceUrl) d.sourceUrl=item.rated.url; }
     if (item.video) d.batteryTest = true;
   }
+  const officialPages = {"ip18pm":"https://support.apple.com/en-euro/148591","ip18p":"https://support.apple.com/en-euro/148590","ipduo":"https://www.apple.com/iphone-duo/specs/","ipair":"https://www.apple.com/iphone-air/specs/","ip17e":"https://www.apple.com/iphone-17e/specs/","ip14pm":"https://support.apple.com/en-us/111846","ip14":"https://support.apple.com/en-us/111850","ipse3":"https://support.apple.com/en-us/111866","ip13m":"https://support.apple.com/en-ie/111873","ip12pm":"https://support.apple.com/en-ie/111874","ip12p":"https://support.apple.com/en-us/111875","ip11p":"https://support.apple.com/en-gb/111879","ipse2":"https://support.apple.com/en-us/111882","ipxs":"https://support.apple.com/en-us/111881","ipxsm":"https://support.apple.com/en-ie/111880","s24u":"https://www.samsung.com/ca/business/smartphones/galaxy-s/galaxy-s24-ultra-titanium-black-256gb-sm-s928wzkexac/","s23u":"https://image-us.samsung.com/SamsungUS/samsungbusiness/mobile/phones/galaxy-s/galaxy-s23-ultra/hhp-s23ultra-spec-vzw_apr23.pdf#page=3","s23p":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/s23-plus/att/hhp-s23plus-spec-att.pdf#page=3","s23":"https://image-us.samsung.com/SamsungUS/samsungbusiness/mobile/phones/galaxy-s/galaxy-s23/hhp-s23-spec-vzw_apr23.pdf#page=3","s23fe":"https://www.samsung.com/in/support/mobile-devices/specifications-for-the-new-galaxy-s23-fe/","s22u":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_S22_Ultra_Spec_Sheet.pdf#page=4","s22p":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/Galaxy_S22_plus_SpecSheet_TMO.pdf#page=4","s22":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/Galaxy_S22_Specsheet_TMO.pdf#page=4","s21u":"https://news.samsung.com/us/samsung-galaxy-s21-ultra-unpacked-2021-ultimate-smartphone-experience-designed-epic","s21p":"https://www.samsung.com/us/business/support/owners/product/galaxy-s21-plus-5g-unlocked/","s21fe":"https://news.samsung.com/ca/meet-galaxy-s21-fe-5g-a-flagship-smartphone-designed-for-fans-of-all-kinds","s21":"https://www.samsung.com/ae/business/smartphones/galaxy-s/galaxy-s21-5g-g991-sm-g991bzwgmea/","s20":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/HHP-TMO-S20SERIESDSHT-Final_4-24-20.pdf#page=2","zfold8u":"https://news.samsung.com/global/samsung-galaxy-z-fold8-ultra-fold8-and-flip8foldables-perfected-for-every-way-of-living","zfold8":"https://www.samsung.com/sg/business/smartphones/galaxy-z/galaxy-z-fold8-pistachio-256gb-sm-f971bzgdxsp/","zflip8":"https://www.samsung.com/ca/business/smartphones/galaxy-z/galaxy-z-flip8-graphite-sm-f776wzkaxac/","zfold7":"https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones","zflip7":"https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-flip7-blue-shadow-512gb-sm-f766bdbheub/","zfold6":"https://www.samsung.com/ae/smartphones/galaxy-z/galaxy-z-fold6-pink-256gb-sm-f956blidmea/","zflip6":"https://www.samsung.com/ca/business/smartphones/galaxy-z/galaxy-z-flip6-silver-shadow-256gb-sm-f741wzsaxac/","zfold5":"https://news.samsung.com/global/samsung-galaxy-z-flip5-and-galaxy-z-fold5-delivering-flexibility-and-versatility-without-compromise","zflip5":"https://www.samsung.com/ca/business/smartphones/galaxy-z/galaxy-z-flip5-for-business-sm-f731wzaexac/","zfold4":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/Galaxy_Z_Fold4_Spec_Sheet_Unlocked.pdf#page=5","zflip4":"https://www.samsung.com/sa_en/business/smartphones/galaxy-z/galaxy-z-flip4-sm-f721bzaemea/","zfold3":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_Z_Fold3_5G_Datasheet_Unlocked.pdf#page=4","zflip3":"https://www.samsung.com/sa_en/business/smartphones/galaxy-z/galaxy-z-flip3-f711-5g-sm-f711bzwemea/","note20":"https://image-us.samsung.com/SamsungUS/samsungbusiness/products/mobile/phones/galaxy-note20-5g/Galaxy_Note20_5G_Series_Datasheet_Carrier_Agnostic.pdf#page=3","a57":"https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-128gb-sm-a576blbbeub/","a55":"https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-navy-256gb-sm-a556ezkhins/","a54":"https://www.samsung.com/uk/business/smartphones/galaxy-a/galaxy-a54-5g-green-256gb-sm-a546blgdeub/","px11p":"https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US","px11":"https://store.google.com/us/product/pixel_11_specs?hl=en-US","px10":"https://store.google.com/us/product/pixel_10_specs?hl=en-US","px9a":"https://store.google.com/us/product/pixel_9a_specs?hl=en-US","op15":"https://www.oneplus.com/global/15/specs","op13":"https://www.oneplus.com/global/13/specs","op13r":"https://www.oneplus.com/global/13r/specs","op12":"https://www.oneplus.com/ca_en/12/specs","op12r":"https://www.oneplus.com/us/12r/specs","op10p":"https://www.oneplus.com/global/10-pro/specs","mi17u":"https://www.mi.com/uk/product/xiaomi-17-ultra/specs/","mi17":"https://www.mi.com/global/product/xiaomi-17/specs/","mi15p":"https://www.mi.com/prod/xiaomi-15-pro/specs","mi15":"https://www.mi.com/global/product/xiaomi-15/specs/","mi14p":"https://www.mi.com/xiaomi-14-pro/specs","mi13":"https://www.mi.com/global/product/xiaomi-13/specs/","mi12p":"https://www.mi.com/global/product/xiaomi-12-pro/specs/","pocox7p":"https://www.mi.com/sa-en/product/poco-x7-pro/specs/","pocof5p":"https://www.mi.com/sg/product/poco-f5-pro/specs/","np3":"https://support.nothing.tech/hc/en-us/articles/36457446865169-What-are-the-dimensions-and-weight-of-Nothing-Phone-3","vx300p":"https://shop.vivo.com/in/product/10329","vx200p":"https://www.vivo.com/en/products/param/x200-pro?id=9170","hm8p":"https://www.honor.com/global/phones/honor-magic8-pro/spec/","hm7p":"https://www.honor.com/global/phones/honor-magic7-pro/spec/","ox9p":"https://www.oppo.com/en/smartphones/series-find-x/find-x9-pro/specs/","ox8u":"https://store.oppo.com/cn/app/product/index?skuId=33275","rgt7p":"https://www.realme.com/global/realme-gt-7-pro/specs","sx1v":"https://www.sony.com/electronics/support/mobile-phones-tablets-mobile-phones/xperia-1-v-256gb/specifications","zf10":"https://www.asus.com/news/ud8o9hqhru3bhm3z/","tabs12u":"https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s12-ultra-5g-grey-256gb-sm-x946bzareub/","tabs11u":"https://www.samsung.com/uk/tablets/galaxy-tab-s/galaxy-tab-s11-ultra-grey-256gb-wi-fi-sm-x930nzareub/","tabs11":"https://www.samsung.com/us/tablets/galaxy-tab-s/galaxy-tab-s11-gray-128gb-sm-x730nzaaxar/","tabs10u":"https://www.samsung.com/ca/tablets/galaxy-tab-s/galaxy-tab-s10-ultra-wi-fi-gray-256gb-sm-x920nzaaxac/","tabs10p":"https://www.samsung.com/ie/tablets/galaxy-tab-s/galaxy-tab-s10-plus-grey-256gb-wi-fi-sm-x820nzareub/","tabs9u":"https://www.samsung.com/uk/business/tablets/galaxy-tab-s/galaxy-tab-s9-ultra-wi-fi-graphite-256gb-sm-x910nzaaeub/","tabs9p":"https://www.samsung.com/ie/business/tablets/galaxy-tab-s/galaxy-tab-s9-plus-wi-fi-graphite-256gb-sm-x810nzaaeub/","tabs9":"https://www.samsung.com/uk/business/tablets/galaxy-tab-s/galaxy-tab-s9-wi-fi-beige-128gb-sm-x710nzeaeub/","tabs8u":"https://www.samsung.com/uk/business/tablets/galaxy-tab-s/galaxy-tab-s8-ultra-wi-fi-graphite-256gb-sm-x900nzaeeub/","tabs7p":"https://www.samsung.com/ae/business/tablets/galaxy-tab-s/galaxy-tab-s7-plus-wifi-t970-sm-t970nzsexsg/","tabs7":"https://news.samsung.com/us/galaxy-tab-s7-plus-unpacked-2020/","ipdpm5-13":"https://support.apple.com/en-gb/125407","ipdpm5-11":"https://support.apple.com/en-euro/125406","ipdpm4-13":"https://support.apple.com/en-ie/119891","ipdpm4-11":"https://support.apple.com/en-ie/119892","ipdam3-13":"https://support.apple.com/en-in/122242","ipdam3-11":"https://support.apple.com/en-ie/122241","ipdmini7":"https://support.apple.com/en-gb/121456","ipda16":"https://support.apple.com/en-us/122240","ipdam2-13":"https://support.apple.com/en-gb/119893","ipdpm2-12":"https://support.apple.com/en-bn/111841","ipdam1":"https://support.apple.com/en-us/111887","ipd10":"https://support.apple.com/en-us/111840","ipdminia20":"https://support.apple.com/en-ca/149482","iqoo15":"https://www.iqoo.com/en/products/param/iqoo-15","vx200u":"https://www.vivo.com.cn/vivo/param/x200ultra","s26p-sd":"https://www.samsung.com/ca/mobile-buying-guide/introducing-galaxy-s26-series/","s26-sd":"https://www.samsung.com/ca/mobile-buying-guide/introducing-galaxy-s26-series/","s26p-ex":"https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet","s26-ex":"https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet","s24p-sd":"https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/","s24-sd":"https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/","s24p-ex":"https://www.samsung.com/ae/support/mobile-devices/what-are-the-application-processors-and-expected-os-updates-for-s24/","s24-ex":"https://www.samsung.com/ae/support/mobile-devices/what-are-the-application-processors-and-expected-os-updates-for-s24/","s20u":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/HHP-UNLOCKED-S20SERIESDSHT-FEB20T-2-26-20.pdf#page=2","s10p":"https://www.samsung.com/uk/support/mobile-devices/key-differences-between-the-galaxy-s10-phones/","zfold2":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_Z_Fold2_Datasheet_Generic.pdf#page=3","note20u":"https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy-Note20-5G-Series-Datasheet-ATT.pdf#page=3","px11pxl":"https://store.google.com/us/product/pixel_11_pro_specs","px10pxl":"https://store.google.com/gb/product/pixel_10_pro_specs","px10p":"https://store.google.com/gb/product/pixel_10_pro_specs","px9pxl":"https://store.google.com/in/magazine/introducing-google-pixel-9-pro","px9p":"https://store.google.com/in/magazine/introducing-google-pixel-9-pro","px9":"https://support.google.com/pixelphone/answer/7158570","px7p":"https://support.google.com/pixelphone/answer/7158570","px6p":"https://support.google.com/pixelphone/answer/7158570","px6":"https://support.google.com/pixelphone/answer/7158570","op11r":"https://www.oneplus.in/11r/specs","np3a":"https://intl.nothing.tech/products/phone-3a","np2":"https://checkout.nothing.tech/products/phone-2"};
+  for (const d of DEVICES) if (!d.sourceUrl && officialPages[d.id]) d.sourceUrl=officialPages[d.id];
   renderAll();
 </script>
 <script src="device-picker.js?v=brand-filters-1"></script>
@@ -2041,6 +1985,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
 
 <script src="monetization.js" defer></script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
