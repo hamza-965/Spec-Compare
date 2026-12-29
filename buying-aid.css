@@ -1,0 +1,20 @@
+.buying-aid{background:linear-gradient(135deg,#172630,#101b22);border:1px solid #304751;border-radius:22px;padding:clamp(18px,3vw,32px)}
+.aid-kicker{font-size:.72rem;letter-spacing:.14em;font-weight:750;color:#70d9c1}
+.buying-aid h2{margin:8px 0;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.04em}
+.aid-intro,.aid-result,.aid-cost p{color:#b5c6cf;line-height:1.55}
+.aid-options{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.aid-options button{background:#17232c;color:#c5d5de;border:1px solid #38505e;padding:9px 15px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer}
+.aid-options button[aria-pressed=true]{background:#21483f;color:#a2f1dd;border-color:#70d9c1}
+.buying-aid :focus-visible{outline:2px solid #70d9c1;outline-offset:3px}
+.aid-visual,.aid-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.aid-meter{background:#101a21;border:1px solid #30434d;border-radius:14px;padding:14px;display:grid;gap:10px;overflow-wrap:anywhere}
+.aid-meter span{color:#b5c6cf;font-size:.9rem}
+.aid-track{height:8px;background:#293b47;border-radius:10px;overflow:hidden}
+.aid-fill{height:100%;background:#70d9c1;border-radius:10px}
+.aid-meter.b .aid-fill{background:#a7adff}
+.aid-cost{border-top:1px solid #304751;padding-top:14px;margin-top:16px}
+.aid-cost summary{cursor:pointer;color:#a2f1dd;font-weight:650}
+.aid-inputs label{display:grid;gap:6px;color:#dce8ee;min-width:0}
+.aid-inputs input{width:100%;background:#0d161c;color:#eff6f6;border:1px solid #38505e;border-radius:10px;padding:10px;font:inherit}
+@media(max-width:480px){.aid-visual,.aid-inputs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.buying-aid *{scroll-behavior:auto}}
