@@ -994,7 +994,7 @@
       .spec-table td.cell-val { width: 36%; }
     }
   </style>
-<link rel="stylesheet" href="device-picker.css?v=2f32830">
+<link rel="stylesheet" href="device-picker.css?v=brand-filters-1">
 <style>
 :root{--accent-a:#70d9c1;--accent-b:#9faaff}
 html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:rgba(174,207,219,.15);--text:#eff6f6;--text-dim:#aebfc8}
@@ -1168,6 +1168,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     // Unindexed values remain null so no scores are ever fabricated.
     // =========================================================================
     const DEVICES = [
+      { id:'hw-p60pro', name:'HUAWEI P60 Pro', brand:'Huawei', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1 4G', screen:6.67, res:'2700×1220 LTPO OLED', hz:120, weight:200, battery:4815, chargeW:88, wirelessW:50, ram:8, ramNote:'8 GB or 12 GB', storage:'256 GB or 512 GB', camMain:'48 MP + 13 MP UW + 48 MP telephoto', os:'EMUI 13.1', sourceUrl:'https://consumer.huawei.com/my/phones/p60-pro/buy/' },
+      { id:'hw-pura70pro', name:'HUAWEI Pura 70 Pro', brand:'Huawei', cat:'phone', year:2024, screen:6.77, hz:120, weight:220, battery:5200, ram:12, storage:'512 GB', camMain:'50 MP + 40 MP UW + 50 MP telephoto', sourceUrl:'https://consumer.huawei.com/pe/phones/pura70-pro/buy/' },
       // -------------------- APPLE iPHONES (37) --------------------
       { id:'ip18pm', name:'iPhone 18 Pro Max', brand:'Apple', cat:'phone', year:2026, chip:'Apple A20 Pro (2nm)', gb7Sc:3995, gb7Mc:11262, ram:null, storage:'Up to 2 TB', screen:6.9, res:'2868×1320 OLED', hz:120, nits:3000, battery:null, batNote:'Up to 45 hr video', chargeW:null, chargeNote:'50% ~15m (60W+ AVS)', wirelessW:25, camMain:'48 MP Pro Fusion (Triple)', zoomX:8, zoomLabel:'8× optical-quality', weight:249, os:'iOS 27', updates:6, tags:'Pro Flagship' },
       { id:'ip18p', name:'iPhone 18 Pro', brand:'Apple', cat:'phone', year:2026, chip:'Apple A20 Pro (2nm)', gb7Sc:3988, gb7Mc:11223, ram:null, storage:'Up to 2 TB', screen:6.3, res:'2622×1206 OLED', hz:120, nits:3000, battery:null, batNote:'Up to 36 hr video', chargeW:null, chargeNote:'50% ~15m (60W+ AVS)', wirelessW:25, camMain:'48 MP Pro Fusion (Triple)', zoomX:8, zoomLabel:'8× optical-quality', weight:211, os:'iOS 27', updates:6, tags:'Compact Pro' },
@@ -1302,20 +1304,20 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       { id:'pocof5p', name:'Xiaomi Poco F5 Pro', brand:'Xiaomi', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1194, gb7Mc:null, ram:8, storage:'256 – 512 GB', screen:6.67, res:'AMOLED 1440p', hz:120, nits:null, battery:5160, chargeW:67, wirelessW:30, camMain:'64 MP + 8 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:204, os:'Classic Value', updates:2 },
 
       // -------------------- OTHER ANDROID FLAGSHIPS --------------------
-      { id:'np3', name:'Nothing Phone (3)', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8s Gen 4', gb7Sc:null, gb7Mc:null, ram:12, ramNote:'12 GB / 16 GB', storage:'256 – 512 GB', screen:6.67, res:'2800×1260 OLED', hz:120, nits:4500, battery:5150, chargeW:65, wirelessW:15, camMain:'50 MP + 50 MP 3× + 50 MP UW', zoomX:3, zoomLabel:'3× periscope', weight:218, os:'Nothing OS 3.5 (Android 15)', updates:5, tags:'Glyph Matrix · IP68' },
-      { id:'np3a', name:'Nothing Phone (3a)', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 7s Gen 3', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.8, res:'2392×1080 OLED', hz:120, nits:3000, battery:5000, chargeW:50, wirelessW:0, camMain:'50 MP + 50 MP 2× + 8 MP UW', zoomX:2, zoomLabel:'2× telephoto', weight:201, os:'Nothing OS 3', updates:3, tags:'Midrange Design' },
-      { id:'np2', name:'Nothing Phone (2)', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1401, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.7, res:'2412×1080 LTPO OLED', hz:120, nits:null, battery:4700, chargeW:45, wirelessW:15, camMain:'50 MP + 50 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:201, os:'Nothing OS', updates:3 },
-      { id:'iqoo15', name:'vivo iQOO 15', brand:'Other', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2557, gb7Mc:8919, vulkan:22373, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:144, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Gaming Beast' },
-      { id:'vx300p', name:'vivo X300 Pro', brand:'Other', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:2124, gb7Mc:null, vulkan:17237, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Flagship Camera', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Camera Flagship' },
-      { id:'vx200u', name:'vivo X200 Ultra', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2112, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Ultra Camera', zoomX:null, weight:null, os:'Android 15+', updates:null },
-      { id:'vx200p', name:'vivo X200 Pro', brand:'Other', cat:'phone', year:2025, chip:'Dimensity 9400', gb7Sc:1844, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS 200 MP Tele', zoomX:null, weight:null, os:'Android 15+', updates:null },
-      { id:'hm8p', name:'Honor Magic8 Pro', brand:'Other', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2016, gb7Mc:null, vulkan:25439, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Top Android GPU' },
-      { id:'hm7p', name:'Honor Magic7 Pro', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1758, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 15+', updates:null },
-      { id:'ox9p', name:'Oppo Find X9 Pro', brand:'Other', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:1468, gb7Mc:null, vulkan:18713, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Camera', zoomX:null, weight:null, os:'ColorOS 16', updates:null },
-      { id:'ox8u', name:'Oppo Find X8 Ultra', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1348, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Ultra', zoomX:null, weight:null, os:'ColorOS 15', updates:null },
-      { id:'rgt7p', name:'Realme GT 7 Pro', brand:'Other', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1376, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'50 MP Triple', zoomX:3, zoomLabel:'3× periscope', weight:null, os:'Realme UI', updates:null },
-      { id:'sx1v', name:'Sony Xperia 1 V', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1651, gb7Mc:null, ram:12, storage:'256 GB + microSD', screen:6.5, res:'4K 21:9 OLED', hz:120, nits:null, battery:5000, chargeW:30, wirelessW:15, camMain:'Exmor T + Cont. Zoom', zoomX:5.2, zoomLabel:'3.5–5.2× optical', weight:187, os:'Classic · 3.5mm jack', updates:2 },
-      { id:'zf10', name:'Asus Zenfone 10', brand:'Other', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1504, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:5.9, res:'AMOLED', hz:144, nits:null, battery:4300, chargeW:30, wirelessW:15, camMain:'50 MP Gimbal + 13 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:172, os:'Classic Compact', updates:2 },
+      { id:'np3', name:'Nothing Phone (3)', brand:'Nothing', cat:'phone', year:2025, chip:'Snapdragon 8s Gen 4', gb7Sc:null, gb7Mc:null, ram:12, ramNote:'12 GB / 16 GB', storage:'256 – 512 GB', screen:6.67, res:'2800×1260 OLED', hz:120, nits:4500, battery:5150, chargeW:65, wirelessW:15, camMain:'50 MP + 50 MP 3× + 50 MP UW', zoomX:3, zoomLabel:'3× periscope', weight:218, os:'Nothing OS 3.5 (Android 15)', updates:5, tags:'Glyph Matrix · IP68' },
+      { id:'np3a', name:'Nothing Phone (3a)', brand:'Nothing', cat:'phone', year:2025, chip:'Snapdragon 7s Gen 3', gb7Sc:null, gb7Mc:null, ram:8, storage:'128 – 256 GB', screen:6.8, res:'2392×1080 OLED', hz:120, nits:3000, battery:5000, chargeW:50, wirelessW:0, camMain:'50 MP + 50 MP 2× + 8 MP UW', zoomX:2, zoomLabel:'2× telephoto', weight:201, os:'Nothing OS 3', updates:3, tags:'Midrange Design' },
+      { id:'np2', name:'Nothing Phone (2)', brand:'Nothing', cat:'phone', year:2023, chip:'Snapdragon 8+ Gen 1', gb7Sc:1401, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:6.7, res:'2412×1080 LTPO OLED', hz:120, nits:null, battery:4700, chargeW:45, wirelessW:15, camMain:'50 MP + 50 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:201, os:'Nothing OS', updates:3 },
+      { id:'iqoo15', name:'vivo iQOO 15', brand:'vivo', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2557, gb7Mc:8919, vulkan:22373, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:144, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Gaming Beast' },
+      { id:'vx300p', name:'vivo X300 Pro', brand:'vivo', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:2124, gb7Mc:null, vulkan:17237, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Flagship Camera', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Camera Flagship' },
+      { id:'vx200u', name:'vivo X200 Ultra', brand:'vivo', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:2112, gb7Mc:null, ram:12, storage:'256 GB – 1 TB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS Ultra Camera', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'vx200p', name:'vivo X200 Pro', brand:'vivo', cat:'phone', year:2025, chip:'Dimensity 9400', gb7Sc:1844, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'ZEISS 200 MP Tele', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'hm8p', name:'Honor Magic8 Pro', brand:'Honor', cat:'phone', year:2026, chip:'Snapdragon 8 Elite Gen 5', gb7Sc:2016, gb7Mc:null, vulkan:25439, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 16', updates:null, tags:'Top Android GPU' },
+      { id:'hm7p', name:'Honor Magic7 Pro', brand:'Honor', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1758, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO OLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Flagship Triple', zoomX:null, weight:null, os:'Android 15+', updates:null },
+      { id:'ox9p', name:'Oppo Find X9 Pro', brand:'Oppo', cat:'phone', year:2026, chip:'Dimensity 9500', gb7Sc:1468, gb7Mc:null, vulkan:18713, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Camera', zoomX:null, weight:null, os:'ColorOS 16', updates:null },
+      { id:'ox8u', name:'Oppo Find X8 Ultra', brand:'Oppo', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1348, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'LTPO AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:null, camMain:'Hasselblad Ultra', zoomX:null, weight:null, os:'ColorOS 15', updates:null },
+      { id:'rgt7p', name:'Realme GT 7 Pro', brand:'Realme', cat:'phone', year:2025, chip:'Snapdragon 8 Elite', gb7Sc:1376, gb7Mc:null, ram:12, storage:'256 – 512 GB', screen:null, res:'AMOLED', hz:120, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'50 MP Triple', zoomX:3, zoomLabel:'3× periscope', weight:null, os:'Realme UI', updates:null },
+      { id:'sx1v', name:'Sony Xperia 1 V', brand:'Sony', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1651, gb7Mc:null, ram:12, storage:'256 GB + microSD', screen:6.5, res:'4K 21:9 OLED', hz:120, nits:null, battery:5000, chargeW:30, wirelessW:15, camMain:'Exmor T + Cont. Zoom', zoomX:5.2, zoomLabel:'3.5–5.2× optical', weight:187, os:'Classic · 3.5mm jack', updates:2 },
+      { id:'zf10', name:'Asus Zenfone 10', brand:'Asus', cat:'phone', year:2023, chip:'Snapdragon 8 Gen 2', gb7Sc:1504, gb7Mc:null, ram:8, storage:'128 – 512 GB', screen:5.9, res:'AMOLED', hz:144, nits:null, battery:4300, chargeW:30, wirelessW:15, camMain:'50 MP Gimbal + 13 MP UW', zoomX:1, zoomLabel:'No telephoto', weight:172, os:'Classic Compact', updates:2 },
 
       // -------------------- TABLETS: APPLE iPAD --------------------
       { id:'ipdminia20', name:'iPad mini (A20 Pro)', brand:'Apple', cat:'tablet', year:2026, chip:'Apple A20 Pro', gb7Sc:3966, gb7Mc:null, ram:null, storage:'128 – 512 GB', screen:8.3, res:'Liquid Retina', hz:null, nits:null, battery:null, chargeW:null, wirelessW:0, camMain:'12 MP', zoomX:1, weight:null, os:'iPadOS 27', updates:6, tags:'Fastest Compact Tablet' },
@@ -1479,7 +1481,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
             <span class="picker-change">Tap to change ▾</span>
           </div>
           <div class="picker-name">${escapeHtml(d.name)}</div>
-          <div class="picker-meta">${escapeHtml(d.chip)} · ${d.year}${d.tags ? ' · ' + escapeHtml(d.tags) : ''}</div>
+          <div class="picker-meta">${escapeHtml(d.chip || 'Chip not listed')} · ${d.year}${d.tags ? ' · ' + escapeHtml(d.tags) : ''}</div>
           <div class="picker-mini">
             <span class="mini-stat ${scRes.winner === 'a' ? 'win-pill' : ''}">${scText}</span>
             ${d.screen ? `<span class="mini-stat">${d.screen}″${d.hz ? ' · ' + d.hz + ' Hz' : ''}</span>` : ''}
@@ -1739,12 +1741,13 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
       const htmlGroups = [
         { title: 'Overview & Platform', rows: [
           row('Brand', escapeHtml(A.brand), escapeHtml(B.brand), noRes),
+          row('Manufacturer source', A.sourceUrl ? '<a href="'+escapeHtml(A.sourceUrl)+'" target="_blank" rel="noopener">Huawei specifications</a>' : '—', B.sourceUrl ? '<a href="'+escapeHtml(B.sourceUrl)+'" target="_blank" rel="noopener">Huawei specifications</a>' : '—', noRes),
           row('Release Year', String(A.year), String(B.year), cYr, cYr.diff ? `${cYr.diff} yr newer` : ''),
           row('OS / UI', escapeHtml(A.os || '—'), escapeHtml(B.os || '—'), noRes),
           row('OS Update Promise', isNum(A.updates) ? (A.updates ? `${A.updates} years` : 'Ended / Classic') : '—', isNum(B.updates) ? (B.updates ? `${B.updates} years` : 'Ended / Classic') : '—', cUpd, cUpd.diff ? `+${cUpd.diff} yr longer` : '')
         ]},
         { title: 'Performance & Memory', rows: [
-          row('Processor (SoC)', escapeHtml(A.chip), escapeHtml(B.chip), noRes),
+          row('Processor (SoC)', escapeHtml(A.chip || 'Not listed'), escapeHtml(B.chip || 'Not listed'), noRes),
           row('Geekbench 7 Single-Core', unverifiedScore(A,'gb7Sc','gb6Sc'), unverifiedScore(B,'gb7Sc','gb6Sc'), noRes),
           row('Geekbench 7 Multi-Core', unverifiedScore(A,'gb7Mc','gb6Mc'), unverifiedScore(B,'gb7Mc','gb6Mc'), noRes),
           row('Vulkan GPU (GB7)', unverifiedScore(A,'vulkan'), unverifiedScore(B,'vulkan'), noRes),
@@ -1837,7 +1840,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         <button class="dev-opt ${d.id===activeId?'selected':''}" data-id="${d.id}" type="button">
           <div>
             <div class="dev-opt-name">${escapeHtml(d.name)}</div>
-            <div class="dev-opt-sub">${escapeHtml(d.brand)} · ${escapeHtml(d.chip)} · ${d.year} ${d.cat==='tablet'?'· Tablet':''}</div>
+            <div class="dev-opt-sub">${escapeHtml(d.brand)} · ${escapeHtml(d.chip || 'Chip not listed')} · ${d.year} ${d.cat==='tablet'?'· Tablet':''}</div>
           </div>
           <div class="dev-opt-score">
             ${isNum(d.gb7Sc) ? `${fmt(d.gb7Sc)}<span>GB7 Single</span>` : (isNum(d.gb6Sc) ? `${fmt(d.gb6Sc)}<span>GB6 Single</span>` : `—<span>GB7 Pending</span>`)}
@@ -1947,7 +1950,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     renderAll();
   </script>
 
-<script src="device-picker.js?v=2f32830"></script>
+<script src="device-picker.js?v=brand-filters-1"></script>
+
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

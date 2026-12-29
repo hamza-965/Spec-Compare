@@ -57,3 +57,20 @@
 .catalog-filters select{min-width:0;flex:1;padding:8px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:.8rem}
 .catalog-count{font-size:.76rem;color:var(--text-dim);margin-top:8px}
 .inline-results{max-height:320px}
+
+/* Catalog controls */
+html[data-theme="dark"] .inline-picker{color-scheme:dark}
+html[data-theme="light"] .inline-picker{color-scheme:light}
+.brand-quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.brand-chip{border:1px solid var(--border-strong);background:var(--pill-bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font:inherit;font-size:.76rem;font-weight:650;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.brand-chip:hover,.brand-chip:focus-visible{border-color:var(--accent-a);color:var(--text)}
+.brand-chip[aria-pressed="true"]{color:var(--accent-a);border-color:color-mix(in srgb,var(--accent-a) 55%,transparent);background:color-mix(in srgb,var(--accent-a) 12%,var(--bg-soft))}
+.catalog-filters select{appearance:none;-webkit-appearance:none;min-height:36px;padding:8px 28px 8px 10px;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2399aab7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat;cursor:pointer}
+.catalog-filters option{background:var(--bg-soft);color:var(--text)}
+.catalog-filters select:focus-visible,.brand-chip:focus-visible{outline:2px solid var(--accent-a);outline-offset:2px}
+.inline-results{scrollbar-width:thin;scrollbar-color:#526573 transparent;scrollbar-gutter:stable}
+.inline-results::-webkit-scrollbar{width:8px}
+.inline-results::-webkit-scrollbar-track{background:transparent;border-radius:12px}
+.inline-results::-webkit-scrollbar-thumb{background:#526573;border:2px solid var(--bg-soft);border-radius:12px}
+.inline-results::-webkit-scrollbar-thumb:hover{background:#718594}
+@media(prefers-reduced-motion:reduce){.brand-chip{transition:none}}

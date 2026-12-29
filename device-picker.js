@@ -47,7 +47,25 @@
     const count = document.createElement('p');
     count.className = 'catalog-count';
     count.setAttribute('aria-live','polite');
-    panel.append(input,filters,count,list);
+    const quick = document.createElement('div');
+    quick.className = 'brand-quick';
+    quick.setAttribute('role','group');
+    quick.setAttribute('aria-label','Quick brand filters');
+    const quickButtons = [];
+    ['All','Apple','Samsung','Huawei','Google','OnePlus','Xiaomi'].forEach(label=>{
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.className = 'brand-chip';
+      btn.setAttribute('aria-pressed',String(label==='All'));
+      btn.addEventListener('click',()=>{
+        brand.value = label==='All' ? 'all' : label;
+        search();
+      });
+      quickButtons.push([label,btn]);
+      quick.append(btn);
+    });
+    panel.append(input,quick,filters,count,list);
     card.append(panel);
     let results = [], active = -1;
     function select(device) {
@@ -70,6 +88,7 @@
         words.every(w=>normalize([d.name,d.brand,d.chip,d.year].join(' ')).includes(w))
       );
       count.textContent = results.length + ' matching devices';
+      quickButtons.forEach(([label,btn])=>btn.setAttribute('aria-pressed',String((label==='All'?'all':label)===brand.value)));
       active = -1;
       list.replaceChildren();
       input.removeAttribute('aria-activedescendant');
