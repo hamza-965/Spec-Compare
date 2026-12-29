@@ -994,6 +994,25 @@
       .spec-table td.cell-val { width: 36%; }
     }
   </style>
+<link rel="stylesheet" href="device-picker.css">
+<style>
+:root{--accent-a:#70d9c1;--accent-b:#9faaff}
+html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:rgba(174,207,219,.15);--text:#eff6f6;--text-dim:#aebfc8}
+.wrap,.nav{max-width:1120px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:24px;padding:clamp(24px,5vw,58px);background:linear-gradient(120deg,var(--bg-soft),var(--card));margin-bottom:24px}
+.hero:after{content:"";position:absolute;right:-100px;top:-145px;width:340px;height:340px;border:1px solid #70d9c14d;border-radius:50%;box-shadow:0 0 0 28px #70d9c10c,0 0 0 58px #70d9c10a,0 0 0 90px #70d9c107;pointer-events:none}
+.hero h1{font-size:clamp(2.25rem,5vw,4rem);letter-spacing:-.055em;line-height:1.08;max-width:760px}
+.hero p{max-width:650px;font-size:1.08rem;line-height:1.6}
+.brand{letter-spacing:-.045em}.brand-mark{border-radius:12px}
+.guide-strip{margin:24px 0}.guide-heading{font-weight:750;font-size:1.15rem;margin-bottom:12px;letter-spacing:-.025em}
+.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.guide-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--border);background:var(--card);border-radius:16px;text-decoration:none;color:var(--text);font-size:.86rem}
+.guide-card:hover,.guide-card:focus-visible{border-color:var(--accent-a)}.guide-card strong{font-size:1rem;line-height:1.3}.guide-card span:last-child{color:var(--text-dim)}
+.guide-kicker{font-size:.66rem;letter-spacing:.12em;color:var(--accent-a);font-weight:700}
+.section,.picker-card{border-radius:20px}.sec-title{letter-spacing:-.025em}
+@media(max-width:780px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:after{opacity:.4}}
+@media(max-width:420px){.guide-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <header>
@@ -1013,22 +1032,23 @@
     <section class="hero">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span id="dbCountBadge">Loading devices…</span> · Geekbench 7 Snapshot (Dec 2026)
+        <span id="dbCountBadge">Loading devices…</span> · Specification catalog · figures require verification
       </div>
-      <h1>Compare Phones & Tablets with <span class="grad-text">Clear Winners</span></h1>
-      <p>Side-by-side specs, Geekbench 7 benchmarks, automatic winner highlights, and an honest breakdown of what’s better, what’s worse, and which device wins in every scenario.</p>
+      <h1>Find your next <span class="grad-text">phone upgrade</span></h1>
+      <p>Compare phones and tablets side by side. Explore the trade-offs that matter before spending on your next upgrade.</p>
 
-      <div class="presets" id="presetBar"></div>
+      <details class="popular-search"><summary>Popular comparisons</summary><div class="presets" id="presetBar"></div></details>
     </section>
 
     <section class="arena" aria-label="Selected devices">
-      <button class="picker-card side-a" id="pickA" type="button"></button>
+      <div class="picker-card side-a" id="pickA"></div>
       <div class="swap-wrap">
         <button class="swap-btn" id="swapBtn" type="button" title="Swap devices">⇄</button>
       </div>
-      <button class="picker-card side-b" id="pickB" type="button"></button>
+      <div class="picker-card side-b" id="pickB"></div>
     </section>
 
+    <section class="guide-strip" aria-label="Upgrade guides"><div class="guide-heading">Editor’s upgrade guides</div><div class="guide-grid"><a class="guide-card" href="guides/ip16p-vs-ip15p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Is the Pro upgrade worth it?</strong><span>iPhone 16 Pro vs iPhone 15 Pro</span></a><a class="guide-card" href="guides/s26u-vs-s25u.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy Ultra upgrade guide</strong><span>Galaxy S26 Ultra vs Galaxy S25 Ultra</span></a><a class="guide-card" href="guides/a57-vs-a56.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>Galaxy A-series value guide</strong><span>Galaxy A57 vs Galaxy A56</span></a><a class="guide-card" href="guides/ip17-vs-ip13p.html"><span class="guide-kicker">UPGRADE GUIDE ↗</span><strong>A long-term iPhone upgrade</strong><span>iPhone 17 vs iPhone 13 Pro</span></a></div></section>
     <!-- Verdict & Suggestion Overview -->
     <section class="section" id="verdictSection"></section>
 
@@ -1040,7 +1060,7 @@
       <div class="sec-head">
         <div>
           <div class="sec-title">📋 Complete Side-by-Side Specs</div>
-          <div class="sec-sub">Green highlight marks the measured winner in each row. Missing scores stay blank — never guessed.</div>
+          <div class="sec-sub">Highlights compare listed numeric specifications. Check regional variants and manufacturer details before purchasing.</div>
         </div>
         <div class="table-tools">
           <button class="toggle-btn" id="diffOnlyBtn" type="button">Only Differences</button>
@@ -1325,8 +1345,11 @@
       { id:'tabs7p', name:'Galaxy Tab S7+', brand:'Samsung', cat:'tablet', year:2020, chip:'Snapdragon 865+', gb7Sc:1081, gb7Mc:null, ram:6, storage:'128 – 256 GB + microSD', screen:12.4, res:'AMOLED', hz:120, nits:null, battery:10090, chargeW:45, wirelessW:0, camMain:'13 MP + 5 MP UW', zoomX:1, weight:575, os:'Classic Tab', updates:0 },
       { id:'tabs7', name:'Galaxy Tab S7', brand:'Samsung', cat:'tablet', year:2020, chip:'Snapdragon 865+', gb7Sc:1078, gb7Mc:null, ram:6, storage:'128 – 256 GB + microSD', screen:11.0, res:'LTPS LCD', hz:120, nits:null, battery:8000, chargeW:45, wirelessW:0, camMain:'13 MP + 5 MP UW', zoomX:1, weight:498, os:'Classic Tab', updates:0 }
     ];
+    // Existing scores lack per-device source records. Exclude them from verdicts.
+    DEVICES.forEach(d => { d.gb7Sc = null; d.gb7Mc = null; d.vulkan = null; d.gb6Sc = null; });
 
     const PRESETS = [
+      { label: 'iPhone 16 Pro vs 15 Pro', a: 'ip16p', b: 'ip15p' },
       { label: 'iPhone 18 Pro Max vs S26 Ultra', a: 'ip18pm', b: 's26u' },
       { label: 'S26 Ultra vs S25 Ultra', a: 's26u', b: 's25u' },
       { label: 'Pixel 11 Pro XL vs S26 Ultra', a: 'px11pxl', b: 's26u' },
@@ -1343,8 +1366,8 @@
     // State
     const params = new URLSearchParams(location.search);
     let state = {
-      a: byId(params.get('a')) ? params.get('a') : 'ip18pm',
-      b: byId(params.get('b')) ? params.get('b') : 's26u',
+      a: byId(params.get('a')) ? params.get('a') : 'ip16p',
+      b: byId(params.get('b')) ? params.get('b') : 'ip15p',
       diffOnly: false,
       pickerSide: 'a',
       catFilter: 'all',
@@ -1417,7 +1440,7 @@
       const A = byId(state.a), B = byId(state.b);
          document.title = `${A.name} vs ${B.name} — SpecCompare (2026)`;
 
-      document.getElementById('dbCountBadge').textContent = `${DEVICES.length} verified devices`;
+      document.getElementById('dbCountBadge').textContent = `${DEVICES.length} devices in catalog`;
 
       // Compute key numeric comparisons
       const cSc = cmp(A.gb7Sc, B.gb7Sc, true);
@@ -1468,6 +1491,7 @@
       elB.className = `picker-card side-b ${bWins > aWins ? 'leading' : ''}`;
       elA.innerHTML = renderCard(A, 'a', aWins > bWins, B);
       elB.innerHTML = renderCard(B, 'b', bWins > aWins, A);
+      if (window.mountDevicePickers) window.mountDevicePickers();
 
       // Verdict & Pros/Cons Builder
       const aPros = [], aCons = [], bPros = [], bCons = [];
@@ -1578,7 +1602,7 @@
         <div class="verdict-top">
           <div>
             <div class="sec-title">🧠 Suggestion Overview & Scenario Guide</div>
-            <div class="sec-sub">Computed strictly from verified specs & benchmarks — no arbitrary ratings</div>
+            <div class="sec-sub">Based on listed specifications. Confirm figures with the manufacturer before buying.</div>
           </div>
           <span class="verdict-badge">${escapeHtml(leadLabel)} · ${ties} tied</span>
         </div>
@@ -1650,7 +1674,7 @@
         <div class="sec-head">
           <div>
             <div class="sec-title">📊 Head-to-Head Bars</div>
-            <div class="sec-sub">Proportional comparison bars — verified figures only</div>
+            <div class="sec-sub">Proportional comparison bars — catalog figures; benchmarks pending</div>
           </div>
         </div>
         <div class="bench-list">
@@ -1819,8 +1843,8 @@
     }
 
     // Events
-    document.getElementById('pickA').addEventListener('click', () => openPicker('a'));
-    document.getElementById('pickB').addEventListener('click', () => openPicker('b'));
+
+
     document.getElementById('closePicker').addEventListener('click', () => pickerModal.classList.remove('open'));
     pickerModal.addEventListener('click', e => { if (e.target === pickerModal) pickerModal.classList.remove('open'); });
     searchInput.addEventListener('input', e => { state.search = e.target.value; renderPickerList(); });
@@ -1848,7 +1872,7 @@
 
     document.getElementById('homeReset').addEventListener('click', e => {
       e.preventDefault();
-      state.a = 'ip18pm'; state.b = 's26u'; state.diffOnly = false;
+      state.a = 'ip16p'; state.b = 'ip15p'; state.diffOnly = false;
       document.getElementById('diffOnlyBtn').classList.remove('active');
       renderAll();
     });
@@ -1871,7 +1895,7 @@
         body: `
           <h3>How Benchmarks Are Tracked</h3>
           <ul>
-                        <li><strong>Primary CPU Scores:</strong> Verified averages from Primate Labs Geekbench 7 iOS & Android Browser charts (December 2026 snapshot).</li>
+                        <li><strong>Primary CPU Scores:</strong> Benchmark figures are withheld until a per-device source and test version can be documented.</li>
             <li><strong>GPU Scores:</strong> Geekbench 7 Vulkan averages where indexed for Android flagships.</li>
             <li><strong>Hardware Specs:</strong> Official manufacturer spec sheets. Missing or unverified numbers are intentionally left blank rather than guessed.</li>
           </ul>`
@@ -1912,7 +1936,9 @@
     // Initial render
     renderAll();
   </script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script src="device-picker.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 
