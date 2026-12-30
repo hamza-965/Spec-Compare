@@ -1,7 +1,34 @@
 const STUDIO_GOALS = [
   ['screen','Larger screen'],['weight','Lighter device'],['hz','Higher refresh rate'],
-  ['telephoto','Dedicated telephoto'],['playback','Longer video playback']
+  ['telephoto','Dedicated telephoto'],['playback','Longer video playback'],
+  ['gaming','Gaming performance'],['ram','Multitasking and memory'],['charging','Faster wired charging'],
+  ['software','Software support'],['capacity','Battery capacity']
 ];
+const GOAL_GROUPS = [
+  ['Gaming & speed',['gaming','hz','ram']],
+  ['Camera & display',['telephoto','screen']],
+  ['Battery & charging',['playback','capacity','charging']],
+  ['Everyday use',['weight','software']]
+];
+const GOAL_HINTS = {
+  gaming:'Chip and display context for gaming',
+  hz:'Listed maximum refresh rate',
+  ram:'Listed memory capacity',
+  telephoto:'Dedicated optical camera availability',
+  screen:'Screen diagonal',
+  playback:'Manufacturer video rating',
+  capacity:'Listed mAh, not runtime',
+  charging:'Listed maximum wired wattage',
+  weight:'Listed device weight',
+  software:'Check remaining support dates'
+};
+const PRESETS = {
+  Gaming:['gaming','hz','ram'],
+  Camera:['telephoto','screen'],
+  'Battery & travel':['playback','capacity','charging','weight'],
+  Everyday:['screen','weight','ram','software'],
+  'For Grandpa':['screen','weight','playback','charging']
+};
 const positive = x => typeof x === 'number' && Number.isFinite(x) && x > 0;
 function telephoto(d) {
   const label = d.zoomLabel || '';
@@ -14,6 +41,22 @@ function evaluateGoal(key,a,b) {
   if(key==='screen'){x=a.screen;y=b.screen;unit=' in';}
   else if(key==='weight'){x=a.weight;y=b.weight;unit=' g';higher=false;}
   else if(key==='hz'){x=a.hz;y=b.hz;unit=' Hz';}
+  else if(key==='ram'){
+    if(a.ramNote||b.ramNote)return {status:'unknown',detail:'Memory configurations vary. Check the exact storage and RAM version you plan to buy.'};
+    x=a.ram;y=b.ram;unit=' GB';
+  }
+  else if(key==='charging'){
+    x=a.chargeW;y=b.chargeW;unit=' W';
+    if(!positive(x)||!positive(y))return {status:'unknown',detail:'Comparable wired charging ratings are unavailable. Check the manufacturer and charger requirements.'};
+  }
+  else if(key==='capacity'){x=a.battery;y=b.battery;unit=' mAh';}
+  else if(key==='gaming'){
+    const describe=d=>(d.chip||'Chip not listed')+(positive(d.hz)?' · up to '+d.hz+' Hz':'');
+    return {status:'unknown',detail:'Current: '+describe(a)+' | Replacement: '+describe(b)+'. Compare sustained game FPS and heat in matched tests.'};
+  }
+  else if(key==='software'){
+    return {status:'unknown',detail:'Current: '+(a.os||'Not listed')+' | Replacement: '+(b.os||'Not listed')+'. Check official support end dates for both models.'};
+  }
   else if(key==='telephoto'){
     x=telephoto(a);y=telephoto(b);
     if(x===null||y===null)return {status:'unknown',detail:'Dedicated telephoto information is incomplete.'};
@@ -24,7 +67,11 @@ function evaluateGoal(key,a,b) {
     x=a.playback.hours;y=b.playback.hours;unit=' h';
   } else return {status:'unknown',detail:'No comparable figure.'};
   if(!positive(x)||!positive(y))return {status:'unknown',detail:'A listed figure is missing.'};
-  return {status:x===y?'tie':(higher?y>x:y<x)?'gain':'loss',detail:'Current: '+x+unit+' · Replacement: '+y+unit};
+  let detail='Current: '+x+unit+' · Replacement: '+y+unit;
+  if(key==='capacity')detail+='. Capacity alone does not predict runtime.';
+  if(key==='charging')detail+='. Actual charging depends on the charger and charging curve.';
+  if(key==='ram')detail+='. More RAM alone does not guarantee faster apps.';
+  return {status:x===y?'tie':(higher?y>x:y<x)?'gain':'loss',detail};
 }
 function calculateCost(price,trade,budget) {
   if(price===''||price==null)return null;
@@ -103,10 +150,29 @@ if(typeof document!=='undefined') (()=>{
       const link=node('a',d.name+' source ↗');link.href=d.source;link.target='_blank';link.rel='noopener';sources.append(link);
     }
   }
-  for(const [id,label] of STUDIO_GOALS){
-    const wrapper=node('label'),input=node('input');input.type='checkbox';input.checked=goals.has(id);
-    input.addEventListener('change',()=>{if(input.checked)goals.add(id);else goals.delete(id);renderReport();});
-    wrapper.append(input,node('span',label));$('priorities').append(wrapper);
+  const inputs=new Map();
+  const presetBar=node('div',null,'preset-bar');
+  for(const [label,ids] of Object.entries({...PRESETS,Clear:[]})){
+    const button=node('button',label);button.type='button';
+    button.addEventListener('click',()=>{
+      goals.clear();ids.forEach(id=>goals.add(id));
+      for(const [id,input] of inputs)input.checked=goals.has(id);
+      renderReport();
+    });
+    presetBar.append(button);
+  }
+  $('priorities').before(presetBar);
+  for(const [group,ids] of GOAL_GROUPS){
+    const groupBox=node('fieldset',null,'goal-group');groupBox.append(node('legend',group));
+    const grid=node('div',null,'goal-grid');
+    for(const id of ids){
+      const label=STUDIO_GOALS.find(([key])=>key===id)[1];
+      const wrapper=node('label'),input=node('input');input.type='checkbox';input.checked=goals.has(id);inputs.set(id,input);
+      input.addEventListener('change',()=>{if(input.checked)goals.add(id);else goals.delete(id);renderReport();});
+      const text=node('span');text.append(node('strong',label),node('small',GOAL_HINTS[id]));
+      wrapper.append(input,text);grid.append(wrapper);
+    }
+    groupBox.append(grid);$('priorities').append(groupBox);
   }
   $('swap').addEventListener('click',()=>{[current,candidate]=[candidate,current];$('price').value='';$('trade').value='';renderCards();renderReport();});
   for(const id of ['price','trade','budget','currency'])$(id).addEventListener('input',renderReport);
