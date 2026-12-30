@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upgrade Studio | SpecCompare</title>
+<meta name="description" content="Plan a phone upgrade around your priorities, trade-offs and actual budget.">
+<link rel="canonical" href="https://spec-compare.pages.dev/upgrade-studio">
+<link rel="stylesheet" href="upgrade-studio.css">
+<script src="studio-catalog.js" defer></script><script src="upgrade-studio.js" defer></script>
+</head><body>
+<a class="skip" href="#planner">Skip to planner</a>
+<header><nav><a class="brand" href="index.html"><span>⇄</span> SpecCompare</a><a href="index.html">Back to comparisons ↗</a></nav></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><i></i> DECISION TOOLS / UPGRADE STUDIO</div>
+    <h1>Make your next upgrade <em>count.</em></h1>
+    <p>Compare your current device with a possible replacement. See the changes that matter to you and check the real cost.</p>
+    <div class="hero-art" aria-hidden="true"><div class="phone one"><b></b><span></span></div><div class="phone two"><b></b><span></span></div></div>
+  </section>
+  <section id="planner" class="panel">
+    <div class="eyebrow">01 / SELECT DEVICES</div><h2>Build your scenario</h2>
+    <div class="devices"><div class="device current" id="current-card"></div><div class="device candidate" id="candidate-card"></div></div>
+    <button id="swap" class="subtle" type="button">⇄ Swap devices</button>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">02 / YOUR PRIORITIES</div><h2>What matters to you?</h2>
+    <p>Select the features you want to improve. The report compares listed figures for those features.</p>
+    <div class="priorities" id="priorities"></div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">03 / OPTIONAL COST</div><h2>Set your budget</h2>
+    <p>Enter your own prices in one currency. These values stay in this page and are excluded from shared links.</p>
+    <div class="cost-grid">
+      <label>Currency<select id="currency"><option>USD</option><option>PKR</option><option>GBP</option><option>EUR</option><option>INR</option><option>AED</option><option>SAR</option><option>CAD</option><option>AUD</option></select></label>
+      <label>Replacement price<input id="price" type="number" min="0" step="any" placeholder="Optional"></label>
+      <label>Trade-in value<input id="trade" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Maximum spend<input id="budget" type="number" min="0" step="any" placeholder="Optional"></label>
+    </div>
+  </section>
+  <section class="panel report" aria-labelledby="report-title">
+    <div class="eyebrow">04 / YOUR DECISION REPORT</div><h2 id="report-title">Upgrade impact</h2>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="report-rows" class="report-rows"></div>
+    <div id="cost-result" class="cost-result"></div>
+    <div id="source-links" class="source-links"></div>
+    <button id="share" class="primary" type="button">Copy comparison link</button>
+    <label id="share-fallback" hidden>Copy this link<input id="share-url" readonly></label>
+    <p id="share-status" role="status"></p>
+    <p class="fine">This report uses catalog specifications and your selected priorities. It does not measure real-world performance or guarantee a better experience. Confirm regional specifications with the manufacturer.</p>
+  </section>
+</main>
+<footer><a href="about.html">Methodology</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
