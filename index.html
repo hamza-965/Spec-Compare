@@ -1015,6 +1015,8 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 @media(max-width:420px){.guide-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="buying-aid.css">
+<link rel="stylesheet" href="home-start.css">
+<script>if(!new URLSearchParams(location.search).get('a')||!new URLSearchParams(location.search).get('b'))document.documentElement.classList.add('fresh-home');</script>
 </head>
 <body>
   <header>
@@ -1377,6 +1379,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
     // State
     const params = new URLSearchParams(location.search);
+    if(!byId(params.get('a')) || !byId(params.get('b'))) document.documentElement.classList.add('fresh-home');
     let state = {
       a: byId(params.get('a')) ? params.get('a') : 'ip16p',
       b: byId(params.get('b')) ? params.get('b') : 'ip15p',
@@ -1489,6 +1492,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     }
 
     function updateUrl() {
+      if(document.documentElement.classList.contains("fresh-home")) return;
       const u = new URL(location.href);
       u.searchParams.set('a', state.a);
       u.searchParams.set('b', state.b);
@@ -1990,8 +1994,10 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
 <script src="monetization.js" defer></script>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
+
 <script src="buying-aid.js"></script>
+<script src="home-start.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3082e723962f4d4a8e6a2aa58aae7247"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 
