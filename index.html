@@ -1017,6 +1017,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 <link rel="stylesheet" href="buying-aid.css">
 <link rel="stylesheet" href="home-start.css">
 <script>if(!new URLSearchParams(location.search).get('a')||!new URLSearchParams(location.search).get('b'))document.documentElement.classList.add('fresh-home');</script>
+<link rel="stylesheet" href="shop-tools.css">
 </head>
 <body>
   <header>
@@ -1057,7 +1058,7 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
     <!-- Verdict & Suggestion Overview -->
     <section class="section" id="verdictSection"></section>
 
-<section id="sponsorPlacement" class="section" hidden aria-label="Advertisement" style="text-align:center;border:1px solid var(--border);border-radius:16px;padding:16px;color:var(--text-dim)"><div style="font-size:.7rem;letter-spacing:.12em">Advertisement</div><div id="sponsorContent"></div></section>
+<section id="shopPlacement" hidden aria-label="Where to buy"></section>
     <!-- Visual Benchmarks -->
     <section class="section" id="benchSection"></section>
 
@@ -1076,6 +1077,9 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
         <table class="spec-table" id="specTable"></table>
       </div>
     </section>
+<section id="sponsorPlacement" class="sponsor-card" hidden aria-label="Advertisement"><div class="sponsor-label">ADVERTISEMENT</div><div id="sponsorContent"></div></section>
+<section id="directSponsor" class="sponsor-card" hidden aria-label="Sponsored message"></section>
+
         <!-- Popular Comparisons (SEO Internal Links) -->
     <section class="section" id="popularComparisons">
       <div class="sec-head">
@@ -1987,6 +1991,9 @@ html[data-theme="dark"]{--bg:#0b1116;--bg-soft:#121c24;--card:#14202a;--border:r
 
 
 
+<script src="revenue-config.js"></script>
+<script src="shop-tools.js"></script>
+<script src="sponsor-tools.js"></script>
 <script src="monetization.js" defer></script>
 
 

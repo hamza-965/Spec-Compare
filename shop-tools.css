@@ -1,0 +1,34 @@
+.shop-panel {
+  --shop-text: var(--text, #eff6f6);
+  --shop-muted: var(--text-dim, #b6c6cf);
+  --shop-border: var(--border-strong, #304751);
+  --shop-surface: var(--bg-soft, #14212a);
+  color: var(--shop-text);
+  border: 1px solid var(--shop-border);
+  border-radius: 20px;
+  background: var(--card, #14212a);
+  padding: clamp(18px, 3vw, 30px);
+  margin: 20px 0;
+}
+.shop-panel[hidden] { display: none !important; }
+.shop-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; }
+.shop-kicker { font-size: .7rem; font-weight: 750; letter-spacing: .14em; color: #56bba5; }
+.shop-header h2 { margin: 5px 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; }
+.shop-intro, .shop-disclosure, .shop-card p { color: var(--shop-muted); line-height: 1.5; }
+.shop-intro { margin: 0; }
+.shop-market { display: grid; gap: 5px; font-size: .8rem; color: var(--shop-muted); }
+.shop-market select { font: inherit; font-size: .95rem; color: var(--shop-text); background: var(--shop-surface); border: 1px solid var(--shop-border); border-radius: 10px; padding: 9px 30px 9px 11px; }
+.shop-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.shop-card { background: var(--shop-surface); border: 1px solid var(--shop-border); border-radius: 14px; padding: 16px; min-width: 0; }
+.shop-card h3 { margin: 0 0 12px; font-size: 1.08rem; overflow-wrap: anywhere; }
+.shop-card p, .shop-disclosure { font-size: .82rem; margin: 9px 0 0; }
+.shop-link { display: inline-block; border: 1px solid #419a89; border-radius: 99px; color: var(--shop-text); padding: 8px 13px; font-size: .88rem; font-weight: 650; text-decoration: none; margin: 0 5px 4px 0; }
+.shop-link:hover { background: rgba(76, 190, 165, .14); }
+.shop-panel :focus-visible, .sponsor-card :focus-visible { outline: 2px solid #56bba5; outline-offset: 3px; }
+.sponsor-card { margin: 28px 0; padding: 18px 22px; border: 1px solid var(--border-strong, #304751); border-radius: 16px; background: var(--card, #14212a); color: var(--text, #eff6f6); }
+.sponsor-card[hidden] { display: none !important; }
+.sponsor-card h2 { font-size: 1.2rem; margin: 6px 0; }
+.sponsor-card p { color: var(--text-dim, #b6c6cf); margin: 6px 0 12px; }
+.sponsor-label { color: #56bba5; font-size: .7rem; letter-spacing: .12em; font-weight: 750; }
+@media (max-width: 600px) { .shop-cards { grid-template-columns: 1fr; } .shop-market { width: 100%; } }
+@media (forced-colors: active) { .shop-link, .shop-card, .shop-panel { border: 1px solid CanvasText; } }
