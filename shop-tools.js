@@ -1,36 +1,38 @@
 (() => {
   'use strict';
-  const markets = {
-    US: { name: 'United States', retailer: 'Amazon', search: 'https://www.amazon.com/s?k=' },
-    GB: { name: 'United Kingdom', retailer: 'Amazon UK', search: 'https://www.amazon.co.uk/s?k=' },
-    CA: { name: 'Canada', retailer: 'Amazon Canada', search: 'https://www.amazon.ca/s?k=' },
-    AU: { name: 'Australia', retailer: 'Amazon Australia', search: 'https://www.amazon.com.au/s?k=' },
-    IN: { name: 'India', retailer: 'Amazon India', search: 'https://www.amazon.in/s?k=' },
-    AE: { name: 'United Arab Emirates', retailer: 'Amazon UAE', search: 'https://www.amazon.ae/s?k=' },
-    PK: { name: 'Pakistan', retailer: 'Daraz', search: 'https://www.daraz.pk/catalog/?q=' }
-  };
+  // ISO 3166-1 country codes. The selector is a preference, not a shipping guarantee.
+  const codes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+  const regionNames = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], {type:'region'}) : null;
+  const regions = codes.map(code => [code, regionNames?.of(code) || code]).sort((a,b) => a[1].localeCompare(b[1], 'en'));
   const config = window.SpecCompareRevenueConfig || {};
-  let market = '';
-  try { market = new Intl.Locale(navigator.language).region || ''; } catch (_) {}
-  if (!markets[market]) market = '';
+  let market = 'WW';
+  try { const code = new Intl.Locale(navigator.language).region; if (codes.includes(code)) market = code; } catch (_) {}
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
     if (cls) el.className = cls;
     return el;
   };
-  function partnerLinks(id) {
-    const list = config.affiliateLinks?.[market]?.[id];
-    return Array.isArray(list) ? list.filter(item => {
-      try { return typeof item.retailer === 'string' && item.retailer.trim() && new URL(item.url).protocol === 'https:'; }
-      catch (_) { return false; }
-    }).slice(0, 3) : [];
+  function affiliateAvailable() {
+    return !Array.isArray(config.excludedAffiliateRegions) || !config.excludedAffiliateRegions.includes(market);
   }
-  function retailerLink(label, url, paid) {
+  const accessories = [['Cases','case'], ['Screen protectors','screen protector'], ['Chargers','charger'], ['Power banks','power bank']];
+  function accessoryUrl(device, term) {
+    const destination = 'https://www.aliexpress.com/wholesale?SearchText=' + encodeURIComponent(device.name + ' ' + term);
+    const base = config.affiliateSearchBase;
+    const paid = affiliateAvailable() && typeof base === 'string' && /^https:\/\/rzekl\.com\/g\/[a-z0-9]+\/$/.test(base);
+    return {url: paid ? base + '?ulp=' + encodeURIComponent(destination) : destination, paid};
+  }
+  function phoneUrl(device) {
+    if (/^iPhone\b/i.test(device.name)) return ['Apple iPhone store','https://www.apple.com/shop/buy-iphone'];
+    const source = device.sourceUrl || device.source;
+    try { if (new URL(source).protocol === 'https:') return ['Product information',source]; } catch (_) {}
+    return ['Find official stores','https://www.google.com/search?q=' + encodeURIComponent(device.name + ' official store')];
+  }
+  function link(label, url, paid, context) {
     const a = make('a', label + ' ↗', 'shop-link');
-    a.href = url; a.target = '_blank';
-    a.rel = paid ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer';
-    a.setAttribute('aria-label', label + ' (opens in a new tab)');
+    a.href = url; a.target = '_blank'; a.rel = paid ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer';
+    a.setAttribute('aria-label', label + (context ? ' for ' + context : '') + ' (opens in a new tab)');
     return a;
   }
   function mount(root, devices) {
@@ -39,46 +41,32 @@
     root.hidden = false;
     const key = devices.map(d => d.id).join('|');
     if (root.dataset.shopPair === key) return;
-    root.dataset.shopPair = key;
-    root.replaceChildren();
-    root.classList.add('shop-panel');
-    const header = make('div', '', 'shop-header');
-    const copy = make('div');
-    copy.append(make('div', 'BUYING TOOLS', 'shop-kicker'), make('h2', 'Where to buy'));
-    copy.append(make('p', 'Check availability and prices directly with retailers.', 'shop-intro'));
-    const label = make('label', '', 'shop-market');
+    root.dataset.shopPair = key; root.replaceChildren(); root.classList.add('shop-panel');
+    const header = make('div', '', 'shop-header'), copy = make('div');
+    copy.append(make('div', 'BUYING TOOLS', 'shop-kicker'), make('h2', 'Phones & accessories'), make('p', 'Explore phones and useful extras for each model.', 'shop-intro'));
+    const label = make('label', '', 'shop-market'), select = make('select');
     label.append(make('span', 'Shopping region'));
-    const select = make('select');
-    const choose = make('option', 'Select a region'); choose.value = ''; select.append(choose);
-    for (const [code, entry] of Object.entries(markets)) {
-      const option = make('option', entry.name); option.value = code; select.append(option);
+    for (const [code, name] of [['WW','Worldwide / other'], ...regions]) {
+      const option = make('option', name); option.value = code; select.append(option);
     }
     select.value = market; label.append(select); header.append(copy, label); root.append(header);
-    const cards = make('div', '', 'shop-cards');
-    const disclosure = make('p', '', 'shop-disclosure');
+    const disclosure = make('p', '', 'shop-disclosure'), cards = make('div', '', 'shop-cards');
     function draw() {
       cards.replaceChildren();
       let paid = false;
       for (const device of devices) {
-        const card = make('article', '', 'shop-card');
-        card.append(make('h3', device.name));
-        if (!market) card.append(make('p', 'Select a region to see retailer links.'));
-        else {
-          const partners = partnerLinks(device.id);
-          if (partners.length) {
-            paid = true;
-            for (const p of partners) card.append(retailerLink('Check at ' + p.retailer, p.url, true));
-          } else {
-            const store = markets[market];
-            card.append(retailerLink('Search ' + store.retailer, store.search + encodeURIComponent(device.name), false));
-            card.append(make('p', 'Search results may include accessories or other variants.'));
-          }
+        const card = make('article', '', 'shop-card'); card.append(make('h3', device.name));
+        const [label, url] = phoneUrl(device);
+        card.append(link(label, url, false), make('div','ACCESSORIES ON ALIEXPRESS','shop-accessory-label'));
+        const choices = make('div','','shop-accessories');
+        for (const [name, term] of accessories) {
+          const result = accessoryUrl(device, term); paid ||= result.paid;
+          choices.append(link(name, result.url, result.paid, device.name));
         }
+        card.append(choices);
         cards.append(card);
       }
-      disclosure.textContent = paid
-        ? 'Some links are affiliate links. SpecCompare may earn a commission if you buy through them. Retailers set prices and availability.'
-        : 'Retailer searches open in a new tab. Prices and availability are set by the retailer.';
+      disclosure.textContent = (paid ? 'Accessory links may earn SpecCompare a commission. ' : '') + 'Check model fit, charging standards and delivery before buying.';
     }
     select.addEventListener('change', () => { market = select.value; draw(); });
     root.append(disclosure, cards); draw();
@@ -89,10 +77,7 @@
   }
   if (typeof renderAll === 'function' && typeof byId === 'function' && typeof state !== 'undefined') {
     const previous = renderAll;
-    renderAll = function () {
-      previous();
-      mount(document.getElementById('shopPlacement'), [byId(state.a), byId(state.b)]);
-    };
+    renderAll = function () { previous(); mount(document.getElementById('shopPlacement'), [byId(state.a), byId(state.b)]); };
     renderAll();
   }
 })();

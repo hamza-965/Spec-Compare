@@ -32,3 +32,10 @@
 .sponsor-label { color: #56bba5; font-size: .7rem; letter-spacing: .12em; font-weight: 750; }
 @media (max-width: 600px) { .shop-cards { grid-template-columns: 1fr; } .shop-market { width: 100%; } }
 @media (forced-colors: active) { .shop-link, .shop-card, .shop-panel { border: 1px solid CanvasText; } }
+
+.shop-stores { margin-top: 14px; }
+.shop-stores:empty { display: none; }
+
+.shop-accessory-label { margin: 14px 0 8px; color: var(--shop-muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
+.shop-accessories { display: flex; flex-wrap: wrap; gap: 5px; }
+.shop-accessories .shop-link { font-size: .8rem; padding: 6px 10px; margin: 0; border-color: var(--shop-border); }
